@@ -11,32 +11,35 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Grottes à visiter Finistère (29) : 6 sites souterrains", "url": "https://spotsdefrance.github.io/grottes/29-finistere/", "description": "Finistère (29) : 6 grottes et cavités à visiter, dont Arche du Château de Dinan, Gouffre de Huelgoat, Grotte d'Artus (Huelgoat). Positions GPS vérifiées, accès et fiches détaillées. 7,90 € la région Bretagne, à vie.", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Spots de France", "url": "https://spotsdefrance.github.io/"}, "about": {"@type": "AdministrativeArea", "name": "Finistère", "containedInPlace": {"@type": "Country", "name": "France"}}, "dateModified": "2026-12-22"}</script>
 <script>try{var t=JSON.parse(localStorage.getItem("sdf-theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-@font-face{font-family:"Archivo";src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--a:#0f7c86;--ink:#151614;--bg:#d6d3cb;--card:#e9e7e1;--mute:#545650;--line:#b5b2a8;color-scheme:light}
-:root[data-theme=dark]{--ink:#ecebe6;--bg:#171917;--card:#222522;--mute:#a3a59c;--line:#3a3d38;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#ecebe6;--bg:#171917;--card:#222522;--mute:#a3a59c;--line:#3a3d38;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--ink);color:var(--bg)}header div,main,footer div{max-width:860px;margin:0 auto;padding:14px 20px}
-header a{color:inherit;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:.02em}header b{color:var(--a)}
+@font-face{font-family:"Archivo";src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@view-transition{navigation:auto}
+:root{--a:#74f0c4;--ink:#e7f0f7;--bg:#07101d;--card:#0d1a2c;--mute:#8ea3b9;--line:#1c2e45;--on:#07101d;--hot:#ff2e7e;color-scheme:dark}
+:root[data-theme=light]{--a:#0b7a5c;--ink:#07101d;--bg:#eef3f7;--card:#ffffff;--mute:#4f6275;--line:#c9d6e2;--on:#fff;color-scheme:light}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:var(--ink);font:17px/1.6 Archivo,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--mute) 22%,transparent) 1px,transparent 1.5px) 0 0/28px 28px,var(--bg)}
+header{border-bottom:1px solid var(--line);view-transition-name:site-header}header div,main,footer div{max-width:860px;margin:0 auto;padding:16px 20px}
+header a{color:var(--ink);text-decoration:none;font:800 extra-expanded 17px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em}
 nav.fil{font-size:14px;color:var(--mute)}nav.fil a{color:inherit}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:10px 0}h2{font-size:24px;margin:30px 0 10px}
-.big{font-size:56px;font-weight:800;color:var(--a);line-height:1}
-.card{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:18px;margin:18px 0}
+h1,h2{font-stretch:125%;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:12px 0}h2{font-size:22px;margin:32px 0 10px}
+.big{font:800 extra-expanded 52px/1 Archivo,sans-serif;color:var(--a)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 30px 70px -45px var(--a)}
 ul.cats{list-style:none;padding:0;margin:0;display:grid;gap:6px}ul.cats li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0}
 .teaser li{margin:4px 0}.teaser .lock{color:var(--mute)}
-.btn{display:inline-block;background:var(--a);color:#fff;font-weight:700;padding:12px 18px;border-radius:6px;text-decoration:none;margin:6px 8px 6px 0}
-.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn{display:inline-block;background:var(--a);color:var(--on);font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none;margin:6px 8px 6px 0}
+.btn::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot);margin-right:10px;vertical-align:1px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.alt::before{display:none}
 .voisins a{display:inline-block;margin:4px 10px 4px 0;color:var(--ink)}
-footer{color:var(--mute);font-size:14px;border-top:2px solid var(--line);margin-top:40px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
 .maj{font-size:14px;color:var(--mute)}
-details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--a);font-weight:800;font-size:24px;line-height:1;transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}details p{margin:8px 0 0;color:var(--mute)}
-.btn{transition:filter .15s,transform .15s}.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}a:hover{color:var(--a)}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--a);font-weight:800;font-size:24px;line-height:1;transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}
+.btn{transition:box-shadow .2s,transform .15s}.btn:hover{box-shadow:0 0 24px color-mix(in srgb,var(--a) 45%,transparent);transform:translateY(-2px)}a:hover{color:var(--a)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){::view-transition-old(root){animation:vt-out .3s ease both}::view-transition-new(root){animation:vt-in .45s cubic-bezier(.2,.8,.2,1) both}@keyframes vt-out{to{opacity:0;transform:scale(.985)}}@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div><a href="/">SPOTS DE<b>/</b>FRANCE</a></div></header>
+<header><div><a href="/">SPOTS DE FRANCE</a></div></header>
 <main>
-<nav class="fil"><a href="/">Accueil</a> › <a href="/?t=grottes">Grottes à visiter</a> › <a href="/grottes/bretagne/">Bretagne</a> › Finistère</nav>
+<nav class="fil"><a href="/">Accueil</a> › <a href="/carte/?t=grottes">Grottes à visiter</a> › <a href="/grottes/bretagne/">Bretagne</a> › Finistère</nav>
 <h1>Grottes à visiter · Finistère (29)</h1>
 <p><span class="big">6</span> grottes et cavités à visiter</p>
 <p class="maj">Mis à jour le <time datetime="2026-12-22">22 décembre 2026</time></p>
@@ -46,7 +49,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:
 <ul class="cats"><li><span>Grotte marine / arche</span><b>3</b></li><li><span>Grotte naturelle</span><b>2</b></li><li><span>Rivière souterraine / résurgence</span><b>1</b></li></ul>
 <h2>Quelques lieux</h2>
 <ul class="teaser"><li>Arche du Château de Dinan</li><li>Gouffre de Huelgoat</li><li>Grotte d&#x27;Artus (Huelgoat)</li><li class="lock">… et 3 autres, avec leur position exacte, sur la carte</li></ul>
-<p><a class="btn" href="https://payhip.com/b/KgTVk" rel="noopener">Débloquer la région Bretagne · 7,90 €</a><a class="btn alt" href="/?t=grottes&amp;dep=29">Voir la carte</a></p>
+<p><a class="btn" href="https://payhip.com/b/KgTVk" rel="noopener">Débloquer la région Bretagne · 7,90 €</a><a class="btn alt" href="/carte/?t=grottes&amp;dep=29">Voir la carte</a></p>
 <p style="font-size:14px;color:var(--mute)">Finistère fait partie de la région <a href="/grottes/bretagne/">Bretagne</a> : un seul achat débloque ses 4 départements, soit 17 lieux. Paiement unique, mises à jour comprises. −20 % sur ta première carte avec le code BIENVENUE.</p>
 </div>
 <h2>Autour de Finistère</h2><p class="voisins"><a href="/grottes/22-cotes-d-armor/">Côtes-d&#x27;Armor (22)</a><a href="/grottes/35-ille-et-vilaine/">Ille-et-Vilaine (35)</a><a href="/grottes/56-morbihan/">Morbihan (56)</a></p>
