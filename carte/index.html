@@ -10,17 +10,17 @@
 <meta property="og:site_name" content="Spots de France">
 <meta property="og:title" content="Spots de France · Urbex légal et grottes à visiter, région par région">
 <meta property="og:description" content="Carte de l'urbex légal et des grottes à visiter en France, par région et par département : forts, bunkers, ruines, grottes marines. Positions GPS vérifiées.">
-<meta property="og:url" content="https://spotsdefrance.github.io/carte/">
-<meta property="og:image" content="https://spotsdefrance.github.io/og-urbex.jpg">
+<meta property="og:url" content="https://spots-de-france.fr/carte/">
+<meta property="og:image" content="https://spots-de-france.fr/og-urbex.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://spotsdefrance.github.io/carte/">
+<link rel="canonical" href="https://spots-de-france.fr/carte/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!--VERIF-GOOGLE-->
 <script>try{var t=JSON.parse(localStorage.getItem("sdf-theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Archivo";src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:"Big Shoulders Stencil Display";src:url(/fonts/bigshoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Besley";src:url(/fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
 </style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#d6d3cb,#171917);--card:light-dark(#e9e7e1,#222522);--ink:light-dark(#151614,#ecebe6);--mute:light-dark(#545650,#a3a59c);--line:light-dark(#b5b2a8,#3a3d38);--red:#e0301e;--moss:light-dark(#4f5f2f,#9db36a);--land:light-dark(#c3bfb4,#2c302b)}
@@ -122,7 +122,7 @@ footer a:hover{color:var(--red)!important}
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="promo">−20 % sur ta première carte avec le code BIENVENUE</div>
 <header><div class="wrap">
-  <a class="logo" href="/" aria-label="Spots de France, accueil">SPOTS DE FRANCE</a>
+  <a class="logo" href="/" aria-label="Spots de France, accueil">Spots de France</a>
   <nav><a href="#carte">Carte</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a href="https://payhip.com/SpotsdeFrance/contact" target="_blank" rel="noopener">Contact</a><button class="icon" id="theme" type="button" aria-label="Changer de thème"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a7.5 7.5 0 1 0 11.5 11.5z"/></svg></button><button class="cartbtn" id="hcode" type="button">J'ai un code</button><button class="icon burger" id="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button></nav>
 </div><nav class="mmenu" id="mmenu" hidden aria-label="Menu"><a href="#carte">Carte</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions fréquentes</a><a href="/#deps">Tous les départements</a><a href="https://payhip.com/SpotsdeFrance/contact" target="_blank" rel="noopener">Contact</a><button type="button" class="mtheme" id="themeM"></button></nav></header>
 
@@ -133,221 +133,10 @@ footer a:hover{color:var(--red)!important}
 .tag{display:inline-block;background:var(--moss);color:var(--card);font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:12px}
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
 .stats div{font-size:14px;color:var(--mute)}
-.stats b{display:block;font:800 extra-expanded 44px/1 Archivo,system-ui,sans-serif;color:var(--ink)}
+.stats b{display:block;font:600 44px/1 Besley,Georgia,serif;color:var(--ink)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 </style>
-<style>
-:root[data-layer=grottes]{--red:#0f7c86}
-#top{position:relative;isolation:isolate;overflow:hidden;background:#121412;color:#f4f1e8;min-height:clamp(560px,78vh,760px);display:flex;align-items:center;padding:48px 0 40px}
-#top>.wrap{width:100%}
-#top .art{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity .6s ease}
-#top .art svg{width:100%;height:100%;display:block}
-:root:not([data-layer=grottes]) #top .art[data-art=urbex],:root[data-layer=grottes] #top .art[data-art=grottes]{opacity:1}
-#top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,9,.86) 0%,rgba(10,10,9,.62) 36%,rgba(10,10,9,.1) 68%,rgba(10,10,9,0) 100%)}
-@media(max-width:760px){#top{padding-top:230px;align-items:flex-start;min-height:0}#top .art{bottom:auto;height:400px}#top::before{background:linear-gradient(180deg,rgba(18,20,18,0) 0,rgba(18,20,18,.1) 150px,rgba(18,20,18,.88) 330px,#121412 400px)}}
-.hero{max-width:1240px}
-.hero>*{max-width:620px}
-.hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.hero .lead{color:rgba(244,240,230,.88)}
-.hero .stats div{color:rgba(244,240,230,.72)}.hero .stats b{color:#fff}
-.hero .ghost{color:#fff;border-color:rgba(255,255,255,.85)}
-.hero .tag{background:var(--red);color:#fff}
-.hero .tabs button{background:rgba(18,18,16,.55);color:#f4f1e8;border-color:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.hero .tabs button small{color:rgba(244,240,230,.72)}
-.hero .tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
-.hero .tabs button[aria-selected=true] small{color:#fff}
-.tabs button[aria-selected=true]{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
-@keyframes sdfDust{from{transform:translateY(0)}to{transform:translateY(-46px)}}
-@keyframes sdfRays{0%,100%{opacity:1}50%{opacity:.7}}
-@keyframes sdfShim{0%,100%{opacity:1}50%{opacity:.5}}
-@keyframes sdfGull{from{transform:translate(0,0)}to{transform:translate(46px,-10px)}}
-.u-dust circle{animation:sdfDust 9s ease-in-out infinite alternate}.u-dust circle:nth-child(2n){animation-duration:13s}.u-dust circle:nth-child(3n){animation-duration:7s}
-.u-rays{animation:sdfRays 8s ease-in-out infinite}
-.g-shimmer rect{animation:sdfShim 3.6s ease-in-out infinite}.g-shimmer rect:nth-child(2n){animation-delay:-1.4s}
-.g-gulls{animation:sdfGull 14s ease-in-out infinite alternate}
-</style>
-<section id="top"><div class="art" data-art="urbex"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-<defs>
-  <linearGradient id="u-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcae"/><stop offset=".55" stop-color="#e59a5c"/><stop offset="1" stop-color="#a5482a"/></linearGradient>
-  <linearGradient id="u-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c28"/><stop offset="1" stop-color="#1a1c19"/></linearGradient>
-  <linearGradient id="u-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25251f"/><stop offset="1" stop-color="#0d0e0c"/></linearGradient>
-  <linearGradient id="u-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".55"/><stop offset=".7" stop-color="#ffd59a" stop-opacity=".12"/><stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></linearGradient>
-  <radialGradient id="u-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
-  <radialGradient id="u-vig" cx=".62" cy=".45" r=".75"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
-  <filter id="u-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-  <filter id="u-stain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-  <filter id="u-blur"><feGaussianBlur stdDeviation="14"/></filter>
-  <filter id="u-soft"><feGaussianBlur stdDeviation="2.2"/></filter>
-  <clipPath id="u-win"><path id="u-winshape" d="M0,0"/></clipPath>
-  <g id="u-window">
-    <path d="M0,330 L0,90 Q0,0 90,0 Q180,0 180,90 L180,330 Z" fill="url(#u-sky)"/>
-    <g fill="#1d1f1b" opacity=".93">
-      <rect x="10" y="60" width="74" height="58"/><rect x="96" y="128" width="74" height="58"/><rect x="10" y="196" width="74" height="58"/><rect x="96" y="264" width="74" height="58"/><rect x="96" y="60" width="74" height="58" opacity=".35"/><rect x="10" y="264" width="74" height="58" opacity=".55"/>
-    </g>
-    <path d="M0,330 L0,90 Q0,0 90,0 Q180,0 180,90 L180,330 Z M10,320 L10,90 Q10,10 90,10 Q170,10 170,90 L170,320 Z" fill="#141613" fill-rule="evenodd"/>
-    <g stroke="#141613" stroke-width="7"><path d="M90,8 V326 M8,122 H172 M8,190 H172 M8,258 H172"/><path d="M20,52 H160" stroke-width="5"/></g>
-  </g>
-</defs>
-
-<rect width="1600" height="900" fill="#141613"/>
-<!-- mur du fond -->
-<rect x="0" y="0" width="1600" height="640" fill="url(#u-wall)"/>
-<rect x="0" y="0" width="1600" height="640" fill="#3b3a33" filter="url(#u-stain)" opacity=".5"/>
-<!-- fenêtres -->
-<use href="#u-window" x="620" y="120"/>
-<use href="#u-window" x="880" y="120"/>
-<use href="#u-window" x="1140" y="120"/>
-<use href="#u-window" x="1400" y="120"/>
-<!-- halo derrière les vitres -->
-<g filter="url(#u-blur)" opacity=".5" fill="#ffb070"><ellipse cx="970" cy="260" rx="110" ry="140"/><ellipse cx="1230" cy="260" rx="110" ry="140"/></g>
-<!-- sol -->
-<path d="M0,640 L1600,640 L1600,900 L0,900 Z" fill="url(#u-floor)"/>
-<g stroke="#3a3a31" stroke-width="2" opacity=".55"><path d="M0,700 H1600 M0,780 H1600"/><path d="M800,640 L520,900 M1000,640 L940,900 M1200,640 L1380,900 M600,640 L120,900 M1400,640 L1600,780"/></g>
-<!-- flaques -->
-<ellipse cx="1060" cy="760" rx="230" ry="34" fill="url(#u-pool)"/>
-<ellipse cx="1320" cy="820" rx="190" ry="26" fill="url(#u-pool)" opacity=".7"/>
-<!-- rayons de lumière -->
-<g class="u-rays" style="mix-blend-mode:screen">
-  <path d="M900,180 L1050,180 L1260,780 L960,780 Z" fill="url(#u-ray)"/>
-  <path d="M1160,180 L1310,180 L1520,780 L1220,780 Z" fill="url(#u-ray)"/>
-  <path d="M640,180 L790,180 L1000,780 L700,780 Z" fill="url(#u-ray)" opacity=".7"/>
-  <path d="M1420,180 L1570,180 L1700,700 L1480,700 Z" fill="url(#u-ray)" opacity=".6"/>
-</g>
-<!-- poutres et charpente métallique -->
-<g fill="#0e0f0d">
-  <rect x="0" y="0" width="1600" height="46"/>
-  <path d="M0,46 H1600 V60 H0 Z"/>
-  <g stroke="#0e0f0d" stroke-width="7" fill="none"><path d="M0,60 L80,100 L160,60 L240,100 L320,60 L400,100 L480,60 L560,100 L640,60 L720,100 L800,60 L880,100 L960,60 L1040,100 L1120,60 L1200,100 L1280,60 L1360,100 L1440,60 L1520,100 L1600,60"/><path d="M0,100 H1600" stroke-width="10"/></g>
-  <!-- chaîne et crochet -->
-  <path d="M1290,100 V300" stroke="#0e0f0d" stroke-width="4" stroke-dasharray="10 6"/>
-  <path d="M1290,300 q0,24 -16,24 q-14,0 -14,-14" stroke="#0e0f0d" stroke-width="6" fill="none"/>
-</g>
-<!-- piliers au premier plan -->
-<g fill="#0b0c0a">
-  <rect x="760" y="60" width="62" height="840"/>
-  <rect x="1500" y="60" width="80" height="840"/>
-  <path d="M752,60 h78 v24 h-78z M1492,60 h96 v24 h-96z"/>
-</g>
-<g transform="translate(0,250)"><g fill="none" stroke="#ff2e7e" stroke-linecap="round" opacity=".88">
-  <path d="M772,330 L812,380 M812,330 L772,380" stroke-width="7"/>
-  <path d="M776,384 v26 M806,384 v16 M795,372 v34" stroke-width="2.5"/>
-</g>
-<g fill="#ff2e7e" opacity=".85"><circle cx="776" cy="412" r="2.6"/><circle cx="806" cy="402" r="2.2"/><circle cx="795" cy="408" r="2.4"/></g></g>
-<!-- végétation -->
-<g fill="#0c100b">
-  <path d="M640,900 C650,820 700,780 760,760 C720,800 700,850 705,900 Z"/>
-  <path d="M600,900 C590,840 560,800 520,780 C560,820 575,860 570,900 Z"/>
-  <path d="M1540,900 C1520,820 1470,790 1420,780 C1460,820 1480,860 1478,900 Z"/>
-  <path d="M1360,46 C1370,90 1366,140 1352,180 C1372,150 1384,110 1380,46 Z"/>
-  <path d="M1400,46 C1412,110 1404,190 1388,240 C1416,200 1428,120 1420,46 Z"/>
-  <path d="M700,46 C708,100 700,150 690,190 C714,160 724,100 718,46 Z"/>
-</g>
-<g fill="none" stroke="#0c100b" stroke-width="3"><path d="M1410,46 C1415,120 1400,220 1385,300"/><path d="M1375,46 C1372,110 1360,160 1345,210"/></g>
-<!-- arbre qui pousse dans la halle -->
-<g fill="#0a0d09">
-  <path d="M1198,760 C1196,700 1190,640 1178,580 C1186,640 1194,700 1206,760 Z"/>
-  <path d="M1186,640 C1150,610 1120,612 1096,628 C1130,624 1158,630 1186,650 Z"/>
-  <path d="M1182,600 C1210,560 1240,552 1266,560 C1236,566 1210,580 1186,612 Z"/>
-  <ellipse cx="1100" cy="624" rx="34" ry="16"/><ellipse cx="1262" cy="556" rx="38" ry="18"/><ellipse cx="1176" cy="568" rx="30" ry="22"/><ellipse cx="1140" cy="600" rx="22" ry="12"/><ellipse cx="1232" cy="588" rx="24" ry="12"/>
-</g>
-<!-- lierre -->
-<g fill="#0c100b">
-  <path d="M560,100 C566,160 560,230 548,300 C574,240 582,170 578,100 Z"/>
-  <path d="M1080,100 C1084,150 1078,200 1066,250 C1090,210 1098,150 1096,100 Z"/>
-  <g><circle cx="552" cy="180" r="8"/><circle cx="566" cy="220" r="7"/><circle cx="548" cy="262" r="6"/><circle cx="1076" cy="170" r="7"/><circle cx="1086" cy="210" r="6"/><circle cx="1396" cy="150" r="8"/><circle cx="1408" cy="200" r="7"/><circle cx="1360" cy="120" r="6"/></g>
-</g>
-<!-- éclats de verre -->
-<g fill="#ffe2b0" opacity=".55"><path d="M1010,770 l10,-6 l4,8z"/><path d="M1060,782 l12,-4 l-2,8z"/><path d="M1110,766 l8,-8 l5,9z"/><path d="M1290,826 l10,-5 l3,7z"/></g>
-<!-- débris -->
-<g fill="#0d0e0b"><path d="M880,900 l40,-40 l60,10 l30,30z"/><path d="M1130,900 l20,-22 l70,6 l14,16z"/><rect x="980" y="700" width="90" height="8" transform="rotate(-8 1020 704)"/></g>
-<!-- poussière -->
-<g class="u-dust" fill="#ffe7c2">
-  <circle cx="980" cy="420" r="2.2" opacity=".7"/><circle cx="1040" cy="520" r="1.6" opacity=".6"/><circle cx="1110" cy="360" r="1.8" opacity=".5"/><circle cx="1200" cy="600" r="2.4" opacity=".55"/><circle cx="1260" cy="460" r="1.4" opacity=".6"/><circle cx="1320" cy="380" r="2" opacity=".5"/><circle cx="1380" cy="560" r="1.6" opacity=".65"/><circle cx="1010" cy="640" r="1.4" opacity=".5"/><circle cx="1150" cy="700" r="2" opacity=".45"/><circle cx="930" cy="560" r="1.5" opacity=".5"/>
-</g>
-<!-- grain + vignette -->
-<rect width="1600" height="900" fill="#fff" filter="url(#u-grain)" opacity=".08"/>
-<rect width="1600" height="900" fill="url(#u-vig)"/>
-</svg></div><div class="art" data-art="grottes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-<defs>
-  <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26405e"/><stop offset=".45" stop-color="#8f7a8a"/><stop offset=".8" stop-color="#eba873"/><stop offset="1" stop-color="#f7d79c"/></linearGradient>
-  <linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8a8f"/><stop offset=".5" stop-color="#2b5f68"/><stop offset="1" stop-color="#173c44"/></linearGradient>
-  <linearGradient id="g-chalk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7ead2"/><stop offset=".55" stop-color="#e6d6b8"/><stop offset="1" stop-color="#a99a80"/></linearGradient>
-  <linearGradient id="g-chalkV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#3a2f22" stop-opacity=".25"/><stop offset="1" stop-color="#2b241b" stop-opacity=".55"/></linearGradient>
-  <linearGradient id="g-beach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6152"/><stop offset=".35" stop-color="#3a332b"/><stop offset="1" stop-color="#15130f"/></linearGradient>
-  <linearGradient id="g-wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c58a" stop-opacity=".55"/><stop offset="1" stop-color="#f3c58a" stop-opacity="0"/></linearGradient>
-  <radialGradient id="g-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3d2"/><stop offset=".25" stop-color="#ffd98f" stop-opacity=".9"/><stop offset="1" stop-color="#ffb46a" stop-opacity="0"/></radialGradient>
-  <radialGradient id="g-glow" cx=".62" cy=".6" r=".55"><stop offset="0" stop-color="#ffcf8f" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf8f" stop-opacity="0"/></radialGradient>
-  <filter id="g-rock" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".011 .016" numOctaves="5" seed="3" result="n"/><feDiffuseLighting in="n" surfaceScale="5" lighting-color="#c79a6a" result="l"><feDistantLight azimuth="20" elevation="38"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in"/></filter>
-  <radialGradient id="g-cavevig" cx=".66" cy=".55" r=".62"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
-  <linearGradient id="g-refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eadbbd" stop-opacity=".45"/><stop offset="1" stop-color="#eadbbd" stop-opacity="0"/></linearGradient>
-  <filter id="g-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-  <filter id="g-blur"><feGaussianBlur stdDeviation="10"/></filter>
-  <filter id="g-rim"><feGaussianBlur stdDeviation="5"/></filter>
-  <clipPath id="g-cliffclip"><path d="M1600,236 L1600,580 L1012,580 C1020,520 1040,430 1062,350 C1072,316 1090,298 1130,290 C1260,262 1440,244 1600,236 Z M1056,580 C1066,520 1090,440 1140,420 C1190,402 1230,440 1250,500 L1262,580 Z" clip-rule="evenodd"/></clipPath>
-  <path id="g-opening" d="M600,900 L588,840 C580,800 560,770 566,720 L556,650 C548,600 560,560 552,510 L570,450 C584,400 600,370 630,330 L660,290 C690,250 720,232 760,200 L800,186 C840,160 880,150 920,140 L980,128 C1020,118 1060,124 1100,116 L1160,120 C1210,114 1250,126 1300,132 L1350,150 C1400,160 1430,186 1460,206 L1500,240 C1530,280 1550,320 1560,370 L1572,430 C1580,480 1570,520 1580,570 L1574,640 C1570,700 1560,760 1556,820 L1540,900 Z"/>
-</defs>
-
-<!-- ciel et soleil -->
-<rect width="1600" height="600" fill="url(#g-sky)"/>
-<circle cx="700" cy="548" r="150" fill="url(#g-sun)"/>
-<circle cx="700" cy="556" r="30" fill="#fff1cc"/>
-<g fill="#f3c9a0" opacity=".5"><ellipse cx="860" cy="330" rx="160" ry="10"/><ellipse cx="1040" cy="300" rx="120" ry="7"/><ellipse cx="760" cy="400" rx="110" ry="6"/></g>
-<!-- mer -->
-<rect y="560" width="1600" height="200" fill="url(#g-sea)"/>
-<rect y="560" width="1600" height="3" fill="#ffe2ad" opacity=".55"/>
-<g class="g-shimmer" fill="#ffe1a6">
-  <rect x="660" y="572" width="80" height="3" opacity=".8"/><rect x="640" y="586" width="120" height="3" opacity=".7"/><rect x="620" y="602" width="150" height="3" opacity=".55"/><rect x="600" y="622" width="190" height="4" opacity=".45"/><rect x="580" y="646" width="230" height="4" opacity=".35"/><rect x="560" y="674" width="260" height="5" opacity=".25"/>
-</g>
-<!-- falaises d'Étretat : l'Aiguille et la Porte d'Aval -->
-<path d="M930,582 C936,520 940,452 948,388 C951,378 956,378 959,388 C966,452 970,520 978,582 Z" fill="url(#g-chalk)"/>
-<path d="M953,382 C958,450 964,520 978,582 L962,582 C958,520 955,450 953,382 Z" fill="#9c8d74" opacity=".55"/>
-<g clip-path="url(#g-cliffclip)">
-  <rect x="1000" y="220" width="600" height="380" fill="url(#g-chalk)"/>
-  <g fill="none" stroke="#7d725f" stroke-width="1.6" opacity=".38">
-    <path d="M1000,318 C1200,312 1400,306 1600,300"/><path d="M1000,346 C1200,342 1400,336 1600,332"/><path d="M1000,378 C1200,372 1400,368 1600,364"/><path d="M1000,412 C1200,408 1400,402 1600,398"/><path d="M1000,448 C1200,444 1400,440 1600,436"/><path d="M1000,486 C1200,482 1400,478 1600,474"/><path d="M1000,524 C1200,520 1400,516 1600,512"/>
-  </g>
-  <g stroke="#8b7f69" stroke-width="1.2" opacity=".22" fill="none"><path d="M1330,290 c4,60 -3,120 2,180 s-2,70 1,100"/><path d="M1452,272 c-3,70 4,140 -1,210 s3,60 0,90"/><path d="M1540,262 c3,90 -2,170 2,250"/></g>
-  <rect x="1000" y="220" width="600" height="380" fill="url(#g-chalkV)"/>
-  
-</g>
-<path d="M1140,420 C1190,402 1230,440 1250,500 L1262,580 L1240,580 C1232,520 1220,466 1190,440 C1176,430 1160,424 1140,422 Z" fill="#8c7f68" opacity=".55"/>
-<path d="M1600,236 C1440,244 1260,262 1130,290 C1090,298 1072,316 1062,350" fill="none" stroke="#6a8a46" stroke-width="9" stroke-linecap="round"/>
-<!-- reflets des falaises -->
-<g fill="url(#g-refl)"><path d="M1012,580 L1056,580 L1050,660 L1018,660 Z"/><path d="M1262,580 L1600,580 L1600,670 L1272,670 Z"/><path d="M932,582 L976,582 L968,650 L940,650 Z"/></g>
-<!-- mouettes -->
-<g class="g-gulls" fill="none" stroke="#2a2a30" stroke-width="3" stroke-linecap="round">
-  <path d="M820,300 q10,-10 20,0 q10,-10 20,0"/><path d="M880,340 q7,-7 14,0 q7,-7 14,0"/><path d="M1180,200 q8,-8 16,0 q8,-8 16,0"/>
-</g>
-<!-- plage de galets à marée basse -->
-<path d="M0,760 C300,730 600,720 900,728 C1150,734 1400,720 1600,706 L1600,900 L0,900 Z" fill="url(#g-beach)"/>
-<path d="M0,760 C300,730 600,720 900,728 C1150,734 1400,720 1600,706 L1600,740 C1400,752 1150,764 900,758 C600,752 300,760 0,790 Z" fill="url(#g-wet)"/>
-<g fill="#2a251f"><ellipse cx="820" cy="800" rx="26" ry="9"/><ellipse cx="1000" cy="830" rx="34" ry="11"/><ellipse cx="1220" cy="790" rx="22" ry="8"/><ellipse cx="1380" cy="850" rx="40" ry="13"/><ellipse cx="700" cy="860" rx="30" ry="10"/><ellipse cx="1110" cy="880" rx="50" ry="15"/></g>
-<g fill="#f2c88f" opacity=".35"><ellipse cx="814" cy="795" rx="10" ry="2.5"/><ellipse cx="992" cy="824" rx="14" ry="3"/><ellipse cx="1372" cy="844" rx="16" ry="3"/></g>
-<!-- lueur chaude qui entre dans la grotte -->
-<rect width="1600" height="900" fill="url(#g-glow)"/>
-<!-- la grotte autour de nous -->
-<path d="M0,0 H1600 V900 H0 Z M600,900 L588,840 C580,800 560,770 566,720 L556,650 C548,600 560,560 552,510 L570,450 C584,400 600,370 630,330 L660,290 C690,250 720,232 760,200 L800,186 C840,160 880,150 920,140 L980,128 C1020,118 1060,124 1100,116 L1160,120 C1210,114 1250,126 1300,132 L1350,150 C1400,160 1430,186 1460,206 L1500,240 C1530,280 1550,320 1560,370 L1572,430 C1580,480 1570,520 1580,570 L1574,640 C1570,700 1560,760 1556,820 L1540,900 Z" fill="#100e0c" fill-rule="evenodd"/>
-<path d="M0,0 H1600 V900 H0 Z M600,900 L588,840 C580,800 560,770 566,720 L556,650 C548,600 560,560 552,510 L570,450 C584,400 600,370 630,330 L660,290 C690,250 720,232 760,200 L800,186 C840,160 880,150 920,140 L980,128 C1020,118 1060,124 1100,116 L1160,120 C1210,114 1250,126 1300,132 L1350,150 C1400,160 1430,186 1460,206 L1500,240 C1530,280 1550,320 1560,370 L1572,430 C1580,480 1570,520 1580,570 L1574,640 C1570,700 1560,760 1556,820 L1540,900 Z" fill="#000" fill-rule="evenodd" filter="url(#g-rock)" opacity=".2" style="mix-blend-mode:screen"/>
-<path d="M0,0 H1600 V900 H0 Z" fill="url(#g-cavevig)"/>
-<!-- bord de la grotte éclairé -->
-<use href="#g-opening" fill="none" stroke="#f3b878" stroke-width="10" opacity=".45" filter="url(#g-rim)"/>
-<use href="#g-opening" fill="none" stroke="#2a221b" stroke-width="18" opacity=".9"/>
-<!-- stalactites et rochers -->
-<linearGradient id="g-stal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b2e22"/><stop offset=".5" stop-color="#1a140f"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
-<g fill="url(#g-stal)">
-  <path d="M790,188 C796,214 806,246 812,262 C818,240 824,212 836,176 Z"/>
-  <path d="M968,130 C972,160 978,196 984,214 C990,190 994,160 1004,124 Z"/>
-  <path d="M1150,120 C1154,140 1158,160 1162,172 C1168,152 1172,136 1180,118 Z"/>
-  <path d="M1318,136 C1324,170 1332,204 1338,222 C1344,196 1350,168 1362,150 Z"/>
-  <path d="M1470,214 C1476,236 1482,256 1486,268 C1492,248 1498,232 1508,226 Z"/>
-  <path d="M600,900 C612,846 650,808 704,798 C760,790 804,826 818,900 Z"/>
-  <path d="M1452,900 C1462,856 1498,826 1546,824 L1560,900 Z"/>
-</g>
-<g fill="none" stroke="#f3b878" stroke-width="2" opacity=".35"><path d="M812,262 C806,246 798,220 792,196"/><path d="M984,214 C978,196 972,164 970,140"/><path d="M1338,222 C1332,204 1324,172 1320,146"/></g>
-<g fill="#f3b878" opacity=".25"><path d="M700,790 C760,782 800,820 812,900 L806,900 C796,830 760,796 702,796 Z"/></g>
-<!-- grain -->
-<rect width="1600" height="900" fill="#fff" filter="url(#g-grain)" opacity=".06"/>
-</svg></div><div class="wrap hero">
+<section id="top"><div class="art" data-art="urbex"><img src="/img/hero-urbex.webp" width="1300" height="940" alt=""></div><div class="art" data-art="grottes"><img src="/img/hero-grottes.webp" width="1300" height="940" alt="" loading="lazy"></div><div class="wrap hero">
   <div class="tabs tabsbox" role="tablist" aria-label="Thème de la carte"></div>
   <span class="tag" id="hTag">Urbex · 100 % légal</span>
   <h1 id="hTitle">Explore la France oubliée.</h1>
@@ -402,7 +191,7 @@ footer a:hover{color:var(--red)!important}
 .panel h2{font-size:40px}
 .state{justify-self:start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--ink);color:var(--bg)}
 .state.ok{background:var(--moss);color:var(--card)}
-.big{font:800 extra-expanded 60px/1 Archivo,system-ui,sans-serif;color:var(--red)}
+.big{font:600 60px/1 Besley,Georgia,serif;color:var(--red)}
 .rows{display:grid;gap:7px}
 .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
 .bar{height:12px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
@@ -437,7 +226,7 @@ footer a:hover{color:var(--red)!important}
   <div class="hgrid">
     <div>
       <div class="map">
-        <svg id="svg" role="img" aria-label="Carte des régions et départements de France métropolitaine"><defs><pattern id="mdots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="2.1" style="fill:var(--red)"/></pattern></defs><g id="dg"></g><g id="holo" aria-hidden="true"><path class="frdots" transform="scale(2)" d="M932 866 940 873 932 877 933 885 944 896 935 905 936 910 948 911 941 925 955 932 947 941 954 949 968 956 968 960 976 963 989 931 990 905 1000 887 998 845 993 833 995 821 993 803 985 802 985 827 983 832 977 828 971 828 963 837 954 838 939 850 939 858ZM24 254 23 273 46 268 45 273 53 273 54 277 48 278 38 277 37 272 34 280 38 281 38 289 43 283 54 286 56 296 27 300 46 310 51 326 63 325 67 320 77 320 77 316 86 326 107 329 113 336 124 336 134 347 135 358 135 349 159 343 163 347 160 351 150 350 154 355 165 356 168 352 180 355 178 360 181 363 174 368 177 377 191 382 200 378 201 388 196 392 208 396 213 401 201 416 202 423 221 444 225 455 265 477 266 473 271 474 272 478 265 487 271 492 276 503 273 505 275 509 269 518 270 524 265 524 267 516 264 506 252 500 254 508 263 519 264 533 279 543 296 563 308 599 301 595 293 569 274 548 269 557 262 639 269 626 278 637 267 637 262 648 249 735 239 759 226 765 230 772 237 771 239 776 245 773 254 776 248 794 250 797 255 798 259 790 262 797 284 806 297 805 299 812 309 823 327 817 347 832 360 828 368 833 373 829 394 832 392 823 397 815 423 824 428 830 440 829 447 840 453 836 466 840 469 844 466 851 480 856 484 864 502 857 518 867 530 866 530 861 544 855 555 854 559 858 564 857 562 850 556 846 558 797 569 780 579 773 587 774 594 766 619 748 627 747 630 753 637 756 656 757 660 759 661 765 666 767 679 768 680 761 685 759 692 768 711 766 714 781 735 784 744 790 746 796 752 789 765 793 768 798 771 790 782 792 785 787 795 783 799 785 805 775 799 773 808 761 818 759 823 747 833 746 836 737 861 723 859 716 873 698 872 685 850 690 826 679 818 666 821 659 816 650 821 645 824 635 830 635 830 632 826 619 809 613 808 602 803 601 801 593 809 588 818 590 823 582 830 582 835 577 833 571 838 563 826 553 825 540 813 531 813 521 821 519 828 511 822 499 817 499 818 492 812 490 816 476 810 471 812 466 792 464 784 470 778 468 774 476 778 481 766 490 756 490 755 484 765 479 769 468 762 462 768 450 765 447 787 429 787 412 805 401 829 371 818 369 825 356 835 355 837 361 851 362 865 348 861 336 868 308 865 294 875 274 882 243 900 225 909 210 889 201 871 202 862 197 856 189 846 195 829 195 828 188 821 185 814 186 814 192 808 190 795 166 776 157 757 162 742 151 721 157 718 148 711 145 707 138 701 138 689 128 679 128 681 117 675 111 681 93 673 95 667 108 655 113 635 112 630 106 636 100 631 94 635 81 622 73 615 75 604 73 601 77 594 59 572 56 570 39 560 29 546 39 540 37 533 28 528 27 527 14 521 0 470 13 456 22 454 68 457 72 453 80 463 90 453 87 447 97 430 111 387 123 361 137 353 156 366 164 342 177 333 179 320 174 284 168 271 171 259 153 264 146 261 138 251 137 238 143 216 135 216 140 222 146 220 155 225 170 239 186 243 214 239 223 241 233 252 241 248 244 222 245 223 238 219 237 210 244 202 244 199 249 193 242 189 245 190 239 180 242 164 255 147 235 148 232 141 229 142 225 137 220 130 223 128 220 116 227 107 225 103 239 91 236 85 238 85 243 78 241 77 234 60 241 51 239 37 244ZM242 481 245 485 261 489 260 486 246 479Z"/><path class="fredge" transform="scale(2)" d="M932 866 940 873 932 877 933 885 944 896 935 905 936 910 948 911 941 925 955 932 947 941 954 949 968 956 968 960 976 963 989 931 990 905 1000 887 998 845 993 833 995 821 993 803 985 802 985 827 983 832 977 828 971 828 963 837 954 838 939 850 939 858ZM24 254 23 273 46 268 45 273 53 273 54 277 48 278 38 277 37 272 34 280 38 281 38 289 43 283 54 286 56 296 27 300 46 310 51 326 63 325 67 320 77 320 77 316 86 326 107 329 113 336 124 336 134 347 135 358 135 349 159 343 163 347 160 351 150 350 154 355 165 356 168 352 180 355 178 360 181 363 174 368 177 377 191 382 200 378 201 388 196 392 208 396 213 401 201 416 202 423 221 444 225 455 265 477 266 473 271 474 272 478 265 487 271 492 276 503 273 505 275 509 269 518 270 524 265 524 267 516 264 506 252 500 254 508 263 519 264 533 279 543 296 563 308 599 301 595 293 569 274 548 269 557 262 639 269 626 278 637 267 637 262 648 249 735 239 759 226 765 230 772 237 771 239 776 245 773 254 776 248 794 250 797 255 798 259 790 262 797 284 806 297 805 299 812 309 823 327 817 347 832 360 828 368 833 373 829 394 832 392 823 397 815 423 824 428 830 440 829 447 840 453 836 466 840 469 844 466 851 480 856 484 864 502 857 518 867 530 866 530 861 544 855 555 854 559 858 564 857 562 850 556 846 558 797 569 780 579 773 587 774 594 766 619 748 627 747 630 753 637 756 656 757 660 759 661 765 666 767 679 768 680 761 685 759 692 768 711 766 714 781 735 784 744 790 746 796 752 789 765 793 768 798 771 790 782 792 785 787 795 783 799 785 805 775 799 773 808 761 818 759 823 747 833 746 836 737 861 723 859 716 873 698 872 685 850 690 826 679 818 666 821 659 816 650 821 645 824 635 830 635 830 632 826 619 809 613 808 602 803 601 801 593 809 588 818 590 823 582 830 582 835 577 833 571 838 563 826 553 825 540 813 531 813 521 821 519 828 511 822 499 817 499 818 492 812 490 816 476 810 471 812 466 792 464 784 470 778 468 774 476 778 481 766 490 756 490 755 484 765 479 769 468 762 462 768 450 765 447 787 429 787 412 805 401 829 371 818 369 825 356 835 355 837 361 851 362 865 348 861 336 868 308 865 294 875 274 882 243 900 225 909 210 889 201 871 202 862 197 856 189 846 195 829 195 828 188 821 185 814 186 814 192 808 190 795 166 776 157 757 162 742 151 721 157 718 148 711 145 707 138 701 138 689 128 679 128 681 117 675 111 681 93 673 95 667 108 655 113 635 112 630 106 636 100 631 94 635 81 622 73 615 75 604 73 601 77 594 59 572 56 570 39 560 29 546 39 540 37 533 28 528 27 527 14 521 0 470 13 456 22 454 68 457 72 453 80 463 90 453 87 447 97 430 111 387 123 361 137 353 156 366 164 342 177 333 179 320 174 284 168 271 171 259 153 264 146 261 138 251 137 238 143 216 135 216 140 222 146 220 155 225 170 239 186 243 214 239 223 241 233 252 241 248 244 222 245 223 238 219 237 210 244 202 244 199 249 193 242 189 245 190 239 180 242 164 255 147 235 148 232 141 229 142 225 137 220 130 223 128 220 116 227 107 225 103 239 91 236 85 238 85 243 78 241 77 234 60 241 51 239 37 244ZM242 481 245 485 261 489 260 486 246 479Z"/></g><g id="liftS" aria-hidden="true"></g><g id="liftH" aria-hidden="true"></g><g id="labels"></g><g id="pins"></g><g id="me"></g></svg>
+        <svg id="svg" role="img" aria-label="Carte des régions et départements de France métropolitaine"><defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs><image id="topimg" x="-60" y="-60" width="2120" height="2046" preserveAspectRatio="none"/><path id="ctrl"/><g id="dg"></g><g id="liftS" aria-hidden="true"></g><g id="liftH" aria-hidden="true"></g><g id="labels"></g><g id="pins"></g><g id="me"></g></svg>
         <div class="goto"><label for="goto" style="position:absolute;left:-9999px">Aller à une région ou un département</label><select id="goto"></select></div>
         <div class="tools"><button id="zin" type="button" aria-label="Zoomer">+</button><button id="zout" type="button" aria-label="Dézoomer">−</button><button id="zreset" type="button" aria-label="Voir toute la France">⤢</button><button id="locate" type="button" aria-label="Me localiser sur la carte" title="Me localiser"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2"/></svg></button></div>
         <div class="hint" id="hint">Molette ou pincement pour zoomer, glisser pour te déplacer</div>
@@ -453,7 +242,7 @@ footer a:hover{color:var(--red)!important}
 #comment{background:var(--ink);color:var(--bg)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}
 .steps div{border-top:4px solid var(--red);padding-top:12px}
-.steps b{display:block;font:800 extra-expanded 40px/1 Archivo,system-ui,sans-serif;color:var(--red)}
+.steps b{display:block;font:600 40px/1 Besley,Georgia,serif;color:var(--red)}
 .steps h3{font-size:26px;margin:6px 0}
 .steps p{margin:0;color:light-dark(#c9c7bf,#45473f)}
 </style>
@@ -487,7 +276,7 @@ footer a:hover{color:var(--red)!important}
 .offer{border:2px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
 .offer.hot{border-color:var(--red)}
 .offer h3{font-size:26px}
-.price{font:800 extra-expanded 48px/1 Archivo,system-ui,sans-serif;color:var(--red)}
+.price{font:600 48px/1 Besley,Georgia,serif;color:var(--red)}
 .price s{font-size:.5em;color:var(--mute);margin-inline-start:6px}
 .offer p{margin:0;font-size:15px}
 .offer .t{align-self:start;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}
@@ -553,7 +342,7 @@ footer button{min-height:36px;font-size:14px;border-width:1px;margin-top:10px}
 <style>
 .cartbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:var(--bg);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
 .cartbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}
-.cartbar b{font:800 extra-expanded 26px/1 Archivo,system-ui,sans-serif}
+.cartbar b{font:600 26px/1 Besley,Georgia,serif}
 .cartbar s{opacity:.6;margin-inline-start:6px;font-size:14px}
 .cartbar small{display:block;font-size:13px;opacity:.8}
 .drawer{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;justify-content:flex-end}
@@ -563,7 +352,7 @@ footer button{min-height:36px;font-size:14px;border-width:1px;margin-top:10px}
 .line{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
 .line button{min-height:34px;border-width:1px;font-size:13px}
 .line.d{color:var(--moss);font-weight:700}
-.tot{display:flex;justify-content:space-between;font:800 extra-expanded 32px/1 Archivo,system-ui,sans-serif}
+.tot{display:flex;justify-content:space-between;font:600 32px/1 Besley,Georgia,serif}
 .nudge{background:var(--card);border-left:4px solid var(--red);padding:10px 12px;font-size:14px}
 .done{text-align:center;display:grid;gap:10px}
 </style>
@@ -584,7 +373,7 @@ footer button{min-height:36px;font-size:14px;border-width:1px;margin-top:10px}
 const $=i=>document.getElementById(i),root=document.documentElement;
 const MOON=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a7.5 7.5 0 1 0 11.5 11.5z"/></svg>`,SUN=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>`;
 const sys=matchMedia("(prefers-color-scheme: dark)");
-const isDark=()=>root.dataset.theme!=="light";
+const isDark=()=>root.dataset.theme==="dark";
 function paint(){const d=isDark(),b=$("theme");b.innerHTML=d?SUN:MOON;b.setAttribute("aria-label",d?"Passer en mode clair":"Passer en mode sombre");b.title=d?"Mode clair":"Mode sombre";$("themeM").innerHTML=(d?SUN:MOON)+(d?"Mode clair":"Mode sombre");}
 const flip=()=>{const t=isDark()?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("sdf-theme",JSON.stringify(t));}catch(e){}paint();};
 $("theme").addEventListener("click",flip);$("themeM").addEventListener("click",flip);
@@ -699,7 +488,7 @@ const isOpen=c=>owned.has("FR")||owned.has(c)||owned.has(regOf[c]?.id);
 const regOpen=R=>owned.has("FR")||owned.has(R.id)||R.codes.every(c=>!byCode[c]||owned.has(c));
 const rcount=R=>R.codes.reduce((a,c)=>a+count(c),0);
 const spots=()=>Object.entries(unlocked).flatMap(([d,ls])=>isOpen(d)?ls.map(l=>({...l,dep:d})):[]);
-let sel=null,selR=null,pinSel=null,around=false,ME=null,meWatch=null,meCentered=false;
+let hov=null,hovRaf=0;const liftKey={S:"",H:""};let sel=null,selR=null,pinSel=null,around=false,ME=null,meWatch=null,meCentered=false;
 
 /* dessin de la carte */
 $("dg").innerHTML=DEPS.map(d=>`<path class="dep" data-c="${d.c}" style="--c:${regOf[d.c]?.col||"var(--land)"}" d="${d.r.map(r=>"M"+r.join(" ").replace(/(\S+) (\S+)/g,"$1,$2").replace(/ /g,"L")+"Z").join("")}"><title>${esc(d.n)} (${d.c})</title></path>`).join("");
@@ -785,7 +574,9 @@ function aroundPanel(P){
     <p class="demo">Ta position reste sur ton appareil : elle n'est jamais envoyée ni enregistrée.</p>`;
   $("toR")?.addEventListener("click",e=>{e.preventDefault();selectReg(R.id);});
 }
-function drawTabs(){
+const TOP={urbex:"/img/relief-urbex.webp",grottes:"/img/relief-grottes.webp"};
+fetch("/img/courbes.txt").then(r=>r.ok?r.text():"").then(d=>$("ctrl").setAttribute("d",d)).catch(()=>{});
+function drawTabs(){$("topimg").setAttribute("href",TOP[LK]);liftKey.S=liftKey.H="";
   const L=LAYERS[LK];$("mapTitle").textContent=LK==="grottes"?"Les grottes à visiter, région par région":"L'urbex légal, région par région";$("hTag").textContent=L.tag;$("hTitle").textContent=L.title;$("hLead").textContent=L.lead;
   $("key").innerHTML=L.key.map(([c,t])=>`<span><i style="background:${c}"></i>${esc(t)}</span>`).join("");
   const tabs=Object.entries(LAYERS).map(([k,l])=>{const n=Object.values(D[k].info).reduce((a,v)=>a+(v.n||0),0);return `<button type="button" role="tab" data-l="${k}" aria-selected="${k===LK}">${esc(l.nom)}<small>${n?n+" lieux":"bientôt"}</small></button>`;}).join("");
@@ -914,14 +705,16 @@ svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
 /* relief 3D : survol et ouverture des régions */
 const PD=Object.fromEntries(DEPS.map(d=>[d.c,d.r.map(r=>"M"+r.join(" ").replace(/(\S+) (\S+)/g,"$1,$2").replace(/ /g,"L")+"Z").join("")]));
 const regCodes=id=>(regById[id]?.codes||[]).filter(c=>PD[c]);
-let hov=null,hovRaf=0;const liftKey={S:"",H:""};
+
 function slab3(codes,cls,lift,up){
-  if(!codes.length)return"";const d=codes.map(c=>PD[c]).join(""),N=6;let o=`<g class="slab3 ${cls}" style="--lift:${lift}">`;
-  for(let i=1;i<=N;i++){const k=up?(i-1)/N:i/N;o+=`<path class="ly3" d="${d}" style="--k:${up?k.toFixed(3):(-k).toFixed(3)};opacity:${up?(0.12+0.5*k).toFixed(2):(0.62-0.5*k).toFixed(2)}"/>`;}
-  return o+`<path class="top3" d="${d}" style="--k:${up?1:0}"/></g>`;
+  if(!codes.length)return"";const d=codes.map(c=>PD[c]).join(""),N=8,id="clip"+cls;
+  let o=`<g class="slab3 ${cls}" style="--lift:${lift}"><clipPath id="${id}"><path d="${d}"/></clipPath><path class="sh3" d="${d}" filter="url(#soft)"/>`;
+  for(let i=0;i<N;i++){const k=up?i/N:-(N-i)/N;o+=`<path class="ly3${i%2?" b":""}" d="${d}" style="--k:${k.toFixed(3)}"/>`;}
+  return o+`<g class="top3" style="--k:${up?1:0}"><g clip-path="url(#${id})"><image href="${TOP[LK]}" x="-60" y="-60" width="2120" height="2046" preserveAspectRatio="none"/></g><path class="rim" d="${d}"/></g></g>`;
 }
 function setLift(id,key,html){if(liftKey[id]===key)return;liftKey[id]=key;$("lift"+id).innerHTML=html;}
 function drawLift(){
+  svg.classList.toggle("hassel",!!(sel||selR));
   if(!$("liftS"))return;
   if(sel)setLift("S","d"+sel,slab3([sel],"sel",14,false));
   else if(selR)setLift("S","r"+selR,slab3(regCodes(selR),"sel",12,false));
@@ -954,82 +747,83 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 </script>
 
-<style id="palette">
+
+
+<style id="design">
 @view-transition{navigation:auto}
-:root{color-scheme:dark;--bg:light-dark(#eef3f7,#07101d);--card:light-dark(#ffffff,#0d1a2c);--ink:light-dark(#07101d,#e7f0f7);--mute:light-dark(#4f6275,#8ea3b9);--line:light-dark(#c9d6e2,#1c2e45);--red:light-dark(#0a6d8f,#6fe7ff);--on:light-dark(#fff,#07101d);--hot:#ff2e7e;--moss:light-dark(#1f6f5a,#1f6f5a);--land:light-dark(#dfe8ef,#12223a)}
+:root{color-scheme:light;--bg:light-dark(#f0e9dc,#211a15);--card:light-dark(#faf6ed,#2d241d);--ink:light-dark(#32251c,#f0e6d6);--mute:light-dark(#6d5c4e,#b8a792);--line:light-dark(#d6c8b0,#4a3c30);--red:light-dark(#a3281d,#e0755f);--on:light-dark(#fff8ee,#211a15);--hot:#b52b1f;--moss:light-dark(#5b6238,#6b7345);--land:transparent;--table:light-dark(#e3d8c3,#2a211a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-layer=grottes]{--red:light-dark(#0b7a5c,#74f0c4)}
-body{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--mute) 22%,transparent) 1px,transparent 1.5px) 0 0/28px 28px,var(--bg)}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:-.02em;font-weight:800}
-h2{font-size:clamp(24px,3.2vw,38px)}
-.hero h1{font-size:clamp(30px,4.8vw,54px)}
-.sheet h2{font-size:28px}
-.logo{font:800 extra-expanded 17px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em}
-@media (max-width:420px){.logo{font-size:14px}}
-.big{font-size:46px}.price{font-size:38px}.stats b{font-size:34px}.steps b{font-size:30px}.tot{font-size:26px}.cartbar b{font-size:22px}
-header{background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);border-bottom:1px solid var(--line);view-transition-name:site-header}
+:root[data-layer=grottes]{--red:light-dark(#7b4a27,#d0a071)}
+html,body{background:var(--bg)}
+h1,h2,h3{font-family:Besley,Georgia,serif;font-stretch:100%;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,40px)}.sheet h2{font-size:28px}.panel h2{font-size:30px}
+.logo{font:600 21px/1 Besley,Georgia,serif;letter-spacing:-.01em}
+@media (max-width:420px){.logo{font-size:18px}}
+.big{font-size:48px}.price{font-size:40px}.steps b{font-size:32px}.tot{font-size:26px}.cartbar b{font-size:22px}
+header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);view-transition-name:site-header}
 header nav a:hover,header .icon:hover{color:var(--red)}
-.promo{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);font-weight:600}
-button{border-width:1px;border-color:var(--line);border-radius:10px}
-.cta{background:var(--red);border-color:var(--red);color:var(--on);border-radius:999px}
-.cta:hover{filter:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 20%,transparent),0 0 24px color-mix(in srgb,var(--red) 35%,transparent)}
-.cartbtn,.skip,.hero .tag,.offer .t{color:var(--on)}
-.hero .tabs button[aria-selected=true],.hero .tabs button[aria-selected=true] small{color:var(--on)}
-.tabs button[aria-selected=true]{color:var(--on)!important}
-.pin{fill:var(--hot);stroke:light-dark(#fff,#07101d);filter:drop-shadow(0 0 3px rgba(255,46,126,.8))}
-.pin.on{fill:var(--ink);stroke:var(--hot)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--hot)}
-.hero h1 span{color:inherit}
-#top .art{filter:grayscale(1) sepia(1) hue-rotate(155deg) saturate(2.4) brightness(.78) contrast(1.08)}
-:root[data-layer=grottes] #top .art{filter:grayscale(1) sepia(1) hue-rotate(110deg) saturate(2) brightness(.78) contrast(1.08)}
-@media (prefers-reduced-motion:no-preference){
-  ::view-transition-old(root){animation:vt-out .3s ease both}
-  ::view-transition-new(root){animation:vt-in .45s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes vt-out{to{opacity:0;transform:scale(.985)}}
-  @keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
-  #panel>*{animation:pf .32s cubic-bezier(.2,.8,.2,1) both}
-  #panel>*:nth-child(2){animation-delay:.03s}#panel>*:nth-child(3){animation-delay:.06s}#panel>*:nth-child(n+4){animation-delay:.09s}
-  @keyframes pf{from{opacity:0;transform:translateY(8px)}}
-  .drawer:not([hidden]){animation:dfade .25s ease both}
-  .drawer:not([hidden]) .sheet{animation:dslide .38s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes dfade{from{background:rgba(0,0,0,0)}}
-  @keyframes dslide{from{transform:translateX(40px);opacity:0}}
-  .cta,button{transition:transform .12s ease,box-shadow .2s ease,background-color .15s ease}
-  .cta:active,button:active{transform:translateY(1px) scale(.985)}
-}
-.map,.panel,.excard{border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 70px -40px color-mix(in srgb,var(--red) 45%,transparent)}
-.goto select{border:1px solid var(--line);border-radius:10px}
+.promo{background:var(--ink);color:var(--bg);font-weight:500}
+button{border:1px solid var(--line);border-radius:4px}
+.cta,.cartbtn{background:var(--red);border-color:var(--red);color:var(--on);border-radius:4px;white-space:nowrap}
+.cta{white-space:normal}.cta:hover,.cartbtn:hover{filter:brightness(1.12)}
+.skip,.offer .t{color:var(--on)}
+.tabs button[aria-selected=true]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+.tabs button[aria-selected=true] small{color:inherit}
+#top{position:relative;padding:0;overflow:hidden;background:var(--table);border-bottom:1px solid var(--line)}
+#top .hero{position:relative;z-index:1;padding-block:clamp(36px,6vw,84px);min-height:min(620px,78vh);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#top .hero>*{max-width:min(500px,42vw)}
+#top .art{position:absolute;inset:0 0 0 auto;width:58%;opacity:0;transition:opacity .6s ease}
+#top .art img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(90deg,transparent,#000 26%)}
+:root:not([data-layer=grottes]) #top .art[data-art=urbex],:root[data-layer=grottes] #top .art[data-art=grottes]{opacity:1}
+:root[data-theme=dark] #top .art img{filter:brightness(.72)}
+.hero h1{font-size:clamp(36px,4.6vw,62px);line-height:1.04}
+.hero .tag{background:none;color:var(--red);padding:0;margin:20px 0 8px;font-size:15px}
+.hero .lead{color:var(--ink)}.stats b{font-size:36px}
+.hero .ghost{background:transparent}
+@media(max-width:760px){#top .art{position:absolute;inset:0 0 auto 0;width:100%;height:270px}#top .art img{-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}#top .hero{padding-top:276px;min-height:0}#top .hero>*{max-width:none}}
+.map{background:var(--table);border:1px solid var(--line);border-radius:6px}
+.panel,.excard{border:1px solid var(--line);border-radius:6px}
+.goto select{border:1px solid var(--line);border-radius:4px}
+.regs button i{display:none}
+.regs button:hover{border-color:var(--red)}
 .bar i{background:var(--red)}
-#comment{background:var(--card);color:var(--ink);border-block:1px solid var(--line)}
-.cartbar{background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);border-top:1px solid var(--line)}
-.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red)}
-.steps p{color:var(--mute)}.steps div{border-top-width:2px}.steps h3{font-size:22px}
+#comment{background:var(--table);color:var(--ink);border-block:1px solid var(--line)}
 #faq{border-block:1px solid var(--line)}
-html{background:var(--bg)}
-.dep.open,.dep.sel.open{fill:color-mix(in srgb,var(--red) 24%,var(--card))}
-.dep.sel{fill:color-mix(in srgb,var(--red) 38%,var(--card))}
-:root:not([data-theme=light]) .dep:hover{filter:brightness(1.35)}
-.cartbtn{white-space:nowrap;border-radius:999px}
-@media (max-width:480px){.cartbtn{padding:0 12px;font-size:14px}}
-</style>
-<style id="relief3d">
-#holo,#liftS,#liftH{pointer-events:none}
-.frdots{fill:url(#mdots);opacity:.16;transition:opacity .3s}
-.fredge{fill:none;stroke:var(--red);stroke-width:1.6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--red) 80%,transparent));transition:opacity .3s}
-#svg.zin .frdots,#svg.zin .fredge{opacity:0}
-.dep{stroke:color-mix(in srgb,var(--red) 28%,var(--bg))}
-.ly3{fill:none;stroke:var(--red);stroke-width:1.2;vector-effect:non-scaling-stroke;transform:translateY(calc(var(--lift) * var(--k) * var(--u,1) * -1px))}
-.top3{stroke:var(--red);stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linejoin:round;transform:translateY(calc(var(--lift) * var(--k) * var(--u,1) * -1px));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--red) 75%,transparent))}
-.slab3.hov .top3{fill:color-mix(in srgb,var(--red) 22%,transparent)}
-.slab3.sel .top3{fill:color-mix(in srgb,var(--red) 10%,transparent)}
+.steps p{color:var(--mute)}.steps div{border-top-width:1px;border-color:var(--ink)}.steps h3{font-size:22px}
+.cartbar{background:var(--card);color:var(--ink);border-top:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--red)}
+/* carte */
+#topimg{transition:opacity .4s}#svg.hassel #topimg{opacity:.5}
+:root[data-theme=dark] #topimg,:root[data-theme=dark] .top3 image{filter:brightness(.8)}
+.dep,.dep.has,.dep.sel,.dep.rsel,.dep.out{fill:transparent;filter:none;opacity:1;stroke:rgba(74,48,28,.38)}
+.dep:hover{filter:none}.dep.open,.dep.sel.open{fill:rgba(168,40,30,.13);stroke-width:var(--sw,1.5)}
+#ctrl{fill:none;stroke:#6b4426;stroke-width:.7;vector-effect:non-scaling-stroke;opacity:0;pointer-events:none;transition:opacity .4s}
+#svg.zin #ctrl{opacity:.34}
+.rg,.nm,.ct,.ctr{font-family:Archivo,system-ui,sans-serif;fill:#2c1f16;stroke:rgba(252,247,237,.92)!important}
+.ct,.ctr{fill:#a3281d}
+.pin{fill:var(--hot);stroke:#fff6ea;filter:drop-shadow(0 1px 1px rgba(40,20,10,.5))}.pin.on{fill:#2c1f16;stroke:#fff6ea}
+#liftS,#liftH{pointer-events:none}
+.sh3{fill:rgba(48,28,14,.5)}
+.slab3.hov .sh3{transform:translate(calc(var(--lift)*var(--u,1)*.55px),calc(var(--lift)*var(--u,1)*.75px))}
+.slab3.sel .sh3{transform:translate(calc(var(--lift)*var(--u,1)*.7px),calc(var(--lift)*var(--u,1)*1.7px))}
+.ly3{fill:#b9a78c}.ly3.b{fill:#a8957a}
+:root[data-layer=grottes] .ly3{fill:#6d4527}:root[data-layer=grottes] .ly3.b{fill:#9a6b42}
+.ly3,.top3{transform:translateY(calc(var(--lift)*var(--k)*var(--u,1)*-1px))}
+.rim{fill:none;stroke:rgba(74,48,28,.7);stroke-width:1;vector-effect:non-scaling-stroke}
+.slab3.hov .rim{fill:rgba(163,40,29,.16);stroke:rgba(74,48,28,.85)}
+.list button{align-items:center}
+header .icon{border-width:1px}
 #svg{transform-origin:50% 65%}
 @media (prefers-reduced-motion:no-preference){
-  .slab3 .top3,.slab3.hov .ly3{animation:rise3 .38s cubic-bezier(.2,.8,.2,1) both}
-  .slab3.sel .ly3{animation:drop3 .5s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes rise3{from{transform:translateY(0)}}
-  @keyframes drop3{from{transform:translateY(0);opacity:0}}
-  #svg.fly{animation:fly3 .8s cubic-bezier(.3,.7,.2,1)}
-  @keyframes fly3{0%{transform:none}38%{transform:perspective(1100px) rotateX(26deg) scale(.93)}100%{transform:none}}
+  ::view-transition-old(root){animation:vt-out .25s ease both}::view-transition-new(root){animation:vt-in .4s ease both}
+  @keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
+  .slab3 .top3,.slab3 .ly3,.slab3 .sh3{animation:rise3 .36s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise3{from{transform:none}}
+  #svg.fly{animation:fly3 .85s cubic-bezier(.3,.7,.2,1)}
+  @keyframes fly3{0%{transform:none}40%{transform:perspective(1000px) rotateX(38deg) scale(.94)}100%{transform:none}}
+  .drawer:not([hidden]) .sheet{animation:dslide .35s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes dslide{from{transform:translateX(40px);opacity:0}}
+  button{transition:filter .15s,background-color .15s,border-color .15s}
 }
 </style>
 </body>

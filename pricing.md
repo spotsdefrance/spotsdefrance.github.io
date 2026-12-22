@@ -17,4 +17,4 @@ Prix en euros, TTC. Paiement unique, sans abonnement. Accès à vie, mises à jo
 ## Ce qui est gratuit
 - Le nombre de lieux de chaque région et de chaque département, et le type de lieux
 
-Achat : https://spotsdefrance.github.io/carte/
+Achat : https://spots-de-france.fr/carte/
