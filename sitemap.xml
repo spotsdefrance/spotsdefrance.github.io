@@ -75,6 +75,19 @@
   <url><loc>https://spots-de-france.fr/sauts/pays-de-la-loire/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/provence-alpes-cote-d-azur/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/ile-de-france/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/auvergne-rhone-alpes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/bourgogne-franche-comte/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/bretagne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/centre-val-de-loire/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/corse/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/grand-est/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/hauts-de-france/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/normandie/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/nouvelle-aquitaine/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/occitanie/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/pays-de-la-loire/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/provence-alpes-cote-d-azur/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/ile-de-france/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/urbex/01-ain/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/urbex/02-aisne/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/urbex/03-allier/</loc><lastmod>2026-12-23</lastmod></url>
@@ -508,4 +521,98 @@
   <url><loc>https://spots-de-france.fr/sauts/83-var/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/84-vaucluse/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/85-vendee/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/01-ain/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/02-aisne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/03-allier/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/04-alpes-de-haute-provence/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/05-hautes-alpes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/06-alpes-maritimes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/07-ardeche/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/08-ardennes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/09-ariege/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/10-aube/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/11-aude/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/12-aveyron/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/13-bouches-du-rhone/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/14-calvados/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/15-cantal/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/16-charente/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/17-charente-maritime/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/18-cher/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/19-correze/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/21-cote-d-or/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/22-cotes-d-armor/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/23-creuse/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/24-dordogne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/25-doubs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/26-drome/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/27-eure/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/28-eure-et-loir/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/29-finistere/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/2a-corse-du-sud/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/2b-haute-corse/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/30-gard/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/31-haute-garonne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/32-gers/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/33-gironde/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/34-herault/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/35-ille-et-vilaine/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/36-indre/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/37-indre-et-loire/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/38-isere/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/39-jura/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/40-landes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/41-loir-et-cher/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/42-loire/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/43-haute-loire/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/44-loire-atlantique/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/45-loiret/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/46-lot/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/47-lot-et-garonne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/48-lozere/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/49-maine-et-loire/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/50-manche/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/51-marne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/52-haute-marne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/53-mayenne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/54-meurthe-et-moselle/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/55-meuse/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/56-morbihan/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/57-moselle/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/58-nievre/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/59-nord/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/60-oise/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/61-orne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/62-pas-de-calais/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/63-puy-de-dome/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/64-pyrenees-atlantiques/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/65-hautes-pyrenees/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/66-pyrenees-orientales/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/67-bas-rhin/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/68-haut-rhin/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/69-rhone/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/70-haute-saone/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/71-saone-et-loire/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/72-sarthe/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/73-savoie/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/74-haute-savoie/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/76-seine-maritime/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/77-seine-et-marne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/78-yvelines/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/79-deux-sevres/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/80-somme/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/81-tarn/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/82-tarn-et-garonne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/83-var/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/84-vaucluse/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/85-vendee/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/86-vienne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/87-haute-vienne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/88-vosges/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/89-yonne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/90-territoire-de-belfort/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/91-essonne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/92-hauts-de-seine/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/93-seine-saint-denis/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/grimpe/95-val-d-oise/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

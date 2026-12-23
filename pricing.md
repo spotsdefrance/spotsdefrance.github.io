@@ -25,7 +25,11 @@ Prix en euros, TTC. Paiement unique, sans abonnement. Accès à vie, mises à jo
 
 ## Sauts et plongeons, France entière
 - Prix : 4,90 €
-- Contenu : 159 falaises, canyons avec guide, plongeoirs publics et parcs de water jump
+- Contenu : 164 falaises, canyons avec guide, plongeoirs publics et parcs de water jump
+
+## Via ferrata et escalade, France entière
+- Prix : 9,90 €
+- Contenu : 3971 via ferrata, falaises, blocs, canyons, cascades de glace et accrobranches
 
 ## Réduction
 - −20 % sur la première carte avec le code BIENVENUE
