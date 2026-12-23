@@ -1,14 +1,20 @@
 # Spots de France
 
-> Cartes en ligne des lieux qu'on a le droit de visiter en France : urbex légal (720 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés) et grottes et cavités à visiter (540 lieux : grottes aménagées, mines, sites troglodytes, rivières souterraines, grottes marines). Chaque lieu est placé sur la carte avec une fiche d'accès, qui indique si la position est vérifiée ou approximative.
+> Cinq cartes en ligne de lieux à voir en France : urbex légal (720 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés), grottes et cavités (540 lieux), baignades en eau douce et cascades (1438 lieux), phares (270 lieux) et mégalithes (1132 lieux, carte gratuite). Chaque lieu est placé sur la carte avec une fiche qui indique d'où vient sa position.
 
-Spots de France ne référence que des lieux visitables légalement : accès libre, visite organisée ou visite sur autorisation du propriétaire. Aucun lieu privé ou interdit.
+Les cartes urbex et grottes ne référencent que des lieux visitables légalement : accès libre, visite organisée ou visite sur autorisation du propriétaire. Aucun lieu privé ou interdit.
 
-Le nombre de lieux par région et par département est visible gratuitement. L'accès aux positions et aux fiches se paie une fois par région (7,90 €) ou pour la France entière (29,90 €), sans abonnement, mises à jour comprises. Paiement par carte bancaire ou PayPal sur Payhip ; un code personnel débloque la carte.
+Les baignades viennent de la liste officielle du ministère de la Santé (saison 2026). Les cascades, gorges, phares et mégalithes viennent de données ouvertes (Wikidata, Wikipédia) et n'ont pas été vérifiés sur place.
+
+Le nombre de lieux par région et par département est visible gratuitement. Paiement unique, sans abonnement, mises à jour comprises, par carte bancaire ou PayPal sur Payhip ; un code personnel débloque la carte. Détail des prix : https://spots-de-france.fr/pricing.md
 
 ## Pages principales
 - [Accueil : choix de la carte](https://spots-de-france.fr/)
-- [Carte interactive urbex et grottes](https://spots-de-france.fr/carte/)
+- [Carte urbex](https://spots-de-france.fr/carte/?t=urbex)
+- [Carte grottes](https://spots-de-france.fr/carte/?t=grottes)
+- [Carte baignades et cascades](https://spots-de-france.fr/carte/?t=eau)
+- [Carte phares](https://spots-de-france.fr/carte/?t=phares)
+- [Carte mégalithes, gratuite](https://spots-de-france.fr/carte/?t=megalithes)
 - [Tarifs](https://spots-de-france.fr/pricing.md)
 
 ## Urbex légal par région
@@ -40,6 +46,47 @@ Le nombre de lieux par région et par département est visible gratuitement. L'a
 - [Grottes à visiter dans les Pays de la Loire](https://spots-de-france.fr/grottes/pays-de-la-loire/)
 - [Grottes à visiter en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/grottes/provence-alpes-cote-d-azur/)
 - [Grottes à visiter en Île-de-France](https://spots-de-france.fr/grottes/ile-de-france/)
+
+## Baignades et cascades par région
+- [Baignades et cascades en Auvergne-Rhône-Alpes](https://spots-de-france.fr/eau/auvergne-rhone-alpes/)
+- [Baignades et cascades en Bourgogne-Franche-Comté](https://spots-de-france.fr/eau/bourgogne-franche-comte/)
+- [Baignades et cascades en Bretagne](https://spots-de-france.fr/eau/bretagne/)
+- [Baignades et cascades en Centre-Val de Loire](https://spots-de-france.fr/eau/centre-val-de-loire/)
+- [Baignades et cascades en Corse](https://spots-de-france.fr/eau/corse/)
+- [Baignades et cascades dans le Grand Est](https://spots-de-france.fr/eau/grand-est/)
+- [Baignades et cascades dans les Hauts-de-France](https://spots-de-france.fr/eau/hauts-de-france/)
+- [Baignades et cascades en Normandie](https://spots-de-france.fr/eau/normandie/)
+- [Baignades et cascades en Nouvelle-Aquitaine](https://spots-de-france.fr/eau/nouvelle-aquitaine/)
+- [Baignades et cascades en Occitanie](https://spots-de-france.fr/eau/occitanie/)
+- [Baignades et cascades dans les Pays de la Loire](https://spots-de-france.fr/eau/pays-de-la-loire/)
+- [Baignades et cascades en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/eau/provence-alpes-cote-d-azur/)
+- [Baignades et cascades en Île-de-France](https://spots-de-france.fr/eau/ile-de-france/)
+
+## Phares par région
+- [Phares en Bretagne](https://spots-de-france.fr/phares/bretagne/)
+- [Phares en Corse](https://spots-de-france.fr/phares/corse/)
+- [Phares dans les Hauts-de-France](https://spots-de-france.fr/phares/hauts-de-france/)
+- [Phares en Normandie](https://spots-de-france.fr/phares/normandie/)
+- [Phares en Nouvelle-Aquitaine](https://spots-de-france.fr/phares/nouvelle-aquitaine/)
+- [Phares en Occitanie](https://spots-de-france.fr/phares/occitanie/)
+- [Phares dans les Pays de la Loire](https://spots-de-france.fr/phares/pays-de-la-loire/)
+- [Phares en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/phares/provence-alpes-cote-d-azur/)
+- [Phares en Île-de-France](https://spots-de-france.fr/phares/ile-de-france/)
+
+## Menhirs et dolmens par région
+- [Menhirs et dolmens en Auvergne-Rhône-Alpes](https://spots-de-france.fr/megalithes/auvergne-rhone-alpes/)
+- [Menhirs et dolmens en Bourgogne-Franche-Comté](https://spots-de-france.fr/megalithes/bourgogne-franche-comte/)
+- [Menhirs et dolmens en Bretagne](https://spots-de-france.fr/megalithes/bretagne/)
+- [Menhirs et dolmens en Centre-Val de Loire](https://spots-de-france.fr/megalithes/centre-val-de-loire/)
+- [Menhirs et dolmens en Corse](https://spots-de-france.fr/megalithes/corse/)
+- [Menhirs et dolmens dans le Grand Est](https://spots-de-france.fr/megalithes/grand-est/)
+- [Menhirs et dolmens dans les Hauts-de-France](https://spots-de-france.fr/megalithes/hauts-de-france/)
+- [Menhirs et dolmens en Normandie](https://spots-de-france.fr/megalithes/normandie/)
+- [Menhirs et dolmens en Nouvelle-Aquitaine](https://spots-de-france.fr/megalithes/nouvelle-aquitaine/)
+- [Menhirs et dolmens en Occitanie](https://spots-de-france.fr/megalithes/occitanie/)
+- [Menhirs et dolmens dans les Pays de la Loire](https://spots-de-france.fr/megalithes/pays-de-la-loire/)
+- [Menhirs et dolmens en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/megalithes/provence-alpes-cote-d-azur/)
+- [Menhirs et dolmens en Île-de-France](https://spots-de-france.fr/megalithes/ile-de-france/)
 
 ## Informations
 - [Conditions générales de vente](https://spots-de-france.fr/cgv/)

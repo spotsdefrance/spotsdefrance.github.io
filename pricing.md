@@ -2,19 +2,28 @@
 
 Prix en euros, TTC. Paiement unique, sans abonnement. Accès à vie, mises à jour comprises.
 
-## Une région (urbex légal ou grottes)
+## Urbex légal ou grottes, une région
 - Prix : 7,90 €
-- Contenu : tous les lieux de la région choisie, tous ses départements, sur la carte du thème choisi (urbex légal ou grottes)
+- Contenu : tous les lieux de la région choisie, sur la carte du thème choisi
 - 13 régions disponibles par thème
 
-## France entière (par thème)
-- Prix : 29,90 €
+## Urbex légal ou grottes, France entière
+- Prix : 29,90 € par thème
 - Contenu : les 13 régions et chaque nouveau lieu ajouté, avec un seul code
+
+## Baignades et cascades, France entière
+- Prix : 9,90 €
+- Contenu : 1438 lieux d'eau douce
+
+## Phares, France entière
+- Prix : 6,90 €
+- Contenu : 270 phares et feux
+
+## Mégalithes, France entière
+- Prix : gratuit, sans code
+- Contenu : 1132 menhirs, dolmens, allées couvertes et alignements
 
 ## Réduction
 - −20 % sur la première carte avec le code BIENVENUE
-
-## Ce qui est gratuit
-- Le nombre de lieux de chaque région et de chaque département, et le type de lieux
 
 Achat : https://spots-de-france.fr/carte/

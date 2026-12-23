@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carte interactive de l'urbex légal et des grottes en France | Spots de France</title>
-<meta name="description" content="Carte de l'urbex légal et des grottes à visiter en France, par région et par département : forts, bunkers, ruines, grottes marines. Positions GPS et fiches d'accès.">
+<title>Carte interactive : urbex légal, grottes, baignades, phares | Spots de France</title>
+<meta name="description" content="Cinq cartes de France par région et par département : urbex légal, grottes, baignades et cascades, phares, mégalithes. Positions GPS et fiches d'accès.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Spots de France">
 <meta property="og:title" content="Spots de France · Urbex légal et grottes à visiter, région par région">
-<meta property="og:description" content="Carte de l'urbex légal et des grottes à visiter en France, par région et par département : forts, bunkers, ruines, grottes marines. Positions GPS et fiches d'accès.">
+<meta property="og:description" content="Cinq cartes de France par région et par département : urbex légal, grottes, baignades et cascades, phares, mégalithes. Positions GPS et fiches d'accès.">
 <meta property="og:url" content="https://spots-de-france.fr/carte/">
 <meta property="og:image" content="https://spots-de-france.fr/og-urbex.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -136,13 +136,13 @@ footer a:hover{color:var(--red)!important}
 .stats b{display:block;font:600 44px/1 Besley,Georgia,serif;color:var(--ink)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 </style>
-<section id="top"><div class="art" data-art="urbex"><img src="/img/hero-urbex.webp" width="1300" height="940" alt=""></div><div class="art" data-art="grottes"><img src="/img/hero-grottes.webp" width="1300" height="940" alt="" loading="lazy"></div><div class="wrap hero">
+<section id="top"><div class="art"><img id="hArt" src="data:," width="1300" height="940" alt=""></div><div class="wrap hero">
   <div class="tabs tabsbox" role="tablist" aria-label="Thème de la carte"></div>
   <span class="tag" id="hTag">Urbex · 100 % légal</span>
   <h1 id="hTitle">Explore la France oubliée.</h1>
   <p class="lead" id="hLead">Forts, bunkers, villages abandonnés, ruines et friches industrielles que tu as le droit de visiter. Chaque lieu est placé sur la carte et décrit en quelques lignes : tu n'as plus qu'à prendre la route.</p>
-  <div class="stats"><div><b id="sLieux">–</b>lieux à visiter</div><div><b id="sDeps">–</b>départements couverts</div><div><b>7,90 €</b>la région, à vie</div></div>
-  <div class="acts"><a href="#carte"><button class="cta" type="button" tabindex="-1">Explorer la carte</button></a><a href="#tarifs"><button class="ghost" type="button" tabindex="-1">Voir les réductions</button></a></div>
+  <div class="stats"><div><b id="sLieux">–</b>lieux sur la carte</div><div><b id="sDeps">–</b>départements couverts</div><div><b id="sPrix">7,90 €</b><span id="sPrixT">la région, à vie</span></div></div>
+  <div class="acts"><a href="#carte"><button class="cta" type="button" tabindex="-1">Explorer la carte</button></a><a href="#tarifs"><button class="ghost" type="button" tabindex="-1">Voir les prix</button></a></div>
 </div></section>
 
 <style>
@@ -220,7 +220,7 @@ footer a:hover{color:var(--red)!important}
 <section id="carte"><div class="wrap">
   <div class="tabs tabsbox" role="tablist" aria-label="Thème de la carte"></div>
   <h2 style="margin-bottom:6px" id="mapTitle">L'urbex légal, région par région</h2>
-  <p class="lead" style="margin-bottom:14px">Le nombre de lieux de chaque région et de chaque département est visible gratuitement. Achète l'accès à une région pour voir tous ses lieux, leur position et leurs fiches.</p>
+  <p class="lead" id="mapLead" style="margin-bottom:14px">Le nombre de lieux de chaque région et de chaque département est visible gratuitement. Achète l'accès à une région pour voir tous ses lieux, leur position et leurs fiches.</p>
   <form class="find" id="find" role="search"><label for="findIn" class="sr">Chercher une région, un département ou un lieu</label><input id="findIn" type="search" list="findList" placeholder="Région, département (Calvados, 14…) ou lieu débloqué" autocomplete="off" enterkeyhint="search"><button class="cta" type="submit">Chercher</button><datalist id="findList"></datalist></form>
   <p class="msg" id="findMsg" aria-live="polite"></p>
   <div class="hgrid">
@@ -249,9 +249,9 @@ footer a:hover{color:var(--red)!important}
 <section id="comment"><div class="wrap">
   <h2>Trois étapes, et tu pars explorer</h2>
   <div class="steps">
-    <div><b>1</b><h3>Choisis ta région</h3><p>Regarde combien de lieux contient chaque région et chaque département avant de payer quoi que ce soit.</p></div>
+    <div><b>1</b><h3>Choisis ta carte</h3><p>Regarde combien de lieux contient chaque région et chaque département avant de payer quoi que ce soit.</p></div>
     <div><b>2</b><h3>Paie une seule fois</h3><p>Par carte bancaire ou PayPal, sur une page de paiement sécurisée. Tu reçois aussitôt ton code d'accès.</p></div>
-    <div><b>3</b><h3>Entre ton code</h3><p>Toute la région s'ouvre : une épingle par lieu, lien direct vers ton GPS, état d'accès et conseils pour chaque lieu.</p></div>
+    <div><b>3</b><h3>Entre ton code</h3><p>Ta carte s'ouvre : une épingle par lieu, lien direct vers ton GPS, état d'accès et conseils pour chaque lieu.</p></div>
   </div>
 </div></section>
 
@@ -287,8 +287,8 @@ footer a:hover{color:var(--red)!important}
 .ladder b{text-align:end}
 </style>
 <section id="tarifs"><div class="wrap">
-  <h2>Plus tu explores, moins tu paies</h2>
-  <p class="lead">Un paiement unique par carte, mises à jour comprises : les lieux ajoutés ensuite dans ta région s'ouvrent avec le même code.</p>
+  <h2 id="tarT">Plus tu explores, moins tu paies</h2>
+  <p class="lead" id="tarL">Un paiement unique par carte, mises à jour comprises : les lieux ajoutés ensuite dans ta région s'ouvrent avec le même code.</p>
   <div class="offers" id="offers"></div>
 </div></section>
 
@@ -300,13 +300,14 @@ details p{margin:8px 0 0;color:var(--mute)}
 </style>
 <section id="faq"><div class="wrap">
   <h2 style="margin-bottom:12px">Questions fréquentes</h2>
-  <details><summary>Est-ce vraiment légal ?</summary><p>Oui. On ne référence que des lieux ouverts au public, en accès libre ou en visite organisée. Pas de propriété privée, pas de zone militaire, pas de lieu interdit.</p></details>
+  <details><summary>Est-ce vraiment légal ?</summary><p>Oui. On ne référence que des lieux ouverts au public, en accès libre ou en visite organisée. Pas de propriété privée, pas de zone militaire, pas de lieu interdit. Pour les cascades et les mégalithes, l'accès n'est pas toujours renseigné : la fiche le dit, et c'est à toi de respecter les panneaux et les terrains privés.</p></details>
   <details><summary>Les grottes, ce n'est pas dangereux ?</summary><p>On n'indique que des grottes aménagées, des grottes faciles d'accès à pied, des grottes marines accessibles à marée basse et des sorties encadrées par des professionnels. Chaque fiche précise le niveau et le matériel. Ne t'engage jamais seul sous terre, renseigne-toi sur la météo (les crues sont rapides) et, en bord de mer, sur l'horaire des marées. Beaucoup de grottes ferment l'hiver pour protéger les chauves-souris : respecte les fermetures.</p></details>
-  <details><summary>Je paie une fois ou tous les mois ?</summary><p>Une seule fois par région. Les nouveaux lieux ajoutés ensuite dans cette région sont inclus sans supplément.</p></details>
-  <details><summary>Comment je débloque ma carte ?</summary><p>Après le paiement, tu reçois ton code personnel, dans l'e-mail de confirmation et sur la page de téléchargement. Clique sur « J'ai un code », colle-le, et la région s'ouvre. Il marche sur tous tes appareils. Ce code n'appartient qu'à toi : un code partagé en public est désactivé.</p></details>
+  <details><summary>Je paie une fois ou tous les mois ?</summary><p>Une seule fois. L'urbex et les grottes se vendent par région ou pour toute la France, les baignades et les phares pour toute la France, et les mégalithes sont gratuits. Les nouveaux lieux ajoutés ensuite sont inclus sans supplément.</p></details>
+  <details><summary>Comment je débloque ma carte ?</summary><p>Après le paiement, tu reçois ton code personnel, dans l'e-mail de confirmation et sur la page de téléchargement. Clique sur « J'ai un code », colle-le, et ta carte s'ouvre. Il marche sur tous tes appareils. Ce code n'appartient qu'à toi : un code partagé en public est désactivé.</p></details>
   <details><summary>Comment payer ?</summary><p>Par carte bancaire ou PayPal, sur une page de paiement sécurisée. Utilise le code BIENVENUE pour −20 % sur ta première carte.</p></details>
   <details><summary>Le site connaît-il ma position ?</summary><p>Seulement si tu touches le bouton de localisation et que tu l'autorises. Ta position sert à afficher le point bleu et les lieux autour de toi, directement sur ton appareil : elle n'est jamais envoyée ni enregistrée.</p></details>
   <details><summary>Une autre question ?</summary><p>Écris-nous via le <a href="https://payhip.com/SpotsdeFrance/contact" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">formulaire de contact</a> de la boutique. Pour un souci de code, indique l'e-mail utilisé pour l'achat.</p></details>
+  <details><summary>D'où viennent les lieux ?</summary><p>L'urbex et les grottes viennent de nos recherches. Les baignades viennent de la liste officielle du ministère de la Santé (saison 2026). Les cascades, gorges, phares et mégalithes viennent de données ouvertes (Wikidata et Wikipédia) : ils n'ont pas été vérifiés sur place, et la fiche l'indique.</p></details>
   <details><summary>Les infos sont-elles à jour ?</summary><p>Les lieux sont ajoutés et revérifiés en continu. Les horaires et tarifs changent : vérifie-les sur le site de chaque lieu avant d'y aller.</p></details>
 </div></section>
 
@@ -334,7 +335,7 @@ footer button{min-height:36px;font-size:14px;border-width:1px;margin-top:10px}
 .reglinks{margin-bottom:12px}.reglinks a{font-weight:800;font-size:17px}
 </style>
 
-<footer><div class="wrap">Tous les lieux de cette carte se visitent légalement, en accès libre ou en visite organisée. Les horaires, tarifs et zones ouvertes changent : vérifie-les auprès de chaque site avant de partir. Les positions marquées « approximatives » sont à affiner.<br><a href="/mentions-legales/" style="color:inherit">Mentions légales</a> · <a href="/cgv/" style="color:inherit">Conditions générales de vente</a> · <a href="/confidentialite/" style="color:inherit">Confidentialité</a> · <a href="https://payhip.com/SpotsdeFrance/contact" target="_blank" rel="noopener" style="color:inherit">Contact</a><br>Ce site ne dépose aucun cookie et n'utilise aucun traceur.</div></footer>
+<footer><div class="wrap">Les lieux des cartes urbex et grottes se visitent légalement, en accès libre ou en visite organisée. Pour les autres cartes, respecte les propriétés privées et les panneaux. Les horaires, tarifs et zones ouvertes changent : vérifie-les auprès de chaque site avant de partir. Les positions marquées « approximatives » sont à affiner.<br><a href="/mentions-legales/" style="color:inherit">Mentions légales</a> · <a href="/cgv/" style="color:inherit">Conditions générales de vente</a> · <a href="/confidentialite/" style="color:inherit">Confidentialité</a> · <a href="https://payhip.com/SpotsdeFrance/contact" target="_blank" rel="noopener" style="color:inherit">Contact</a><br>Ce site ne dépose aucun cookie et n'utilise aucun traceur.</div></footer>
 <button class="totop" id="totop" type="button" aria-label="Revenir en haut de la page" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12z"/></svg></button>
 <div id="printzone"></div>
 
@@ -358,10 +359,10 @@ footer button{min-height:36px;font-size:14px;border-width:1px;margin-top:10px}
 </style>
 <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet">
   <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="dTitle">J'ai un code</h2><button type="button" id="dClose" aria-label="Fermer">✕</button></div>
-  <p>Colle le code d'accès reçu après ton paiement. Il ressemble à SDF-NOR-XXXX-XXXX-XXXX (urbex) ou SDG-NOR-XXXX-XXXX-XXXX (grottes).</p>
+  <p>Colle le code d'accès reçu après ton paiement. Il commence par SDF (urbex), SDG (grottes), SDE (baignades) ou SDP (phares).</p>
   <form id="codeForm" novalidate style="display:grid;gap:10px">
     <label for="codeIn" style="font-weight:600">Code d'accès</label>
-    <input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SDF-... ou SDG-..." style="min-height:48px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:8px 10px;font-size:18px;letter-spacing:.04em">
+    <input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SDF-NOR-XXXX-XXXX-XXXX" style="min-height:48px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:8px 10px;font-size:18px;letter-spacing:.04em">
     <button class="cta" type="submit" id="codeBtn">Débloquer</button>
     <p class="msg" id="codeMsg" aria-live="polite"></p>
   </form>
@@ -400,15 +401,30 @@ const LIENS={"FR":"https://payhip.com/b/PA01W","ARA":"https://payhip.com/b/f2trc
 /* liens des produits Grottes, même principe */
 const LIENS_G={"FR":"https://payhip.com/b/zoxF4","ARA":"https://payhip.com/b/2zqiV","BFC":"https://payhip.com/b/wjJ1h","BRE":"https://payhip.com/b/KgTVk","COR":"https://payhip.com/b/0vEBR","CVL":"https://payhip.com/b/cKzJI","GES":"https://payhip.com/b/8FGsA","HDF":"https://payhip.com/b/XEvdw","IDF":"https://payhip.com/b/4zvRN","NAQ":"https://payhip.com/b/HGNAF","NOR":"https://payhip.com/b/aIQrn","OCC":"https://payhip.com/b/xaGR4","PAC":"https://payhip.com/b/eZWdf","PDL":"https://payhip.com/b/jYZSi"};
 const BOUTIQUE="";
+/* cartes vendues pour toute la France seulement */
+const LIENS_E={"FR":"https://payhip.com/b/W0PG3"};
+const LIENS_P={"FR":"https://payhip.com/b/j8otJ"};
 const LAYERS={
   urbex:{file:"/carte.json",pre:"SDF",liens:LIENS,nom:"Urbex",tag:"Urbex · 100 % légal",title:"Explore la France oubliée.",
     lead:"Forts, bunkers, villages abandonnés, ruines et friches industrielles que tu as le droit de visiter. Chaque lieu est placé sur la carte et décrit en quelques lignes : tu n'as plus qu'à prendre la route.",
     key:[["var(--hot)","Ouvert au public"],["#e39b2d","Conditions à vérifier"],["#7d7d75","Fermé"]]},
   grottes:{file:"/grottes.json",pre:"SDG",liens:LIENS_G,nom:"Grottes & cavités",tag:"Grottes · 100 % légal",title:"Explore la France souterraine.",
     lead:"Grottes aménagées, grottes faciles d'accès à pied, grottes marines à marée basse, sites troglodytes, carrières et mines qui se visitent, sorties spéléo encadrées. Chaque entrée est placée sur la carte, avec le niveau et le matériel à prévoir.",
-    key:[["var(--hot)","Ouvert ou encadré"],["#7a52d1","Seulement à marée basse"],["#e39b2d","Conditions à vérifier"]]}
+    key:[["var(--hot)","Ouvert ou encadré"],["#7a52d1","Seulement à marée basse"],["#e39b2d","Conditions à vérifier"]]},
+  eau:{file:"/baignades.json",pre:"SDE",liens:LIENS_E,nom:"Baignades & cascades",tag:"Lacs, rivières, cascades et gorges",title:"Trouve où te baigner.",dense:true,seul:true,prix:9.9,carte:"Baignades et cascades, région par région",
+    lead:"Les lacs et rivières où la baignade est déclarée et contrôlée par l'État, avec la qualité de l'eau, plus les cascades, gorges et sources chaudes à voir. Eau douce uniquement.",
+    key:[["var(--hot)","Baignade autorisée"],["#6b4a2e","Cascade, gorges ou source"]]},
+  phares:{file:"/phares.json",pre:"SDP",liens:LIENS_P,nom:"Phares",tag:"Phares et feux du littoral",title:"Fais le tour des phares.",seul:true,prix:6.9,carte:"Les phares de France, région par région",
+    lead:"De la mer du Nord à la Corse : les phares ouverts au public, ceux qui se regardent depuis la côte et ceux qui sont plantés en pleine mer.",
+    key:[["var(--hot)","Ouvert au public"],["#6b4a2e","À voir de l'extérieur"],["#2f6c8a","En mer, à voir de loin"]]},
+  megalithes:{file:"/megalithes.json",pre:"",liens:{},nom:"Mégalithes",tag:"Carte gratuite",title:"Marche vers les pierres.",dense:true,libre:true,carte:"Menhirs et dolmens, région par région",
+    lead:"Menhirs, dolmens, allées couvertes et alignements, avec les légendes qu'on leur prête. Cette carte est entièrement gratuite : choisis une région et les pierres apparaissent.",
+    key:[["var(--hot)","Accès libre ou site aménagé"],["#4d4a42","Accès non renseigné"]]}
 };
 const PRICE=7.9,FRANCE=29.9;
+const SAMPLE_E={nom:"Cascade des Tufs",cat:"Cascade",etat:"Accès libre",lat:46.87167,lon:5.80528,dep:"39",notes:"Une chute aux Planches-près-Arbois. Un parking se trouve à proximité. Renseigne-toi sur place avant de te baigner."};
+const SAMPLE_P={nom:"Phare des Baleines",cat:"Phare",etat:"Se visite",lat:46.24417,lon:-1.56222,dep:"17",notes:"Une tour de 56 m et 257 marches, à Saint-Clément-des-Baleines. Elle fait partie des phares ouverts au public : regarde les dates et horaires avant de venir."};
+const SAMPLE_M={nom:"Dolmen de la Pierre Levée",cat:"Dolmen",etat:"À vérifier",lat:47.66101,lon:1.25802,dep:"41",notes:"À La Chapelle-Vendômoise. Protégé au titre des monuments historiques. La tradition l'associe aux fées, à Gargantua, au diable et à un géant."};
 const SAMPLE_G={nom:"Gouffre de Padirac",cat:"Gouffre / aven",etat:"Visite guidée / payante",niveau:"Visite aménagée",lat:44.8581,lon:1.7501,dep:"46",notes:"Un gouffre de plus de 100 m de profondeur : on descend à pied ou en ascenseur, puis on suit la rivière souterraine, en partie en barque.",src:"Vérifiée"};
 const SAMPLE_U={nom:"Château féodal de Fréteval",cat:"Château / abbaye en ruine",etat:"Accès libre",lat:47.891,lon:1.208,dep:"41",notes:"Un des premiers donjons circulaires en pierre de France, dans un parc. Visite libre et gratuite toute l'année.",src:"Approximative"};
 const REG=[
@@ -431,10 +447,13 @@ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 
 /* carte chiffrée */
 const D={};
-for(const[k,l]of Object.entries(LAYERS)){const c=await fetch(l.file,{cache:"no-store"}).then(r=>r.ok?r.json():{deps:{}}).catch(()=>({deps:{}}));D[k]={carte:c,info:c.deps||{},unlocked:{},owned:new Set()};}
+const RES=await fetch("/resume.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+for(const k in LAYERS)D[k]={carte:null,maj:RES[k]?.maj||"",info:RES[k]?.deps||{},unlocked:{},owned:new Set()};
+/* le fichier complet d'une carte n'est lu que lorsqu'on en a besoin */
+function charge(k){const L=D[k];return L.p??=fetch(LAYERS[k].file,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(c=>{L.carte=c;L.info=c.deps;L.maj=c.maj;if(c.libre){for(const d in c.deps)L.unlocked[d]=c.deps[d].lieux;L.owned.add("FR");}if(LK===k)useLayer(k);return true;}).catch(()=>{L.p=null;return false;});}
 let LK=get("sdf-layer","urbex");if(!D[LK])LK="urbex";
-let CARTE,INFO,unlocked,owned;
-function useLayer(k){LK=k;({carte:CARTE,info:INFO,unlocked,owned}=D[k]);put("sdf-layer",k);document.documentElement.dataset.layer=k;}
+let INFO,unlocked,owned;
+function useLayer(k){LK=k;({info:INFO,unlocked,owned}=D[k]);put("sdf-layer",k);document.documentElement.dataset.layer=k;}
 useLayer(LK);
 const count=c=>INFO[c]?.n||0;
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -472,9 +491,10 @@ async function openRegion(code,R,L){
   return out;
 }
 async function useCode(raw){
-  const c=norm(raw),m=c.match(/^(SDF|SDG)(\d{2}|2A|2B|FR|[A-Z]{3})[A-Z0-9]{12}$/);
+  const c=norm(raw),m=c.match(/^(SDF|SDG|SDE|SDP)(\d{2}|2A|2B|FR|[A-Z]{3})[A-Z0-9]{12}$/);
   if(!m)return{ok:false,why:"Ce code n'a pas le bon format."};
   const layer=Object.keys(LAYERS).find(k=>LAYERS[k].pre===m[1]),zone=m[2],L=D[layer];
+  if(!await charge(layer))return{ok:false,net:true,why:"La carte ne se charge pas. Vérifie ta connexion et réessaie."};
   if(!L.carte.france)return{ok:false,why:"Cette carte n'est pas encore disponible."};
   try{
     if(zone==="FR"){const all=await openZone(c,"FR",L);Object.entries(all).forEach(([d,ls])=>L.unlocked[d]=ls);L.owned.add("FR");}
@@ -498,7 +518,7 @@ const vscale=v=>Math.max(v.w/RW,v.h/RH);
 function scale(){return vscale(vb);}
 /* transformation qui montre la vue v à partir de la dernière vue dessinée */
 function tf(v){const b=vscale(bv),s=vscale(v);return `translate(${((bv.x+bv.w/2-v.x-v.w/2)/s).toFixed(2)}px,${((bv.y+bv.h/2-v.y-v.h/2)/s).toFixed(2)}px) scale(${(b/s).toFixed(5)})`;}
-function setVars(){const v=tgt||vb,s=vscale(v);stage.style.setProperty("--fs",(12*s)+"px");stage.style.setProperty("--sw",1.2*s);stage.style.setProperty("--u",s);stage.classList.toggle("zin",v.w<M.W/2.6);$("pins").querySelectorAll(".pin").forEach(p=>{p.setAttribute("r",(p.classList.contains("on")?9:7)*s);p.setAttribute("stroke-width",2*s);});drawMe();}
+function setVars(){const v=tgt||vb,s=vscale(v);stage.style.setProperty("--fs",((RW<480&&v.w>=M.W/2.6?8.5:12)*s)+"px");stage.style.setProperty("--sw",1.2*s);stage.style.setProperty("--u",s);stage.classList.toggle("dense",!!LAYERS[LK].dense);stage.classList.toggle("zin",v.w<M.W/2.6);$("pins").querySelectorAll(".pin").forEach(p=>{p.setAttribute("r",(p.classList.contains("on")?9:LAYERS[LK].dense?5.5:7)*s);p.setAttribute("stroke-width",2*s);});drawMe();}
 function commit(){clearTimeout(cT);cT=0;bv={...vb};const t=`${vb.x} ${vb.y} ${vb.w} ${vb.h}`;layers.forEach(l=>l.setAttribute("viewBox",t));inner.style.transform="none";setVars();}
 function measure(){RW=stage.clientWidth||1;RH=stage.clientHeight||1;if(!mv)commit();}
 function applyVB(){if(!bv){measure();return;}inner.style.transform=tf(vb);clearTimeout(cT);cT=setTimeout(commit,pts.size?400:140);}
@@ -514,17 +534,29 @@ const SHORT={"Provence-Alpes-Côte d'Azur":"PACA","Bourgogne-Franche-Comté":"Bo
 const OFF={"Pays de la Loire":[-60,30],"Centre-Val de Loire":[45,10],"Corse":[-40,0]};
 function drawMap(){
   $("dg").querySelectorAll(".dep").forEach(p=>{const c=p.dataset.c,r=regOf[c]?.id;p.classList.toggle("sel",c===sel);p.classList.toggle("open",isOpen(c));p.classList.toggle("has",count(c)>0);p.classList.toggle("rsel",!!selR&&r===selR&&c!==sel);p.classList.toggle("out",!!selR&&r!==selR);});
-  const rl=REG.map(r=>{const ds=r.codes.map(c=>byCode[c]).filter(Boolean),o=OFF[r.n]||[0,0];const x=ds.reduce((a,d)=>a+d.l[0],0)/ds.length+o[0],y=ds.reduce((a,d)=>a+d.l[1],0)/ds.length+o[1],n=rcount(r);return `<text class="rg" x="${x.toFixed(0)}" y="${y.toFixed(0)}">${esc(SHORT[r.n]||r.n)}</text>${n&&!regOpen(r)?`<text class="ctr" x="${x.toFixed(0)}" y="${y.toFixed(0)}" dy="1.35em">${n}</text>`:""}`;}).join("");
+  const rl=REG.map(r=>{const ds=r.codes.map(c=>byCode[c]).filter(Boolean),o=OFF[r.n]||[0,0];const x=ds.reduce((a,d)=>a+d.l[0],0)/ds.length+o[0],y=ds.reduce((a,d)=>a+d.l[1],0)/ds.length+o[1],n=rcount(r);return `<text class="rg" x="${x.toFixed(0)}" y="${y.toFixed(0)}">${esc(SHORT[r.n]||r.n)}</text>${n&&(!regOpen(r)||LAYERS[LK].dense)?`<text class="ctr" x="${x.toFixed(0)}" y="${y.toFixed(0)}" dy="1.35em">${n}</text>`:""}`;}).join("");
   $("labels").innerHTML=rl+DEPS.map(d=>{const n=count(d.c);return `<text class="nm" x="${d.l[0]}" y="${d.l[1]}">${esc(d.n)}</text>${n&&!isOpen(d.c)?`<text class="ct" x="${d.l[0]}" y="${d.l[1]+22}">${n}</text>`:""}`;}).join("");
-  $("pins").innerHTML=spots().map(s=>{const[x,y]=proj(Number(s.lat),Number(s.lon));return `<circle class="pin${s.etat==="À vérifier"?" v":s.etat==="Fermé"?" x":s.etat==="À marée basse"?" m":""}${s.id===pinSel?" on":""}" data-id="${esc(s.id)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}"><title>${esc(s.nom)}</title></circle>`;}).join("");
+  $("pins").innerHTML=spots().map(s=>{const[x,y]=proj(Number(s.lat),Number(s.lon));return `<circle class="pin${pinCls(s)}${s.id===pinSel?" on":""}" data-id="${esc(s.id)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}"><title>${esc(s.nom)}</title></circle>`;}).join("");
   setVars();
 }
-const accCls=e=>e==="À vérifier"?" v":e==="Fermé"?" x":e==="À marée basse"?" m":e==="Accès libre"?"":" p";
-const fiche=s=>`<span class="acc${accCls(s.etat)}">${esc(s.etat)}</span><small>${esc(s.cat)}</small><h3>${esc(s.nom)}</h3>${ME?`<div><b>À ${km(dist(s))} de toi</b> à vol d'oiseau</div>`:""}${s.niveau?`<div><b>Niveau :</b> ${esc(s.niveau)}</div>`:""}<div>${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}</div><button type="button" class="copy" data-copy="${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}">Copier les coordonnées</button>${s.notes?`<div>${esc(s.notes)}</div>`:""}${s.src?`<small>Position : ${s.src==="Approximative"?"approximative, à quelques centaines de mètres près":"vérifiée"}</small>`:""}<a href="https://www.google.com/maps?q=${Number(s.lat)},${Number(s.lon)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>`;
+function pinCls(s){
+  if(LK==="eau")return s.etat==="Baignade autorisée"?"":" e";
+  if(LK==="phares")return s.etat==="Se visite"?"":s.etat.startsWith("En mer")?" s":" e";
+  if(LK==="megalithes")return s.etat==="À vérifier"?" g":"";
+  return s.etat==="À vérifier"?" v":s.etat==="Fermé"?" x":s.etat==="À marée basse"?" m":"";
+}
+const POS={Approximative:"approximative, à quelques centaines de mètres près",Officielle:"officielle, ministère de la Santé",Ouverte:"donnée ouverte, non vérifiée sur place"};
+const accCls=e=>e==="À vérifier"?" v":e==="Fermé"?" x":e==="À marée basse"?" m":e==="Accès libre"||e==="Baignade autorisée"||e==="Se visite"?"":" p";
+const fiche=s=>`<span class="acc${accCls(s.etat)}">${esc(s.etat)}</span><small>${esc(s.cat)}</small><h3>${esc(s.nom)}</h3>${ME?`<div><b>À ${km(dist(s))} de toi</b> à vol d'oiseau</div>`:""}${s.niveau?`<div><b>Niveau :</b> ${esc(s.niveau)}</div>`:""}<div>${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}</div><button type="button" class="copy" data-copy="${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}">Copier les coordonnées</button>${s.notes?`<div>${esc(s.notes)}</div>`:""}${s.src?`<small>Position : ${POS[s.src]||"vérifiée"}</small>`:""}<a href="https://www.google.com/maps?q=${Number(s.lat)},${Number(s.lon)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>`;
 function buyButton(zone,label){
   const url=LAYERS[LK].liens[zone]||BOUTIQUE;
   return url?`<a href="${esc(url)}" target="_blank" rel="noopener"><button class="cta" type="button" tabindex="-1" style="width:100%">${label}</button></a>`:`<button class="cta" type="button" disabled>Bientôt en vente</button>`;
 }
+const frp=()=>LAYERS[LK].prix??FRANCE;
+const total=()=>Object.values(INFO).reduce((a,v)=>a+(v.n||0),0);
+const ouvert=t=>LAYERS[LK].libre?"Carte gratuite":t;
+const lockOffer=(R,p)=>LAYERS[LK].libre?`<div class="loading"><span class="spin"></span>Chargement des lieux…</div>`:LAYERS[LK].seul?`${buyButton("FR",`Débloquer toute la France · ${eur(frp())}`)}<p class="demo">Cette carte se vend d'un seul bloc : ${total()} lieux dans toute la France, mises à jour comprises.</p>`:`${buyButton(R.id,`Débloquer ${esc(R.n)} · ${eur(PRICE)}`)}<p class="demo">${p}</p>`;
+const codeZone=()=>LAYERS[LK].libre?"":haveCodeBtn+payNote;
 const PIN=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 const haveCodeBtn=`<button type="button" id="haveCode">J'ai déjà un code</button>`;
 const payNote=`<p class="demo">Paiement unique par carte bancaire ou PayPal. −20 % sur ta première carte avec le code BIENVENUE.</p>`;
@@ -545,7 +577,7 @@ function drawPanel(){
   if(around&&ME){aroundPanel(P);bindPanel(P);return;}
   if(!sel&&!selR){
     const tot=Object.values(INFO).reduce((a,v)=>a+(v.n||0),0);
-    P.innerHTML=`<span class="state${owned.has("FR")?" ok":""}">${owned.has("FR")?"France entière débloquée":"France"}</span><h2>Par où tu commences ?</h2><div><span class="big">${tot}</span> lieux sur la carte</div><div class="regs">${REG.map(r=>`<button type="button" data-r="${r.id}" style="--c:${r.col}"><i></i>${esc(r.n)}<small>${regOpen(r)?"✓":rcount(r)||""}</small></button>`).join("")}</div>${"geolocation" in navigator?`<button type="button" class="nearme" id="nearMe">${PIN} Ce qu'il y a autour de moi</button>`:""}${owned.has("FR")?"":buyButton("FR",`Toute la France · ${eur(FRANCE)}`)}<p class="demo">${tot?`Choisis une région : ${eur(PRICE)} débloque tous ses départements.`:"Les premiers lieux arrivent : la carte se remplit chaque jour."}</p>`;
+    P.innerHTML=`<span class="state${owned.has("FR")?" ok":""}">${owned.has("FR")?ouvert("France entière débloquée"):LAYERS[LK].libre?"Carte gratuite":"France"}</span><h2>Par où tu commences ?</h2><div><span class="big">${tot}</span> lieux sur la carte</div><div class="regs">${REG.map(r=>`<button type="button" data-r="${r.id}" style="--c:${r.col}"><i></i>${esc(r.n)}<small>${regOpen(r)&&!LAYERS[LK].libre?"✓":rcount(r)||""}</small></button>`).join("")}</div>${"geolocation" in navigator?`<button type="button" class="nearme" id="nearMe">${PIN} Ce qu'il y a autour de moi</button>`:""}${owned.has("FR")||LAYERS[LK].libre?"":buyButton("FR",`Toute la France · ${eur(frp())}`)}<p class="demo">${LAYERS[LK].libre?"Choisis une région pour voir ses lieux. Rien à payer, pas de code.":LAYERS[LK].seul?"Un seul achat pour toute la France, mises à jour comprises.":tot?`Choisis une région : ${eur(PRICE)} débloque tous ses départements.`:"Les premiers lieux arrivent : la carte se remplit chaque jour."}</p>`;
     bindPanel(P);return;
   }
   if(!sel){regionPanel(P);bindPanel(P);return;}
@@ -553,24 +585,24 @@ function drawPanel(){
   const list=ok?(unlocked[sel]||[]):[];const ps=list.find(s=>s.id===pinSel);const rn=rcount(R),rd=R.codes.filter(c=>count(c)>0).length;
   P.innerHTML=`
     ${ps?`<div class="spot">${fiche(ps)}</div>`:""}
-    <span class="state${ok?" ok":""}">${ok?"Débloqué":"Verrouillé"}</span>
+    <span class="state${ok?" ok":""}">${ok?ouvert("Débloqué"):ouvert("Verrouillé")}</span>
     <h2>${esc(d.n)} <span style="color:var(--mute);font-size:.6em">${d.c}</span></h2>
     <div class="demo" style="margin-top:-8px"><a href="#" id="backR" style="color:inherit">${esc(R.n)}</a> · <a href="#" id="back" style="color:inherit">toute la France</a></div>
     <div><span class="big">${n}</span> ${n>1?"lieux":"lieu"}</div>
     ${n?catRows(cats):`<p class="demo">Aucun lieu dans ce département pour l'instant. De nouveaux lieux sont ajoutés chaque jour.</p>`}
     ${ok?(list.length?`<div class="list">${list.slice().sort((a,b)=>ME?dist(a)-dist(b):0).map(s=>`<button type="button" data-go="${esc(s.id)}"><span>${esc(s.nom)}</span><small>${ME?km(dist(s))+" · ":""}${esc(s.etat)}</small></button>`).join("")}</div><button type="button" class="printbtn" id="printBtn">Imprimer la liste des lieux</button>`:"")
-      :(rn?`${buyButton(R.id,`Débloquer ${esc(R.n)} · ${eur(PRICE)}`)}<p class="demo">Un seul achat pour toute la région : ${rn} ${rn>1?"lieux":"lieu"} dans ${rd} ${rd>1?"départements":"département"}, mises à jour comprises.</p>${haveCodeBtn}${payNote}`:"")}`;
+      :(rn?lockOffer(R,`Un seul achat pour toute la région : ${rn} ${rn>1?"lieux":"lieu"} dans ${rd} ${rd>1?"départements":"département"}, mises à jour comprises.`)+codeZone():"")}`;
   bindPanel(P);
 }
 function regionPanel(P){
   const R=regById[selR],ds=R.codes.filter(c=>byCode[c]).sort((a,b)=>byCode[a].n.localeCompare(byCode[b].n,"fr")),n=rcount(R),ok=regOpen(R);
   const cats={};ds.forEach(c=>Object.entries(INFO[c]?.cats||{}).forEach(([k,v])=>cats[k]=(cats[k]||0)+v));
-  P.innerHTML=`<span class="state${ok?" ok":""}">${ok?"Région débloquée":"Verrouillée"}</span><h2>${esc(R.n)}</h2>
+  P.innerHTML=`<span class="state${ok?" ok":""}">${ok?ouvert("Région débloquée"):ouvert("Verrouillée")}</span><h2>${esc(R.n)}</h2>
     <div class="demo" style="margin-top:-8px">${ds.length} départements · <a href="#" id="back" style="color:inherit">toute la France</a></div>
     <div><span class="big">${n}</span> ${n>1?"lieux":"lieu"}</div>
     ${n?catRows(cats):`<p class="demo">Aucun lieu dans cette région pour l'instant. De nouveaux lieux sont ajoutés chaque jour.</p>`}
     <div class="regs">${ds.map(c=>`<button type="button" data-d="${c}" style="--c:${R.col}"><i></i>${esc(byCode[c].n)}<small>${count(c)||""}</small></button>`).join("")}</div>
-    ${ok?`<p class="demo">Touche un département pour voir ses lieux.</p>`:(n?`${buyButton(R.id,`Débloquer ${esc(R.n)} · ${eur(PRICE)}`)}<p class="demo">Tous les lieux des ${ds.length} départements, à vie, mises à jour comprises.</p>${haveCodeBtn}${payNote}`:"")}`;
+    ${ok?`<p class="demo">Touche un département pour voir ses lieux.</p>`:(n?lockOffer(R,`Tous les lieux des ${ds.length} départements, à vie, mises à jour comprises.`)+codeZone():"")}`;
 }
 function aroundPanel(P){
   const d=meDep(),R=d&&regOf[d.c];
@@ -580,30 +612,36 @@ function aroundPanel(P){
     <div class="demo" style="margin-top:-8px">${R?`<a href="#" id="toR" style="color:inherit">${esc(R.n)}</a> · `:""}<a href="#" id="back" style="color:inherit">toute la France</a></div>
     ${!d?`<p class="demo">Tu sembles être hors de France métropolitaine : la carte ne couvre que la métropole et la Corse.</p>`:""}
     ${near.length?`<div class="list">${near.map(({s,k})=>`<button type="button" data-go="${esc(s.id)}"><span>${esc(s.nom)}</span><small>${km(k)} · ${esc(s.etat)}</small></button>`).join("")}</div>`:(d&&!lockedR?`<p class="demo">Aucun lieu débloqué à moins de 150 km.</p>`:"")}
-    ${lockedR?`<div><span class="big">${rcount(R)}</span> lieux ${esc(({"Grand Est":"dans le Grand Est","Hauts-de-France":"dans les Hauts-de-France","Pays de la Loire":"dans les Pays de la Loire"})[R.n]||"en "+R.n)}, dont ${count(d.c)} dans ton département</div>${buyButton(R.id,`Débloquer ${esc(R.n)} · ${eur(PRICE)}`)}${haveCodeBtn}`:""}
+    ${lockedR?`<div><span class="big">${rcount(R)}</span> lieux ${esc(({"Grand Est":"dans le Grand Est","Hauts-de-France":"dans les Hauts-de-France","Pays de la Loire":"dans les Pays de la Loire"})[R.n]||"en "+R.n)}, dont ${count(d.c)} dans ton département</div>${lockOffer(R,"")}${LAYERS[LK].libre?"":haveCodeBtn}`:""}
     <p class="demo">Ta position reste sur ton appareil : elle n'est jamais envoyée ni enregistrée.</p>`;
   $("toR")?.addEventListener("click",e=>{e.preventDefault();selectReg(R.id);});
 }
-const TOP={urbex:"/img/relief-urbex.webp",grottes:"/img/relief-grottes.webp"};
+const TOP=Object.fromEntries(Object.keys(LAYERS).map(k=>[k,`/img/relief-${k}.webp`]));
 fetch("/img/courbes.txt").then(r=>r.ok?r.text():"").then(d=>$("ctrl").setAttribute("d",d)).catch(()=>{});
 function drawTabs(){$("topimg").setAttribute("href",TOP[LK]);liftKey.S=liftKey.H="";
-  const L=LAYERS[LK];$("mapTitle").textContent=LK==="grottes"?"Les grottes à visiter, région par région":"L'urbex légal, région par région";$("hTag").textContent=L.tag;$("hTitle").textContent=L.title;$("hLead").textContent=L.lead;
+  const L=LAYERS[LK];$("mapTitle").textContent=L.carte||(LK==="grottes"?"Les grottes à visiter, région par région":"L'urbex légal, région par région");$("hArt").src=`/img/hero-${LK}.webp`;
+  $("sPrix").textContent=L.libre?"0 €":eur(L.seul?L.prix:PRICE);$("sPrixT").textContent=L.libre?"carte gratuite":L.seul?"toute la France, à vie":"la région, à vie";
+  $("mapLead").textContent=L.libre?"Touche une région, puis un département : les lieux s'affichent avec leur position et leur fiche. Rien à payer.":L.seul?"Le nombre de lieux de chaque région et de chaque département est visible gratuitement. Un seul achat ouvre toute la France : positions, fiches et liens GPS.":"Le nombre de lieux de chaque région et de chaque département est visible gratuitement. Achète l'accès à une région pour voir tous ses lieux, leur position et leurs fiches.";$("hTag").textContent=L.tag;$("hTitle").textContent=L.title;$("hLead").textContent=L.lead;
   $("key").innerHTML=L.key.map(([c,t])=>`<span><i style="background:${c}"></i>${esc(t)}</span>`).join("");
   const tabs=Object.entries(LAYERS).map(([k,l])=>{const n=Object.values(D[k].info).reduce((a,v)=>a+(v.n||0),0);return `<button type="button" role="tab" data-l="${k}" aria-selected="${k===LK}">${esc(l.nom)}<small>${n?n+" lieux":"bientôt"}</small></button>`;}).join("");
-  document.querySelectorAll(".tabsbox").forEach(t=>{t.innerHTML=tabs;t.querySelectorAll("[data-l]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.l===LK)return;const sw=()=>{useLayer(b.dataset.l);pinSel=null;drawStatic();render();};if(document.startViewTransition&&!RMQ.matches)document.startViewTransition(sw);else sw();}));});
-  if(CARTE.maj)$("maj").textContent=`Lieux mis à jour le ${new Date(CARTE.maj+"T12:00").toLocaleDateString("fr-FR")}.`;else $("maj").textContent="";
+  document.querySelectorAll(".tabsbox").forEach(t=>{t.innerHTML=tabs;t.querySelectorAll("[data-l]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.l===LK)return;const sw=()=>{useLayer(b.dataset.l);pinSel=null;drawStatic();render();libre();};if(document.startViewTransition&&!RMQ.matches)document.startViewTransition(sw);else sw();}));});
+  document.querySelectorAll(".tabsbox").forEach(t=>{const b=t.querySelector("[aria-selected=true]");if(b)t.scrollLeft=b.offsetLeft-t.offsetLeft-20;});
+  if(D[LK].maj)$("maj").textContent=`Lieux mis à jour le ${new Date(D[LK].maj+"T12:00").toLocaleDateString("fr-FR")}.`;else $("maj").textContent="";
 }
+/* carte gratuite : ses lieux s'affichent dès qu'on l'ouvre */
+function libre(){const k=LK;if(LAYERS[k].libre&&!D[k].carte)charge(k).then(ok=>{if(ok&&LK===k)render();});}
 function drawStatic(){
   drawTabs();
   const vals=Object.values(INFO);
   $("sLieux").textContent=vals.reduce((a,v)=>a+(v.n||0),0);
   $("sDeps").textContent=vals.filter(v=>v.n>0).length;
-  const SAMPLE=LK==="grottes"?SAMPLE_G:SAMPLE_U;
+  const L=LAYERS[LK],SAMPLE={urbex:SAMPLE_U,grottes:SAMPLE_G,eau:SAMPLE_E,phares:SAMPLE_P,megalithes:SAMPLE_M}[LK];
+  $("tarT").textContent=L.libre?"Cette carte ne coûte rien":L.seul?"Un seul prix, toute la France":"Plus tu explores, moins tu paies";$("tarL").textContent=L.libre?"Pas de code, pas de compte, pas de paiement. Si elle te plaît, regarde les autres cartes.":L.seul?"Un paiement unique, mises à jour comprises : les lieux ajoutés ensuite s'ouvrent avec le même code.":"Un paiement unique par carte, mises à jour comprises : les lieux ajoutés ensuite dans ta région s'ouvrent avec le même code.";
   $("excard").innerHTML=`<span class="acc${accCls(SAMPLE.etat)}">${esc(SAMPLE.etat)}</span><small>${esc(SAMPLE.cat)} · ${esc(byCode[SAMPLE.dep]?.n||"")}</small><h3>${esc(SAMPLE.nom)}</h3>${SAMPLE.niveau?`<div><b>Niveau :</b> ${esc(SAMPLE.niveau)}</div>`:""}<div>${esc(SAMPLE.notes)}</div><ul><li>Position GPS : ${SAMPLE.lat.toFixed(4)}, ${SAMPLE.lon.toFixed(4)}</li><li>Lien direct vers ton GPS</li><li>Pastille sur la carte du département</li></ul><a href="https://www.google.com/maps?q=${SAMPLE.lat},${SAMPLE.lon}" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Ouvrir dans Google Maps</a>`;
-  $("offers").innerHTML=[
+  $("offers").innerHTML=(L.libre?[{h:"Mégalithes, France entière",z:1,d:"Tous les menhirs, dolmens, allées couvertes et alignements de la carte, avec leur position."}]:L.seul?[{h:`${esc(L.nom)}, France entière`,p:L.prix*.8,o:L.prix,d:`Les ${total()} lieux de la carte, à vie, mises à jour comprises. Prix avec le code BIENVENUE sur ta première carte.`,t:"Toute la carte"}]:[
     {h:"Une région",p:PRICE*.8,o:PRICE,d:"Tous les lieux de la région, tous ses départements compris, à vie, mises à jour comprises. Prix avec le code BIENVENUE."},
     {h:"France entière",p:FRANCE,d:"Les 13 régions et chaque nouveau lieu ajouté, à vie, avec un seul code.",t:"Le plus complet"}
-  ].map(o=>`<div class="offer${o.t?" hot":""}">${o.t?`<span class="t">${o.t}</span>`:""}<h3>${o.h}</h3><div class="price">${eur(o.p)}${o.o?`<s>${eur(o.o)}</s>`:""}</div><p>${o.d}</p></div>`).join("");
+  ]).map(o=>`<div class="offer${o.t?" hot":""}">${o.t?`<span class="t">${o.t}</span>`:""}<h3>${o.h}</h3><div class="price">${o.z?"Gratuit":eur(o.p)}${o.o?`<s>${eur(o.o)}</s>`:""}</div><p>${o.d}</p></div>`).join("");
 }
 function render(){drawMap();drawPanel();fillFind();drawLift();snap();}
 function selectDep(c,zoom=true){if(!c)return clearSel();if(zoom)fly();sel=c;selR=regOf[c]?.id||null;pinSel=null;around=false;if(zoom)fit(bbox(byCode[c]));$("goto").value=c;render();}
@@ -666,10 +704,10 @@ $("find").addEventListener("submit",e=>{
 });
 
 /* fenêtre du code */
-function drawOwned(){const parts=Object.entries(D).filter(([k,v])=>v.owned.size).map(([k,v])=>`${esc(LAYERS[k].nom)} : ${[...v.owned].map(c=>c==="FR"?"France entière":esc(regById[c]?.n||byCode[c]?.n||c)).join(", ")}`);$("owned").innerHTML=parts.length?`<p class="demo">Déjà débloqué sur cet appareil. ${parts.join(". ")}.</p><button type="button" class="ghost" id="forget" style="min-height:38px;font-size:14px;border-width:1px">Retirer mes codes de cet appareil</button>`:"";$("forget")?.addEventListener("click",forget);}
+function drawOwned(){const parts=Object.entries(D).filter(([k,v])=>v.owned.size&&!LAYERS[k].libre).map(([k,v])=>`${esc(LAYERS[k].nom)} : ${[...v.owned].map(c=>c==="FR"?"France entière":esc(regById[c]?.n||byCode[c]?.n||c)).join(", ")}`);$("owned").innerHTML=parts.length?`<p class="demo">Déjà débloqué sur cet appareil. ${parts.join(". ")}.</p><button type="button" class="ghost" id="forget" style="min-height:38px;font-size:14px;border-width:1px">Retirer mes codes de cet appareil</button>`:"";$("forget")?.addEventListener("click",forget);}
 function forget(){
   if(!confirm("Retirer tous tes codes de cet appareil ?\n\nTes cartes se reverrouillent ici. Garde bien tes codes : tu pourras les entrer à nouveau quand tu veux."))return;
-  put("sdf-codes",[]);Object.values(D).forEach(v=>{v.unlocked={};v.owned=new Set();});useLayer(LK);sel=null;selR=null;pinSel=null;around=false;$("goto").value="";vb={...full};
+  put("sdf-codes",[]);for(const k in D)if(!LAYERS[k].libre){D[k].unlocked={};D[k].owned=new Set();}useLayer(LK);sel=null;selR=null;pinSel=null;around=false;$("goto").value="";vb={...full};
   drawStatic();render();drawOwned();const m=$("codeMsg");m.className="msg ok";m.textContent="Codes retirés de cet appareil.";
 }
 function openCode(){$("drawer").hidden=false;$("codeMsg").textContent="";$("codeMsg").className="msg";$("codeIn").removeAttribute("aria-invalid");drawOwned();$("codeIn").focus();}
@@ -743,9 +781,9 @@ svg.addEventListener("pointerdown",()=>{if(hov){hov=null;drawLift();}});
 /* démarrage */
 function snap(){window.claude?.hot?.snapshot?.(()=>({sel,selR,pinSel,vb,LK}));}
 const Q=new URLSearchParams(location.search);
-if(D[Q.get("t")])useLayer(Q.get("t"));
+if(D[Q.get("t")])useLayer(Q.get("t"));libre();
 const start=async d=>{
-  const ok=[];for(const c of get("sdf-codes",[])){const r=await useCode(c);const L=D[Object.keys(LAYERS).find(k=>LAYERS[k].pre===norm(c).slice(0,3))];if(r.ok||!L||!Object.keys(L.info).length)ok.push(norm(c));}put("sdf-codes",ok);
+  const ok=[];for(const c of get("sdf-codes",[])){const r=await useCode(c);const L=D[Object.keys(LAYERS).find(k=>LAYERS[k].pre===norm(c).slice(0,3))];if(r.ok||r.net||!L)ok.push(norm(c));}put("sdf-codes",ok);
   if(d?.LK&&D[d.LK])useLayer(d.LK);if(d?.vb&&isFinite(d.vb.w))vb=d.vb;if(d?.sel&&byCode[d.sel]){sel=d.sel;selR=regOf[sel]?.id||null;}if(d?.selR&&regById[d.selR])selR=d.selR;if(d?.pinSel)pinSel=d.pinSel;$("goto").value=sel||(selR?"r:"+selR:"");
   const auto=()=>{if(get("sdf-geo",0)!==1||!navigator.permissions)return;navigator.permissions.query({name:"geolocation"}).then(st=>{if(st.state==="granted"){meCentered=!!(Q.get("dep")||Q.get("reg")||d?.sel||d?.selR);locate(false);}}).catch(()=>{});};
   if(!d?.sel&&byCode[Q.get("dep")]){drawStatic();selectDep(Q.get("dep"));setTimeout(()=>$("carte").scrollIntoView(),50);auto();return;}
@@ -764,6 +802,13 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 :root{color-scheme:light;--bg:light-dark(#f0e9dc,#211a15);--card:light-dark(#faf6ed,#2d241d);--ink:light-dark(#32251c,#f0e6d6);--mute:light-dark(#6d5c4e,#b8a792);--line:light-dark(#d6c8b0,#4a3c30);--red:light-dark(#a3281d,#e0755f);--on:light-dark(#fff8ee,#211a15);--hot:#b52b1f;--moss:light-dark(#5b6238,#6b7345);--land:transparent;--table:light-dark(#e3d8c3,#2a211a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-layer=grottes]{--red:light-dark(#7b4a27,#d0a071)}
+:root[data-layer=eau]{--red:light-dark(#2b6470,#93c3cc);--hot:#1f7485}
+:root[data-layer=phares]{--red:light-dark(#9a4623,#e2a078)}
+:root[data-layer=megalithes]{--red:light-dark(#565848,#c3c5b0);--hot:#a3281d}
+:root:is([data-layer=eau],[data-layer=phares],[data-layer=megalithes]) .dep.open{fill:transparent}.hero .tabs small{display:none}
+.pin.e{fill:#6b4a2e}.pin.s{fill:#2f6c8a}.pin.g{fill:#4d4a42}
+#stage.dense:not(.zin) .pin:not(.on){display:none}
+@media(max-width:760px){.tabsbox{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.tabsbox button{flex:none}}
 html,body{background:var(--bg)}
 h1,h2,h3{font-family:Besley,Georgia,serif;font-stretch:100%;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(26px,3.4vw,40px)}.sheet h2{font-size:28px}.panel h2{font-size:30px}
@@ -782,9 +827,8 @@ button{border:1px solid var(--line);border-radius:4px}
 #top{position:relative;padding:0;overflow:hidden;background:var(--table);border-bottom:1px solid var(--line)}
 #top .hero{position:relative;z-index:1;padding-block:clamp(36px,6vw,84px);min-height:min(620px,78vh);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 #top .hero>*{max-width:min(500px,42vw)}
-#top .art{position:absolute;inset:0 0 0 auto;width:58%;opacity:0;transition:opacity .6s ease}
+#top .art{position:absolute;inset:0 0 0 auto;width:58%}
 #top .art img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(90deg,transparent,#000 26%)}
-:root:not([data-layer=grottes]) #top .art[data-art=urbex],:root[data-layer=grottes] #top .art[data-art=grottes]{opacity:1}
 :root[data-theme=dark] #top .art img{filter:brightness(.72)}
 .hero h1{font-size:clamp(36px,4.6vw,62px);line-height:1.04}
 .hero .tag{background:none;color:var(--red);padding:0;margin:20px 0 8px;font-size:15px}
@@ -817,7 +861,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .slab3.hov .sh3{transform:translate(calc(var(--lift)*var(--u,1)*.55px),calc(var(--lift)*var(--u,1)*.75px))}
 .slab3.sel .sh3{transform:translate(calc(var(--lift)*var(--u,1)*.7px),calc(var(--lift)*var(--u,1)*1.7px))}
 .ly3{fill:#b9a78c}.ly3.b{fill:#a8957a}
-:root[data-layer=grottes] .ly3{fill:#6d4527}:root[data-layer=grottes] .ly3.b{fill:#9a6b42}
+:root[data-layer=eau] .ly3{fill:#64838a}:root[data-layer=eau] .ly3.b{fill:#50707a}:root[data-layer=phares] .ly3{fill:#ac6f50}:root[data-layer=phares] .ly3.b{fill:#935a3d}:root[data-layer=megalithes] .ly3{fill:#908f7e}:root[data-layer=megalithes] .ly3.b{fill:#7b7a6b}:root[data-layer=grottes] .ly3{fill:#6d4527}:root[data-layer=grottes] .ly3.b{fill:#9a6b42}
 .ly3,.top3{transform:translateY(calc(var(--lift)*var(--k)*var(--u,1)*-1px))}
 .rim{fill:none;stroke:rgba(74,48,28,.7);stroke-width:1;vector-effect:non-scaling-stroke}
 .slab3.hov .rim{fill:rgba(163,40,29,.16);stroke:rgba(74,48,28,.85)}
