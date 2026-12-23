@@ -318,7 +318,7 @@ details p{margin:8px 0 0;color:var(--mute)}
   <details><summary>Comment payer ?</summary><p>Par carte bancaire ou PayPal, sur une page de paiement sécurisée. Utilise le code BIENVENUE pour −20 % sur ta première carte.</p></details>
   <details><summary>Le site connaît-il ma position ?</summary><p>Seulement si tu touches le bouton de localisation et que tu l'autorises. Ta position sert à afficher le point bleu et les lieux autour de toi, directement sur ton appareil : elle n'est jamais envoyée ni enregistrée.</p></details>
   <details><summary>Une autre question ?</summary><p>Écris-nous via le <a href="https://payhip.com/SpotsdeFrance/contact" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">formulaire de contact</a> de la boutique. Pour un souci de code, indique l'e-mail utilisé pour l'achat.</p></details>
-  <details><summary>D'où viennent les lieux ?</summary><p>L'urbex et les grottes viennent de nos recherches. Les baignades viennent de la liste officielle du ministère de la Santé (saison 2026). Les cascades, gorges, phares et mégalithes viennent de données ouvertes (Wikidata et Wikipédia) : ils n'ont pas été vérifiés sur place, et la fiche l'indique. Les sauts viennent des sites des guides, des parcs et des offices de tourisme.</p></details>
+  <details><summary>D'où viennent les lieux ?</summary><p>L'urbex et les grottes viennent de nos recherches. Les baignades viennent de la liste officielle du ministère de la Santé (saison 2026). Les cascades, gorges, phares et mégalithes viennent de données ouvertes (Wikidata et Wikipédia) : ils n'ont pas été vérifiés sur place, et la fiche l'indique. Les sauts viennent des sites des guides, des parcs, des offices de tourisme et de guides locaux, sans vérification sur place.</p></details>
   <details><summary>Les infos sont-elles à jour ?</summary><p>Les lieux sont ajoutés et revérifiés en continu. Les horaires et tarifs changent : vérifie-les sur le site de chaque lieu avant d'y aller.</p></details>
 </div></section>
 
@@ -434,9 +434,9 @@ const LAYERS={
   megalithes:{file:"/megalithes.json",pre:"SDM",liens:LIENS_M,nom:"Menhirs & dolmens",tag:"Menhirs, dolmens et alignements",title:"Marche vers les pierres.",dense:true,seul:true,prix:6.9,carte:"Menhirs et dolmens, région par région",
     lead:"Menhirs, dolmens, allées couvertes et alignements, avec les légendes qu'on leur prête. L'accès n'est pas connu pour tous les sites : la fiche le dit.",
     key:[["var(--hot)","Accès libre ou site aménagé"],["#4d4a42","Accès non renseigné"]]},
-  sauts:{file:"/sauts.json",pre:"SDJ",liens:LIENS_J,nom:"Sauts & plongeons",tag:"Canyons, plongeoirs et water jumps",title:"Saute là où c'est prévu.",seul:true,prix:4.9,carte:"Sauts et plongeons, région par région",
-    lead:"Canyons où l'on saute avec un guide, plongeoirs publics au bord des lacs et de la mer, parcs de water jump. Aucune falaise sauvage : sans contrôle du fond, un saut peut tuer, et beaucoup de communes l'interdisent.",
-    key:[["var(--hot)","Plongeoir public"],["#6b4a2e","Canyon, avec un guide"],["#2f6c8a","Parc payant"]]}
+  sauts:{file:"/sauts.json",pre:"SDJ",liens:LIENS_J,nom:"Sauts & plongeons",tag:"Falaises, canyons, plongeoirs",title:"Prends ton élan.",seul:true,prix:4.9,carte:"Sauts et plongeons, région par région",
+    lead:"Falaises et rochers où l'on saute, canyons avec un guide, plongeoirs publics et water jumps. Les endroits où nous avons trouvé une interdiction n'y sont pas. Sur les falaises, personne ne contrôle le fond : vérifie-le à chaque fois.",
+    key:[["var(--hot)","Falaise, saut libre"],["#23806f","Plongeoir public"],["#6b4a2e","Canyon, avec un guide"],["#2f6c8a","Parc payant"]]}
 };
 const PRICE=7.9,FRANCE=29.9;
 const SAMPLE_E={nom:"Cascade des Tufs",cat:"Cascade",etat:"Accès libre",lat:46.87167,lon:5.80528,dep:"39",notes:"Une chute aux Planches-près-Arbois. Un parking se trouve à proximité. Renseigne-toi sur place avant de te baigner."};
@@ -569,12 +569,12 @@ function drawMap(){
 function pinCls(s){
   if(LK==="eau")return s.etat==="Baignade autorisée"?"":" e";
   if(LK==="phares")return s.etat==="Se visite"?"":s.etat.startsWith("En mer")?" s":" e";
-  if(LK==="sauts")return s.etat==="Plongeoir public"?"":s.etat==="Parc payant"?" s":" e";
+  if(LK==="sauts")return s.etat.startsWith("Saut libre")?"":s.etat==="Plongeoir public"?" l":s.etat==="Parc payant"?" s":" e";
   if(LK==="megalithes")return s.etat==="À vérifier"?" g":"";
   return s.etat==="À vérifier"?" v":s.etat==="Fermé"?" x":s.etat==="À marée basse"?" m":"";
 }
-const POS={Approximative:"approximative, à quelques centaines de mètres près",Officielle:"officielle, ministère de la Santé",Ouverte:"donnée ouverte, non vérifiée sur place",Commune:"celle de la commune, à quelques kilomètres près. Le lieu de rendez-vous est donné à la réservation"};
-const accCls=e=>e==="À vérifier"?" v":e==="Fermé"?" x":e==="À marée basse"?" m":e==="Accès libre"||e==="Baignade autorisée"||e==="Se visite"||e==="Plongeoir public"?"":" p";
+const POS={Approximative:"approximative, à quelques centaines de mètres près",Officielle:"officielle, ministère de la Santé",Ouverte:"donnée ouverte, non vérifiée sur place",Secteur:"approximative, à 1 ou 2 km près : suis les indications de la fiche",Commune:"celle de la commune, à quelques kilomètres près. Le lieu de rendez-vous est donné à la réservation"};
+const accCls=e=>e==="À vérifier"||e.startsWith("Saut libre")?" v":e==="Fermé"?" x":e==="À marée basse"?" m":e==="Accès libre"||e==="Baignade autorisée"||e==="Se visite"||e==="Plongeoir public"?"":" p";
 const fiche=s=>`${s.offert?`<span class="don">Lieu offert</span>`:""}<span class="acc${accCls(s.etat)}">${esc(s.etat)}</span><small>${esc(s.cat)}</small><h3>${esc(s.nom)}</h3>${ME?`<div><b>À ${km(dist(s))} de toi</b> à vol d'oiseau</div>`:""}${s.niveau?`<div><b>Niveau :</b> ${esc(s.niveau)}</div>`:""}<div>${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}</div><button type="button" class="copy" data-copy="${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}">Copier les coordonnées</button>${s.notes?`<div>${esc(s.notes)}</div>`:""}${s.src?`<small>Position : ${POS[s.src]||"vérifiée"}</small>`:""}<a href="https://www.google.com/maps?q=${Number(s.lat)},${Number(s.lon)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=${Number(s.lat)},${Number(s.lon)}" target="_blank" rel="noopener">Itinéraire jusqu'ici</a><button type="button" class="vubtn" data-vu="${esc(s.id)}" aria-pressed="${VU.has(s.id)}">${VU.has(s.id)?"✓ Déjà vu":"Marquer comme déjà vu"}</button>`;
 function buyButton(zone,label){
   const url=LAYERS[LK].liens[zone]||BOUTIQUE;
@@ -862,7 +862,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 :root[data-layer=megalithes]{--red:light-dark(#4f6128,#bccb8f);--hot:#a3281d}
 :root[data-layer=sauts]{--red:light-dark(#a8480f,#f0a56b);--hot:#c2410c}
 :root:is([data-layer=eau],[data-layer=phares],[data-layer=megalithes],[data-layer=sauts]) .dep.open{fill:transparent}.hero .tabs small{display:none}@media (min-width:1000px){.tabs{flex-wrap:nowrap}.tabs button{padding:9px 11px;font-size:14.5px;white-space:nowrap;gap:6px}.tabs button small{font-size:12px}}
-.pin.e{fill:#6b4a2e}.pin.s{fill:#2f6c8a}.pin.g{fill:#4d4a42}
+.pin.l{fill:#23806f}.pin.e{fill:#6b4a2e}.pin.s{fill:#2f6c8a}.pin.g{fill:#4d4a42}
 #stage.dense:not(.zin) .pin:not(.on){display:none}
 @media(max-width:760px){.tabsbox{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.tabsbox button{flex:none}}
 html,body{background:var(--bg)}
