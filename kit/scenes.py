@@ -255,9 +255,12 @@ def e11(E):
         t=d.t; d.cloud(); hills(d,GY,.2); d.strip(.6,480,GY,arbre,.5,.8); d.ground()
         for a,i,s in((bt[0],0,"Pousse-toi !"),(bt[1],0,None),(bt[2],2,None)): 
             if i==0 and s is None: per(d,CX+330,GY,'wave',0,eyes='g') if a<=t<bt[2]-.1 else 0
-            elif s: per(d,CX+320-300*(t-a),GY,'run',4,face=-1,eyes='g') if a-1.2<=t<a+3 and t<T(3)-.1 else 0
+            elif s: per(d,CX+320-300*(t-a),GY,'run',0,face=-1,eyes='g') if a-1.2<=t<a+3 and t<T(3)-.1 else 0
             else: per(d,CX+330,GY,'hands',2,eyes='g') if a<=t<T(5)-.1 else 0
-        if T(5)<=t<T(6): d.at(CX+300,GY,pigeon,1.5,-1)
+        if T(5)-.25<=t<T(6): d.at(CX+300+500*(1-ez((t-T(5)+.25)/.35)),GY,pigeon,1.9,-1)
+        for a,g in zip(bt,(1.1,1.2,1.2,2.5)):      # le caillou saute dans le sac
+            k=(t-a+.25)/.6
+            if 0<k<1: d.at(CX+190-270*k,GY-10-230*k-560*k*(1-k),caillou,g,1,k*5)
         if T(7)<=t<T(9): per(d,CX+330,GY,'cheer',0,eyes='^')
         if T(8)<=t<T(9): d.at(CX+190,GY-16*abs(sin(t*9)),pigeon,1.4,-1)
         n=sum(t>q+.3 for q in bt); r=0 if n==0 else 48+n*20+70*ez((t-T(5,1))/.8)

@@ -249,7 +249,7 @@ def montgf(d,i=0): d.S([(-30,-50),(-120,-190),(-90,-310),(0,-350),(90,-310),(120
 class Ep:
     tint=hexc("F6EFE0")
     def __init__(s,n,e):
-        s.n,s.titre,s.ph,s.fin=n,e['titre'],e['phrases'],e['fin']; s.dur=round(s.fin+4.6,2); s.mood=[]; s.eyes=[]; s.fx=[]; s.J=[]; s.hint=True; s.front=lambda d:None; s.back=lambda d:None; s.zoom=lambda t:1
+        s.n,s.titre,s.ph,s.fin=n,e['titre'],e['phrases'],e['fin']; s.dur=round(s.fin+4.6,2); s.mots=e.get('mots'); s.style=e.get('style','malin'); s.lecon=e.get('n_lecon') or max(2,len(s.ph)-2); s.mood=[]; s.eyes=[]; s.fx=[]; s.J=[]; s.hint=True; s.front=lambda d:None; s.back=lambda d:None; s.zoom=lambda t:1
     def T(s,i,fr=0): 
         if i>len(s.ph): return s.fin+fr
         a,b=s.ph[i-1][1:]; return a+fr*(b-a)
@@ -288,6 +288,14 @@ class Ep:
 FT="Poppins"
 def mots(E):
     out=[]
+    if getattr(E,'mots',None):      # calage mot à mot de la nouvelle voix
+        for L in E.mots:
+            ch=[]
+            for x,a,b in L:
+                if ch and (len(ch)>=4 or sum(len(z[0])+1 for z in ch)+len(x)>21): out.append(ch); ch=[]
+                ch.append((x,a,b))
+            if ch: out.append(ch)
+        return out
     for tx,a,b in E.ph:
         w=[]
         for m in tx.split():
@@ -346,19 +354,10 @@ PRG=[[(0,'M'),(9,'m'),(5,'M'),(7,'M')],[(0,'M'),(7,'M'),(9,'m'),(5,'M')],[(9,'m'
 def son(E,out):
     v,sr=sf.read(f"voix/{E.n:02d}.wav"); N=int(E.dur*SR); x=np.zeros(N); 
     vv=np.interp(np.arange(int(len(v)*SR/sr))*sr/SR,np.arange(len(v)),v)[:N]
-    R=random.Random(E.n); key=196*2**(R.choice([-3,-1,0,2,4])/12); bpm=R.choice([92,98,104,110]); st=30/bpm; pr=PRG[E.n%4]; pat=R.choice([[0,2,1,2,3,2,1,2],[0,1,2,3,2,1,2,1],[0,2,3,2,1,2,3,1]]); C={}
-    for i in range(int(E.dur/st)):
-        ro,q=pr[(i//8)%4]; ch=[0,4 if q=='M' else 3,7,12]; se=ro+ch[pat[i%8]]
-        L=[(se,.5)]; 
-        if i%8==0: L.append((ro-12,.8))
-        if i%8==4: L.append((ro-5,.45))
-        if i%16 in(6,14) : L.append((ro+ch[R.randrange(3)]+12,.4))
-        for m,g in L:
-            if m not in C: C[m]=pluck(key*2**(m/12),1.5)
-            a=int(i*st*SR); w=C[m][:N-a]; x[a:a+len(w)]+=w*g
-    x*=.16/np.abs(x).max()*2; env=np.ones(N); 
-    for _,a,b in E.ph: env[int((a-.1)*SR):int((b+.1)*SR)]=.5
-    env=np.convolve(env[::480],np.ones(20)/20,'same'); env=np.interp(np.arange(N),np.arange(len(env))*480,env); x*=env; fo=np.minimum(1,(E.dur-np.arange(N)/SR)/.8); x*=fo
+    if E.mots:
+        import musique; mu=musique.jouer(E.ph,E.fin,E.dur,E.style,E.lecon,E.n,f"/tmp/mu{E.n}.wav")[:N]; mu=mu/np.abs(mu).max()*.42; env=np.ones(N)*1.0
+        for _,a_,b_ in E.ph: env[int(max(0,a_-.1)*SR):int((b_+.1)*SR)]=.42
+        env=np.convolve(env[::480],np.ones(25)/25,'same'); env=np.interp(np.arange(N),np.arange(len(env))*480,env); x[:len(mu)]+=mu*env[:len(mu)]
     x[:len(vv)]+=vv*.95
     for t,k in E.fx:
         a=int(t*SR); 
