@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://spots-de-france.fr/">
 <meta property="og:image" content="https://spots-de-france.fr/og-urbex.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f0e9dc">
+<meta name="theme-color" content="#e3d8c3">
 <link rel="canonical" href="https://spots-de-france.fr/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,8 +40,24 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .logo{font-size:22px;text-decoration:none;white-space:nowrap}
 .hbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--encre);border-radius:4px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
 .hbtn:hover{background:var(--encre);color:var(--papier)}
-.intro{display:grid;grid-template-columns:auto minmax(0,25em);gap:12px 56px;align-items:end;padding:30px 0 0}
-h1{font-size:clamp(46px,6.6vw,92px);line-height:.98;margin:0;letter-spacing:-.03em!important}
+.intro{border-top:1px solid var(--trait);display:grid;grid-template-columns:auto minmax(0,25em);gap:12px 56px;align-items:end;padding:clamp(44px,6vw,80px) 0 0}
+.intro h2{font-size:clamp(42px,6vw,84px);line-height:1;margin:0;letter-spacing:-.03em}
+header{position:absolute;inset:0 0 auto;z-index:3}
+.open{position:relative;background:var(--table);min-height:min(100svh,980px);overflow:hidden;display:flex}
+.open .view{position:absolute;left:50%;bottom:0;width:max(100%,calc(min(100svh,980px)*1.45));max-width:none;height:auto;transform:translate(-50%,17%)}
+.open .wrap{position:relative;width:100%;padding-top:clamp(104px,15vh,150px)}
+h1{font-size:clamp(40px,5.8vw,84px);line-height:1;margin:0;max-width:13em;letter-spacing:-.03em!important;text-wrap:balance}
+main{overflow-x:clip}.open .go{text-decoration:none}
+.open p{max-width:35em;margin:20px 0 6px;font-size:clamp(17px,1.4vw,20px)}
+.taste{padding:clamp(56px,8vw,104px) 0 clamp(40px,6vw,80px)}
+.taste h2{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 30px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,5vw,72px)}
+.ex{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:26px;align-items:center;text-decoration:none}
+.ex h3{font:600 24px/1.15 Besley,Georgia,serif;margin:0}.ex p{margin:8px 0 0;color:var(--brun)}.ex .where{color:var(--rouge);margin-top:4px;font-weight:600;font-size:15px}
+.ex:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.silh{width:100%;max-height:190px;overflow:visible;filter:drop-shadow(0 1px 0 #a08c6f) drop-shadow(0 3px 0 #8f7a5e) drop-shadow(5px 12px 9px rgba(48,28,14,.4))}
+.silh path{fill:none;stroke:rgba(74,48,28,.6);stroke-width:1;vector-effect:non-scaling-stroke}
+html{scroll-behavior:smooth}#choisir{scroll-margin-top:20px}
 .intro p{margin:0 0 .7em;color:var(--brun)}
 .maps{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(16px,3vw,48px);padding:6px 0 56px}
 .mapcard{display:block;text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -49,7 +65,7 @@ h1{font-size:clamp(46px,6.6vw,92px);line-height:.98;margin:0;letter-spacing:-.03
 .scene img,.scene canvas{display:block;width:100%;height:auto;aspect-ratio:1000/760}
 .scene canvas{position:absolute;inset:0}
 .scene{-webkit-mask:linear-gradient(90deg,#000 96.5%,transparent);mask:linear-gradient(90deg,#000 96.5%,transparent)}
-@media (min-width:821px){h1{white-space:nowrap}.intro{justify-content:space-between}.scene{margin-top:-2%}}
+@media (min-width:821px){.intro h2{white-space:nowrap}.intro{justify-content:space-between}.scene{margin-top:-2%}}
 .label{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 18px;border-top:1px solid var(--encre);padding-top:16px}
 .label h2{font-size:clamp(26px,3vw,40px);line-height:1.1;margin:0}
 .label .n{font:600 clamp(26px,3vw,40px)/1.1 Besley,Georgia,serif;white-space:nowrap}
@@ -58,7 +74,10 @@ h1{font-size:clamp(46px,6.6vw,92px);line-height:.98;margin:0;letter-spacing:-.03
 .go{justify-self:start;margin-top:12px;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--rouge);color:#fff8ee;font-weight:650}
 .g .go{background:#7b4a27}
 .mapcard:hover .go{filter:brightness(1.14)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){
+  .open .view{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 100%}
+  @keyframes settle{from{scale:1.07;opacity:0}}
   .scene{transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .4s}
   .mapcard.leaving .scene{transform:scale(1.22)}
   body.leaving main>.wrap>*:not(.maps),body.leaving .mapcard:not(.leaving),body.leaving .label{transition:opacity .35s;opacity:0}
@@ -78,26 +97,42 @@ h1{font-size:clamp(46px,6.6vw,92px);line-height:.98;margin:0;letter-spacing:-.03
 .deplinks a{text-decoration:none;color:var(--brun)}.deplinks a:hover{color:var(--rouge);text-decoration:underline}
 .reglinks{font-size:16px;font-weight:600}.reglinks a{color:var(--encre)}
 footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:14px}
-@media (max-width:820px){.intro{grid-template-columns:1fr;padding-top:18px}.maps{grid-template-columns:1fr;gap:44px}.steps ol{grid-template-columns:1fr;gap:22px}}
+@media (max-width:820px){.two{grid-template-columns:1fr}.open{min-height:min(92svh,760px)}.open .view{width:190%;transform:translate(-46%,4%)}.ex{grid-template-columns:110px 1fr;gap:20px}.intro{grid-template-columns:1fr;padding-top:18px}.maps{grid-template-columns:1fr;gap:44px}.steps ol{grid-template-columns:1fr;gap:22px}}
 @media (max-width:420px){.logo{font-size:19px}.hbtn{padding:0 14px;font-size:14px}}
 </style>
 </head>
 <body>
-<a class="skip" href="#cartes">Aller aux cartes</a>
+<a class="skip" href="#choisir">Aller aux cartes</a>
 <header><div class="wrap">
   <a class="logo" href="/">Spots de France</a>
   <a class="hbtn" href="/carte/#code">J'ai un code</a>
 </div></header>
 <main>
+<section class="open">
+  <img class="view" src="/img/accueil.webp" width="2000" height="1156" alt="Maquette en relief de la France, piquée d'épingles rouges" fetchpriority="high">
+  <div class="wrap">
+    <h1 class="wide">La France que tu n'as pas encore vue.</h1>
+    <p>Forts oubliés, mines, villages en ruine, grottes et gouffres. Spots de France réunit <span id="tot">1 260</span> lieux que tu as le droit de visiter, placés un par un sur la carte.</p>
+    <a class="go" href="#choisir">Choisir ma carte</a>
+  </div>
+</section>
 <div class="wrap">
-  <section class="intro">
-    <h1 class="wide">Choisis ta carte.</h1>
-    <p>Des lieux en France que tu as le droit de visiter, chacun vérifié et placé sur la carte. Touche une carte pour l'ouvrir.</p>
+  <section class="taste">
+    <h2 class="wide">Deux lieux, pour te donner une idée</h2>
+    <div class="two">
+      <a href="/urbex/41-loir-et-cher/" class="ex"><svg class="silh" viewBox="775 586 228 187" role="img" aria-label="Relief : Loir-et-Cher"><clipPath id="su"><path d="M811 592 825 590 826 592 834 586 838 586 839 589 831 593 834 595 847 596 849 605 855 607 856 611 861 618 866 616 868 619 873 618 875 621 883 621 885 616 888 618 892 617 892 610 903 615 910 614 910 617 904 623 904 626 912 631 913 636 905 644 905 648 910 652 907 658 916 665 918 659 930 665 933 679 939 681 948 680 948 674 951 677 960 675 961 679 979 675 989 677 997 676 999 678 1002 687 985 695 987 701 996 701 999 712 1003 713 1001 717 1002 728 997 730 995 723 988 729 985 729 983 732 986 744 990 749 988 754 979 753 973 757 969 758 961 753 958 758 955 760 958 763 956 767 952 769 943 764 938 764 930 755 923 759 921 756 913 755 913 759 906 759 904 765 894 763 877 773 873 763 863 752 856 754 855 756 847 751 845 745 849 739 847 737 849 734 845 725 848 725 851 721 845 717 839 704 843 699 837 690 835 690 833 694 831 693 831 687 821 685 819 690 814 691 811 682 813 678 797 672 792 674 782 670 780 673 775 669 802 644 799 634 803 630 806 630 808 625 811 624 808 614 811 608 805 605 805 598 811 598 811 592Z"/></clipPath><image href="/img/relief-urbex.webp" x="-60" y="-60" width="2120" height="2046" preserveAspectRatio="none" clip-path="url(#su)"/><path d="M811 592 825 590 826 592 834 586 838 586 839 589 831 593 834 595 847 596 849 605 855 607 856 611 861 618 866 616 868 619 873 618 875 621 883 621 885 616 888 618 892 617 892 610 903 615 910 614 910 617 904 623 904 626 912 631 913 636 905 644 905 648 910 652 907 658 916 665 918 659 930 665 933 679 939 681 948 680 948 674 951 677 960 675 961 679 979 675 989 677 997 676 999 678 1002 687 985 695 987 701 996 701 999 712 1003 713 1001 717 1002 728 997 730 995 723 988 729 985 729 983 732 986 744 990 749 988 754 979 753 973 757 969 758 961 753 958 758 955 760 958 763 956 767 952 769 943 764 938 764 930 755 923 759 921 756 913 755 913 759 906 759 904 765 894 763 877 773 873 763 863 752 856 754 855 756 847 751 845 745 849 739 847 737 849 734 845 725 848 725 851 721 845 717 839 704 843 699 837 690 835 690 833 694 831 693 831 687 821 685 819 690 814 691 811 682 813 678 797 672 792 674 782 670 780 673 775 669 802 644 799 634 803 630 806 630 808 625 811 624 808 614 811 608 805 605 805 598 811 598 811 592Z"/></svg><div><h3>Château féodal de Fréteval</h3><p class="where">Loir-et-Cher, accès libre</p><p>Un des premiers donjons circulaires en pierre de France, dans un parc. La visite est gratuite toute l'année.</p></div></a>
+      <a href="/grottes/46-lot/" class="ex"><svg class="silh" viewBox="830 1197 167 167" role="img" aria-label="Relief : Lot"><clipPath id="sg"><path d="M894 1203 897 1203 898 1200 906 1197 908 1201 911 1198 918 1200 928 1209 929 1213 935 1215 938 1222 940 1220 945 1221 946 1217 953 1215 956 1211 961 1212 961 1215 975 1210 977 1211 980 1220 984 1224 981 1226 982 1232 988 1241 992 1244 989 1262 993 1271 991 1273 992 1278 997 1283 995 1288 992 1287 989 1291 986 1290 983 1291 980 1288 977 1289 972 1294 967 1295 963 1302 956 1305 954 1304 953 1309 950 1308 947 1310 949 1318 952 1320 951 1326 956 1332 953 1337 945 1340 941 1338 938 1343 936 1340 928 1342 920 1351 916 1349 917 1346 910 1345 913 1355 906 1359 902 1350 897 1348 894 1354 884 1360 881 1364 879 1360 871 1358 871 1355 874 1352 873 1346 865 1350 859 1349 854 1343 849 1342 848 1337 844 1334 850 1331 851 1327 841 1330 840 1327 840 1320 835 1316 835 1304 830 1296 842 1292 853 1278 853 1272 863 1269 866 1264 876 1258 877 1253 873 1250 873 1247 882 1244 882 1238 887 1236 888 1234 892 1231 892 1228 889 1224 892 1219 888 1205 894 1203Z"/></clipPath><image href="/img/relief-grottes.webp" x="-60" y="-60" width="2120" height="2046" preserveAspectRatio="none" clip-path="url(#sg)"/><path d="M894 1203 897 1203 898 1200 906 1197 908 1201 911 1198 918 1200 928 1209 929 1213 935 1215 938 1222 940 1220 945 1221 946 1217 953 1215 956 1211 961 1212 961 1215 975 1210 977 1211 980 1220 984 1224 981 1226 982 1232 988 1241 992 1244 989 1262 993 1271 991 1273 992 1278 997 1283 995 1288 992 1287 989 1291 986 1290 983 1291 980 1288 977 1289 972 1294 967 1295 963 1302 956 1305 954 1304 953 1309 950 1308 947 1310 949 1318 952 1320 951 1326 956 1332 953 1337 945 1340 941 1338 938 1343 936 1340 928 1342 920 1351 916 1349 917 1346 910 1345 913 1355 906 1359 902 1350 897 1348 894 1354 884 1360 881 1364 879 1360 871 1358 871 1355 874 1352 873 1346 865 1350 859 1349 854 1343 849 1342 848 1337 844 1334 850 1331 851 1327 841 1330 840 1327 840 1320 835 1316 835 1304 830 1296 842 1292 853 1278 853 1272 863 1269 866 1264 876 1258 877 1253 873 1250 873 1247 882 1244 882 1238 887 1236 888 1234 892 1231 892 1228 889 1224 892 1219 888 1205 894 1203Z"/></svg><div><h3>Gouffre de Padirac</h3><p class="where">Lot, visite guidée</p><p>Plus de 100 m de profondeur. On descend à pied ou en ascenseur, puis on suit la rivière souterraine, en partie en barque.</p></div></a>
+    </div>
+  </section>
+
+  <section class="intro" id="choisir">
+    <h2 class="wide">Choisis ta carte.</h2>
+    <p>L'urbex d'un côté, le monde souterrain de l'autre. Touche une maquette pour ouvrir sa carte.</p>
   </section>
 
   <section class="maps" id="cartes" aria-label="Les cartes">
     <a class="mapcard u" href="/carte/?t=urbex" aria-label="Ouvrir la carte de l'urbex légal">
-      <div class="scene" data-k="urbex"><img src="/img/m-urbex-06.webp" width="1000" height="760" alt=""></div>
+      <div class="scene" data-k="urbex"><img src="/img/m-urbex-12.webp" width="1000" height="760" alt="" loading="lazy"></div>
       <div class="label">
         <h2 class="wide">Urbex légal</h2><div class="n"><span data-total="urbex">720</span><small>lieux</small></div>
         <p>Forts, bunkers, ruines, friches industrielles et villages abandonnés qui se visitent.</p>
@@ -105,7 +140,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
       </div>
     </a>
     <a class="mapcard g" href="/carte/?t=grottes" aria-label="Ouvrir la carte des grottes et cavités">
-      <div class="scene" data-k="grottes"><img src="/img/m-grottes-06.webp" width="1000" height="760" alt=""></div>
+      <div class="scene" data-k="grottes"><img src="/img/m-grottes-12.webp" width="1000" height="760" alt="" loading="lazy"></div>
       <div class="label">
         <h2 class="wide">Grottes &amp; cavités</h2><div class="n"><span data-total="grottes">540</span><small>lieux</small></div>
         <p>Grottes aménagées, mines, sites troglodytes, rivières souterraines et grottes marines.</p>
@@ -138,20 +173,22 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
 <!-- relief : d'après Natural Earth et ETOPO1 (domaine public) -->
 <script>
 (function(){
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,N=13,mouse=matchMedia("(hover:hover)").matches;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,mouse=matchMedia("(hover:hover)").matches;
 const save=navigator.connection&&navigator.connection.saveData;
 document.querySelectorAll(".mapcard").forEach(card=>{
-  const sc=card.querySelector(".scene"),k=sc.dataset.k,fr=[];let cv,cx,cur=6,to=6,raf=0,last=-1;
-  function draw(){cur+=(to-cur)*.16;const i=Math.max(0,Math.min(N-1,Math.round(cur)));if(i!==last&&fr[i]?.complete&&fr[i].naturalWidth){last=i;cx.clearRect(0,0,1000,760);cx.drawImage(fr[i],0,0);}raf=Math.abs(to-cur)>.05?requestAnimationFrame(draw):0;}
+  const sc=card.querySelector(".scene"),k=sc.dataset.k,fr=[];let N=25,cv,cx,cur=12,to=12,raf=0,last=-1;
+  function draw(){cur+=(to-cur)*.13;const i=Math.max(0,Math.min(N-1,Math.round(cur)));if(i!==last&&fr[i]){last=i;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(fr[i],0,0);}raf=Math.abs(to-cur)>.02?requestAnimationFrame(draw):0;}
   const go=i=>{to=i;if(cv&&!raf)raf=requestAnimationFrame(draw);};
-  /* la maquette tourne : 13 photos chargées après la page */
-  if(!RM&&!save)addEventListener("load",()=>setTimeout(async()=>{
-    for(let i=0;i<N;i++){const m=new Image();m.src=`/img/m-${k}-${String(i).padStart(2,"0")}.webp`;fr.push(m);}
-    await Promise.all(fr.map(m=>m.decode().catch(()=>{})));
-    cv=document.createElement("canvas");cv.width=1000;cv.height=760;cx=cv.getContext("2d");cx.drawImage(fr[6],0,0);sc.append(cv);sc.querySelector("img").style.visibility="hidden";
-    if(mouse){card.addEventListener("pointermove",e=>{const r=sc.getBoundingClientRect();go((1-(e.clientX-r.left)/r.width)*(N-1));});card.addEventListener("pointerleave",()=>go(6));}
+  /* la maquette tourne : 25 vues (13 sur téléphone), chargées quand on s'en approche */
+  const load=async()=>{
+    const step=innerWidth<700?2:1;
+    await Promise.all(Array.from({length:Math.floor(24/step)+1},(_,j)=>fetch(`/img/m-${k}-${String(j*step).padStart(2,"0")}.webp`).then(r=>r.blob()).then(createImageBitmap).then(b=>{fr[j]=b;}).catch(()=>{})));
+    N=Math.floor(24/step)+1;cur=to=(N-1)/2;if(!fr[to])return;
+    cv=document.createElement("canvas");cv.width=fr[to].width;cv.height=fr[to].height;cx=cv.getContext("2d");cx.drawImage(fr[to],0,0);sc.append(cv);sc.querySelector("img").style.visibility="hidden";
+    if(mouse){card.addEventListener("pointermove",e=>{const r=sc.getBoundingClientRect();go((1-(e.clientX-r.left)/r.width)*(N-1));},{passive:true});card.addEventListener("pointerleave",()=>go((N-1)/2));}
     else{const f=()=>{const r=sc.getBoundingClientRect();go(Math.max(0,Math.min(1,(r.top+r.height/2)/innerHeight))*(N-1));};addEventListener("scroll",f,{passive:true});f();}
-  },200));
+  };
+  if(!RM&&!save)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load();}},{rootMargin:"900px"}).observe(sc);
   card.addEventListener("click",e=>{if(RM||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();card.classList.add("leaving");document.body.classList.add("leaving");setTimeout(()=>{location.href=card.href;},430);});
 });
 addEventListener("pageshow",()=>{document.body.classList.remove("leaving");document.querySelectorAll(".leaving").forEach(c=>c.classList.remove("leaving"));});
