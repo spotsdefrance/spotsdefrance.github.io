@@ -1,0 +1,39 @@
+// À exécuter dans l'onglet studio.youtube.com/channel/UCIC3TkDZe5_-bTB8pHOJTew (tableau de bord), puis : window.poster(n) ; suivre window.etat
+const S = ms => new Promise(r => setTimeout(r, ms));
+const q = s => document.querySelector(s);
+const jusqua = async (f, ms, nom) => { const t = Date.now(); while (Date.now() - t < ms) { const v = f(); if (v) return v; await S(400); } throw new Error('délai dépassé : ' + nom); };
+const base = 'https://raw.githubusercontent.com/spotsdefrance/spotsdefrance.github.io/gus/';
+window.etat = window.etat || {};
+window.poster = async n => {
+  const e = window.etat[n] = { etape: 'début' };
+  try {
+    if (!location.pathname.includes('UCIC3TkDZe5_-bTB8pHOJTew')) throw new Error('mauvaise chaîne');
+    const v = (await (await fetch(base + 'file.json?' + Date.now())).json()).find(x => x.n === n);
+    if (!v || v.statut === 'publiée') throw new Error('absente ou déjà publiée');
+    const r = await fetch(base + 'videos/' + String(n).padStart(2, '0') + '.mp4'); if (!r.ok) throw new Error('fichier ' + r.status);
+    const b = await r.blob();
+    const f = q('ytcp-video-share-dialog #close-button, ytcp-video-share-dialog #close-icon-button'); if (f && f.offsetParent) { f.click(); await S(1200); }
+    q('#upload-icon').click(); e.etape = 'envoi';
+    const i = await jusqua(() => q('ytcp-uploads-file-picker input[type=file]'), 15000, 'fenêtre import'); await S(1200);
+    const dt = new DataTransfer(); dt.items.add(new File([b], 'gus-' + n + '.mp4', { type: 'video/mp4' })); i.files = dt.files; i.dispatchEvent(new Event('change', { bubbles: true }));
+    const T = await jusqua(() => { const x = q('ytcp-uploads-dialog #title-textarea #textbox'); return x && x.offsetParent && x.innerText.includes('gus') && x; }, 60000, 'fiche ou limite YouTube'); await S(1500);
+    const De = q('ytcp-uploads-dialog #description-textarea #textbox');
+    const put = (el, t) => { el.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, t); };
+    put(T, v.titre); await S(700); put(De, v.description); await S(700);
+    const k = q('tp-yt-paper-radio-button[name="VIDEO_MADE_FOR_KIDS_NOT_MFK"]'); k.scrollIntoView(); k.click(); await S(700);
+    e.lien = (await jusqua(() => [...document.querySelectorAll('ytcp-uploads-dialog a')].map(a => a.href).find(h => /\/shorts\/|youtu\.be\//.test(h)), 60000, 'lien'));
+    if (T.innerText.trim() !== v.titre || !De.innerText.startsWith(v.description.slice(0, 20)) || k.getAttribute('aria-checked') !== 'true') throw new Error('fiche mal remplie : ' + T.innerText);
+    document.activeElement.blur(); document.body.click(); await S(600);
+    await jusqua(() => /termin|Traitement|Vérification|HD/i.test(q('ytcp-uploads-dialog .progress-label')?.innerText || ''), 120000, 'fin envoi');
+    for (let j = 0; j < 3; j++) { q('ytcp-uploads-dialog #next-button').click(); await S(1500); }
+    const p = await jusqua(() => q('tp-yt-paper-radio-button[name="PUBLIC"]'), 10000, 'visibilité'); p.click(); await S(1200);
+    if (p.getAttribute('aria-checked') !== 'true') throw new Error('pas en public');
+    q('ytcp-uploads-dialog #done-button').click(); e.etape = 'publication';
+    await jusqua(() => { const d = q('ytcp-video-share-dialog'); return d && d.offsetParent !== null && d.innerText.includes(v.titre) || (d && d.innerText.includes(v.titre)); }, 60000, 'confirmation');
+    e.etape = 'publiée'; e.titre = v.titre; await S(1500);
+    const c = [...document.querySelectorAll('ytcp-video-share-dialog #close-button, ytcp-video-share-dialog #close-icon-button')].find(x => x.offsetParent) || q('ytcp-video-share-dialog #close-button'); c && c.click(); await S(2000);
+  } catch (x) { e.erreur = String(x); }
+  return e;
+};
+window.serie = async L => { for (const n of L) { const e = await window.poster(n); if (e.erreur) break; } window.etat.fini = true; };
+'prêt'
