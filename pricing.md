@@ -23,6 +23,10 @@ Prix en euros, TTC. Paiement unique, sans abonnement. Accès à vie, mises à jo
 - Prix : 6,90 €
 - Contenu : 1132 menhirs, dolmens, allées couvertes et alignements
 
+## Sauts et plongeons, France entière
+- Prix : 4,90 €
+- Contenu : 56 canyons avec guide, plongeoirs publics et parcs de water jump
+
 ## Réduction
 - −20 % sur la première carte avec le code BIENVENUE
 

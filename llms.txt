@@ -1,6 +1,6 @@
 # Spots de France
 
-> Cinq cartes en ligne de lieux à voir en France : urbex légal (673 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés), grottes et cavités (540 lieux), baignades en eau douce et cascades (1438 lieux), phares (270 lieux) et mégalithes (1132 lieux). Chaque lieu est placé sur la carte avec une fiche qui indique d'où vient sa position.
+> Six cartes en ligne de lieux à voir en France : urbex légal (673 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés), grottes et cavités (540 lieux), baignades en eau douce et cascades (1438 lieux), phares (270 lieux), mégalithes (1132 lieux) et sauts et plongeons encadrés (56 lieux : canyons avec guide, plongeoirs publics, water jumps). Chaque lieu est placé sur la carte avec une fiche qui indique d'où vient sa position.
 
 Les cartes urbex et grottes ne référencent que des lieux visitables légalement : accès libre, visite organisée ou visite sur autorisation du propriétaire. Aucun lieu privé ou interdit.
 
@@ -15,6 +15,7 @@ Le nombre de lieux par région et par département est visible gratuitement. Pai
 - [Carte baignades et cascades](https://spots-de-france.fr/carte/?t=eau)
 - [Carte phares](https://spots-de-france.fr/carte/?t=phares)
 - [Carte menhirs et dolmens](https://spots-de-france.fr/carte/?t=megalithes)
+- [Carte sauts et plongeons](https://spots-de-france.fr/carte/?t=sauts)
 - [Tarifs](https://spots-de-france.fr/pricing.md)
 
 ## Urbex légal par région
@@ -87,6 +88,17 @@ Le nombre de lieux par région et par département est visible gratuitement. Pai
 - [Menhirs et dolmens dans les Pays de la Loire](https://spots-de-france.fr/megalithes/pays-de-la-loire/)
 - [Menhirs et dolmens en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/megalithes/provence-alpes-cote-d-azur/)
 - [Menhirs et dolmens en Île-de-France](https://spots-de-france.fr/megalithes/ile-de-france/)
+
+## Sauts et plongeons par région
+- [Sauts et plongeons en Auvergne-Rhône-Alpes](https://spots-de-france.fr/sauts/auvergne-rhone-alpes/)
+- [Sauts et plongeons en Bourgogne-Franche-Comté](https://spots-de-france.fr/sauts/bourgogne-franche-comte/)
+- [Sauts et plongeons en Bretagne](https://spots-de-france.fr/sauts/bretagne/)
+- [Sauts et plongeons en Corse](https://spots-de-france.fr/sauts/corse/)
+- [Sauts et plongeons en Nouvelle-Aquitaine](https://spots-de-france.fr/sauts/nouvelle-aquitaine/)
+- [Sauts et plongeons en Occitanie](https://spots-de-france.fr/sauts/occitanie/)
+- [Sauts et plongeons dans les Pays de la Loire](https://spots-de-france.fr/sauts/pays-de-la-loire/)
+- [Sauts et plongeons en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/sauts/provence-alpes-cote-d-azur/)
+- [Sauts et plongeons en Île-de-France](https://spots-de-france.fr/sauts/ile-de-france/)
 
 ## Informations
 - [Conditions générales de vente](https://spots-de-france.fr/cgv/)
