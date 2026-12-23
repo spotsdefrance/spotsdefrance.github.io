@@ -66,7 +66,9 @@
   <url><loc>https://spots-de-france.fr/sauts/auvergne-rhone-alpes/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/bourgogne-franche-comte/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/bretagne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/sauts/centre-val-de-loire/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/corse/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/sauts/grand-est/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/normandie/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/nouvelle-aquitaine/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/occitanie/</loc><lastmod>2026-12-23</lastmod></url>
@@ -467,14 +469,17 @@
   <url><loc>https://spots-de-france.fr/megalithes/94-val-de-marne/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/megalithes/95-val-d-oise/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/01-ain/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/sauts/04-alpes-de-haute-provence/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/05-hautes-alpes/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/06-alpes-maritimes/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/07-ardeche/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/09-ariege/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/11-aude/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/12-aveyron/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/sauts/15-cantal/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/19-correze/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/22-cotes-d-armor/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/sauts/25-doubs/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/26-drome/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/29-finistere/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/2a-corse-du-sud/</loc><lastmod>2026-12-23</lastmod></url>
@@ -483,11 +488,15 @@
   <url><loc>https://spots-de-france.fr/sauts/31-haute-garonne/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/34-herault/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/35-ille-et-vilaine/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/sauts/36-indre/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/sauts/37-indre-et-loire/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/38-isere/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/39-jura/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/46-lot/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/48-lozere/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/50-manche/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/sauts/54-meurthe-et-moselle/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://spots-de-france.fr/sauts/64-pyrenees-atlantiques/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/65-hautes-pyrenees/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/66-pyrenees-orientales/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://spots-de-france.fr/sauts/69-rhone/</loc><lastmod>2026-12-23</lastmod></url>
