@@ -614,7 +614,7 @@ function pinCls(s){
   if(LK==="megalithes")return s.etat==="À vérifier"?" g":"";
   return s.etat==="À vérifier"?" v":s.etat==="Fermé"?" x":s.etat==="À marée basse"?" m":"";
 }
-const POS={Wiki:"donnée ouverte (Wikipédia et Wikidata), non vérifiée sur place",Osm:"relevée par les contributeurs d'OpenStreetMap",Photo:"relevée sur une photo prise sur place",Rando:"relevée par des randonneurs",Approximative:"approximative, à quelques centaines de mètres près",Officielle:"officielle, ministère de la Santé",Sports:"officielle, recensement du ministère des Sports",Ouverte:"donnée ouverte, non vérifiée sur place",Secteur:"approximative, à 1 ou 2 km près : suis les indications de la fiche",Village:"celle de la commune, à quelques kilomètres près : demande le chemin sur place",Commune:"celle de la commune, à quelques kilomètres près. Le lieu de rendez-vous est donné à la réservation"};
+const POS={Bourg:"centre de la commune, le lieu exact est à chercher sur place",Wiki:"donnée ouverte (Wikipédia et Wikidata), non vérifiée sur place",Osm:"relevée par les contributeurs d'OpenStreetMap",Photo:"relevée sur une photo prise sur place",Rando:"relevée par des randonneurs",Approximative:"approximative, à quelques centaines de mètres près",Officielle:"officielle, ministère de la Santé",Sports:"officielle, recensement du ministère des Sports",Ouverte:"donnée ouverte, non vérifiée sur place",Secteur:"approximative, à 1 ou 2 km près : suis les indications de la fiche",Village:"celle de la commune, à quelques kilomètres près : demande le chemin sur place",Commune:"celle de la commune, à quelques kilomètres près. Le lieu de rendez-vous est donné à la réservation"};
 const accCls=e=>e==="À vérifier"||e==="Présence à vérifier"||e.startsWith("Saut libre")?" v":e==="Fermé"?" x":e==="À marée basse"?" m":e==="Accès libre"||e==="Baignade autorisée"||e==="Se visite"||e==="Plongeoir public"?"":" p";
 /* ce que veut dire chaque accès */
 const ACCES={"Accès libre":"Tu peux y aller sans demander, en respectant les panneaux et les parties fermées.",
@@ -648,8 +648,8 @@ function buyButton(zone,label){
   return url?`<a class="cta btn" href="${esc(url)}" target="_blank" rel="noopener">${label}</a><ul class="surs"><li>Ton code s'affiche aussitôt</li><li>Carte bancaire ou PayPal</li><li>Un seul paiement, à vie</li></ul>${PACK_URL&&zone==="FR"?packLigne():""}`:`<button class="cta" type="button" disabled>Bientôt en vente</button>`;
 }
 const packLigne=()=>`<a class="packl" href="${PACK_URL}" target="_blank" rel="noopener"><b>Ou les 9 cartes pour ${eur(PACK_PRIX)}</b><span>Plus de ${nb(PACKN)} lieux, un seul code</span></a>`;
-/* 235 lieux figurent sur deux cartes : on les compte une fois */
-const PACKN=Math.floor((-235+Object.values(RES).reduce((a,l)=>a+Object.values(l.deps||{}).reduce((x,v)=>x+(v.n||0),0),0))/100)*100;
+/* 245 lieux figurent sur deux cartes : on les compte une fois */
+const PACKN=Math.floor((-245+Object.values(RES).reduce((a,l)=>a+Object.values(l.deps||{}).reduce((x,v)=>x+(v.n||0),0),0))/100)*100;
 const frp=()=>LAYERS[LK].prix??FRANCE;
 const total=()=>Object.values(INFO).reduce((a,v)=>a+(v.n||0),0);
 const ouvert=t=>LAYERS[LK].libre?"Carte gratuite":t;
