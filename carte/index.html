@@ -143,7 +143,7 @@ footer a:hover{color:var(--red)!important}
 <section id="top"><div class="art"><img id="hArt" src="data:," width="1300" height="940" alt=""></div><div class="wrap hero">
   <span class="tag" id="hTag">Urbex · 100 % légal</span>
   <h1 id="hTitle">Explore la France oubliée.</h1>
-  <p class="lead" id="hLead">Forts, bunkers, villages abandonnés, ruines et friches industrielles que tu as le droit de visiter. Chaque lieu est placé sur la carte et décrit en quelques lignes : tu n'as plus qu'à prendre la route.</p>
+  <p class="lead" id="hLead">Forts, bunkers, villages abandonnés, ruines et friches industrielles. Chaque lieu est placé sur la carte, et sa fiche dit si l'accès est libre, payant ou à demander.</p>
   <div class="stats"><div><b id="sLieux">–</b>lieux sur la carte</div><div><b id="sDeps">–</b>départements couverts</div><div><b id="sPrix">7,90 €</b><span id="sPrixT">la région, à vie</span></div></div>
   <div class="acts"><a class="cta btn" href="#carte">Explorer la carte</a><a class="ghost btn" href="#tarifs">Voir les prix</a></div>
 </div></section>
@@ -241,7 +241,9 @@ footer a:hover{color:var(--red)!important}
         <div class="hint" id="hint">Molette ou pincement pour zoomer, glisser pour te déplacer</div>
       </div>
       <div class="key" id="key"></div>
-      <p class="demo"><span id="maj"></span> Vérifie horaires et conditions sur le site de chaque lieu avant d'y aller.</p>
+      <p class="regle"><b>L'accès dépend de chaque lieu.</b> Certains sont en accès libre, d'autres se visitent avec un billet ou un guide, et pour quelques-uns il faut demander l'autorisation. C'est écrit sur la fiche : lis-la avant d'y aller.</p>
+      <details class="sens"><summary>Ce que veut dire chaque accès</summary><dl id="sens"></dl></details>
+      <p class="demo"><span id="maj"></span> Les règles et les horaires changent : vérifie-les avant de partir.</p>
     </div>
     <aside class="panel" id="panel" aria-live="polite"><div class="loading"><span class="spin"></span>Chargement de la carte…</div></aside>
   </div>
@@ -309,7 +311,7 @@ details p{margin:8px 0 0;color:var(--mute)}
 </style>
 <section id="faq"><div class="wrap">
   <h2 style="margin-bottom:12px">Questions fréquentes</h2>
-  <details><summary>Est-ce vraiment légal ?</summary><p>Oui. On ne référence que des lieux ouverts au public, en accès libre ou en visite organisée. Pas de propriété privée, pas de zone militaire, pas de lieu interdit. Pour les cascades et les mégalithes, l'accès n'est pas toujours renseigné : la fiche le dit, et c'est à toi de respecter les panneaux et les terrains privés.</p></details>
+  <details><summary>Est-ce que j'ai le droit d'y aller ?</summary><p>Ça dépend du lieu, et chaque fiche le précise : accès libre, visite payante, avec un guide, sur autorisation ou à vérifier. Sur les cartes urbex et grottes, on ne met pas de lieu privé où l'entrée est interdite. Si la fiche dit « sur autorisation », demande d'abord au propriétaire. Si elle dit « à vérifier », on n'a pas pu confirmer l'accès : renseigne-toi avant d'y aller. Sur place, un panneau ou une barrière passe toujours avant la carte.</p></details>
   <details><summary>Les grottes, ce n'est pas dangereux ?</summary><p>On n'indique que des grottes aménagées, des grottes faciles d'accès à pied, des grottes marines accessibles à marée basse et des sorties encadrées par des professionnels. Chaque fiche précise le niveau et le matériel. Ne t'engage jamais seul sous terre, renseigne-toi sur la météo (les crues sont rapides) et, en bord de mer, sur l'horaire des marées. Beaucoup de grottes ferment l'hiver pour protéger les chauves-souris : respecte les fermetures.</p></details>
   <details><summary>Je paie une fois ou tous les mois ?</summary><p>Une seule fois. L'urbex et les grottes se vendent par région ou pour toute la France, les baignades, les phares, les menhirs et les sauts pour toute la France. Les nouveaux lieux ajoutés ensuite sont inclus sans supplément.</p></details>
   <details><summary>Comment je débloque ma carte ?</summary><p>Après le paiement, tu reçois ton code personnel, dans l'e-mail de confirmation et sur la page de téléchargement. Clique sur « J'ai un code », colle-le, et ta carte s'ouvre. Il marche sur tous tes appareils. Ce code n'appartient qu'à toi : un code partagé en public est désactivé.</p></details>
@@ -346,7 +348,7 @@ footer button{min-height:36px;font-size:14px;border-width:1px;margin-top:10px}
 .reglinks{margin-bottom:12px}.reglinks a{font-weight:800;font-size:17px}
 </style>
 
-<footer><div class="wrap">Les lieux des cartes urbex et grottes se visitent légalement, en accès libre ou en visite organisée. Pour les autres cartes, respecte les propriétés privées et les panneaux. Les horaires, tarifs et zones ouvertes changent : vérifie-les auprès de chaque site avant de partir. Les positions marquées « approximatives » sont à affiner.<br><a href="/mentions-legales/" style="color:inherit">Mentions légales</a> · <a href="/cgv/" style="color:inherit">Conditions générales de vente</a> · <a href="/confidentialite/" style="color:inherit">Confidentialité</a> · <a href="https://payhip.com/SpotsdeFrance/contact" target="_blank" rel="noopener" style="color:inherit">Contact</a><br>Ce site ne dépose aucun cookie et n'utilise aucun traceur.</div></footer>
+<footer><div class="wrap">L'accès dépend de chaque lieu : libre, payant, sur autorisation ou à vérifier. La fiche le précise. Pour les autres cartes, respecte les propriétés privées et les panneaux. Les horaires, tarifs et zones ouvertes changent : vérifie-les auprès de chaque site avant de partir. Les positions marquées « approximatives » sont à affiner.<br><a href="/mentions-legales/" style="color:inherit">Mentions légales</a> · <a href="/cgv/" style="color:inherit">Conditions générales de vente</a> · <a href="/confidentialite/" style="color:inherit">Confidentialité</a> · <a href="https://payhip.com/SpotsdeFrance/contact" target="_blank" rel="noopener" style="color:inherit">Contact</a><br>Ce site ne dépose aucun cookie et n'utilise aucun traceur.</div></footer>
 <button class="totop" id="totop" type="button" aria-label="Revenir en haut de la page" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12z"/></svg></button>
 <div id="printzone"></div>
 
@@ -419,10 +421,10 @@ const LIENS_P={"FR":"https://payhip.com/b/j8otJ"};
 const LIENS_M={"FR":"https://payhip.com/b/ijWER"};
 const LIENS_J={"FR":"https://payhip.com/b/7NHFC"};
 const LAYERS={
-  urbex:{file:"/carte.json",pre:"SDF",liens:LIENS,nom:"Urbex",tag:"Urbex · 100 % légal",title:"Explore la France oubliée.",
-    lead:"Forts, bunkers, villages abandonnés, ruines et friches industrielles que tu as le droit de visiter. Chaque lieu est placé sur la carte et décrit en quelques lignes : tu n'as plus qu'à prendre la route.",
+  urbex:{file:"/carte.json",pre:"SDF",liens:LIENS,nom:"Urbex",tag:"Urbex légal",title:"Explore la France oubliée.",
+    lead:"Forts, bunkers, villages abandonnés, ruines et friches industrielles. Chaque lieu est placé sur la carte, et sa fiche dit si l'accès est libre, payant ou à demander.",
     key:[["var(--hot)","Ouvert au public"],["#e39b2d","Conditions à vérifier"],["#7d7d75","Fermé"]]},
-  grottes:{file:"/grottes.json",pre:"SDG",liens:LIENS_G,nom:"Grottes & cavités",tag:"Grottes · 100 % légal",title:"Explore la France souterraine.",
+  grottes:{file:"/grottes.json",pre:"SDG",liens:LIENS_G,nom:"Grottes & cavités",tag:"Grottes à visiter",title:"Explore la France souterraine.",
     lead:"Grottes aménagées, grottes faciles d'accès à pied, grottes marines à marée basse, sites troglodytes, carrières et mines qui se visitent, sorties spéléo encadrées. Chaque entrée est placée sur la carte, avec le niveau et le matériel à prévoir.",
     key:[["var(--hot)","Ouvert ou encadré"],["#7a52d1","Seulement à marée basse"],["#e39b2d","Conditions à vérifier"]]},
   eau:{file:"/baignades.json",pre:"SDE",liens:LIENS_E,nom:"Baignades & cascades",tag:"Lacs, rivières, cascades et gorges",title:"Trouve où te baigner.",dense:true,seul:true,prix:9.9,carte:"Baignades et cascades, région par région",
@@ -575,7 +577,22 @@ function pinCls(s){
 }
 const POS={Approximative:"approximative, à quelques centaines de mètres près",Officielle:"officielle, ministère de la Santé",Ouverte:"donnée ouverte, non vérifiée sur place",Secteur:"approximative, à 1 ou 2 km près : suis les indications de la fiche",Village:"celle de la commune, à quelques kilomètres près : demande le chemin sur place",Commune:"celle de la commune, à quelques kilomètres près. Le lieu de rendez-vous est donné à la réservation"};
 const accCls=e=>e==="À vérifier"||e.startsWith("Saut libre")?" v":e==="Fermé"?" x":e==="À marée basse"?" m":e==="Accès libre"||e==="Baignade autorisée"||e==="Se visite"||e==="Plongeoir public"?"":" p";
-const fiche=s=>`${s.offert?`<span class="don">Lieu offert</span>`:""}<span class="acc${accCls(s.etat)}">${esc(s.etat)}</span><small>${esc(s.cat)}</small><h3>${esc(s.nom)}</h3>${ME?`<div><b>À ${km(dist(s))} de toi</b> à vol d'oiseau</div>`:""}${s.niveau?`<div><b>Niveau :</b> ${esc(s.niveau)}</div>`:""}<div>${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}</div><button type="button" class="copy" data-copy="${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}">Copier les coordonnées</button>${s.notes?`<div>${esc(s.notes)}</div>`:""}${s.src?`<small>Position : ${POS[s.src]||"vérifiée"}</small>`:""}<a href="https://www.google.com/maps?q=${Number(s.lat)},${Number(s.lon)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=${Number(s.lat)},${Number(s.lon)}" target="_blank" rel="noopener">Itinéraire jusqu'ici</a><button type="button" class="vubtn" data-vu="${esc(s.id)}" aria-pressed="${VU.has(s.id)}">${VU.has(s.id)?"✓ Déjà vu":"Marquer comme déjà vu"}</button>`;
+/* ce que veut dire chaque accès */
+const ACCES={"Accès libre":"Tu peux y aller sans demander, en respectant les panneaux et les parties fermées.",
+"Visite guidée / payante":"On n'y entre qu'avec un billet ou une visite. Regarde les horaires et réserve si besoin.",
+"Site aménagé / payant":"Entrée payante, pendant les horaires d'ouverture.",
+"Sur autorisation":"Demande l'accord du propriétaire ou du gestionnaire avant d'y aller. Sans réponse, n'y va pas.",
+"À vérifier":"On n'a pas pu confirmer que l'accès est permis. Renseigne-toi à la mairie, à l'office de tourisme ou auprès du propriétaire avant d'y aller.",
+"À marée basse":"Accès à pied seulement à marée basse. Regarde les horaires de marée et repars avant qu'elle remonte.",
+"Avec un guide spéléo":"Réserve avec un guide. N'y va pas seul.","Avec un guide":"Réserve avec un guide ou un club. N'y va pas seul.",
+"Baignade autorisée":"Baignade déclarée. Elle est surveillée et contrôlée en saison ; en dehors, lis les panneaux.",
+"Se visite":"Ouvert au public à certaines dates. Regarde les horaires avant de venir.",
+"À voir de l’extérieur":"On le regarde du dehors. Pour entrer, il faut l'accord du gestionnaire.",
+"En mer, à voir de loin":"Il se regarde depuis la côte ou en bateau. On n'y débarque pas.",
+"Saut libre, non surveillé":"Pas d'interdiction trouvée, mais rien ne garantit que c'est permis. Lis les panneaux ou appelle la mairie avant de sauter.",
+"Plongeoir public":"Ouvert en saison, parfois payant. Suis les consignes affichées.","Parc payant":"Entrée payante, ouvert en saison."};
+const accTxt=e=>ACCES[e]?`<div class="quoi">${esc(ACCES[e])}</div>`:"";
+const fiche=s=>`${s.offert?`<span class="don">Lieu offert</span>`:""}<span class="acc${accCls(s.etat)}">${esc(s.etat)}</span><small>${esc(s.cat)}</small><h3>${esc(s.nom)}</h3>${ME?`<div><b>À ${km(dist(s))} de toi</b> à vol d'oiseau</div>`:""}${accTxt(s.etat)}${s.niveau?`<div><b>Niveau :</b> ${esc(s.niveau)}</div>`:""}<div>${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}</div><button type="button" class="copy" data-copy="${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}">Copier les coordonnées</button>${s.notes?`<div>${esc(s.notes)}</div>`:""}${s.src?`<small>Position : ${POS[s.src]||"vérifiée"}</small>`:""}<a href="https://www.google.com/maps?q=${Number(s.lat)},${Number(s.lon)}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=${Number(s.lat)},${Number(s.lon)}" target="_blank" rel="noopener">Itinéraire jusqu'ici</a><button type="button" class="vubtn" data-vu="${esc(s.id)}" aria-pressed="${VU.has(s.id)}">${VU.has(s.id)?"✓ Déjà vu":"Marquer comme déjà vu"}</button>`;
 function buyButton(zone,label){
   const url=LAYERS[LK].liens[zone]||BOUTIQUE;
   return url?`<a class="cta btn" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`:`<button class="cta" type="button" disabled>Bientôt en vente</button>`;
@@ -667,13 +684,14 @@ function drawTabs(){$("topimg").setAttribute("href",TOP[LK]);liftKey.S=liftKey.H
 /* carte gratuite : ses lieux s'affichent dès qu'on l'ouvre */
 function libre(){const k=LK;if(LAYERS[k].libre&&!D[k].carte)charge(k).then(ok=>{if(ok&&LK===k)render();});}
 function drawStatic(){
+  $("sens").innerHTML=Object.entries(accesDe(Object.keys(INFO))).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<dt>${esc(k)} <small>${nb(v)}</small></dt><dd>${esc(ACCES[k]||"")}</dd>`).join("");
   drawTabs();
   const vals=Object.values(INFO);
   $("sLieux").textContent=nb(vals.reduce((a,v)=>a+(v.n||0),0));
   $("sDeps").textContent=vals.filter(v=>v.n>0).length;
   const L=LAYERS[LK],SAMPLE={urbex:SAMPLE_U,grottes:SAMPLE_G,eau:SAMPLE_E,phares:SAMPLE_P,megalithes:SAMPLE_M,sauts:SAMPLE_J}[LK];
   $("tarT").textContent=L.libre?"Cette carte ne coûte rien":L.seul?"Un seul prix, toute la France":"Plus tu explores, moins tu paies";$("tarL").textContent=L.libre?"Pas de code, pas de compte, pas de paiement. Si elle te plaît, regarde les autres cartes.":L.seul?"Un paiement unique, mises à jour comprises : les lieux ajoutés ensuite s'ouvrent avec le même code.":"Un paiement unique par carte, mises à jour comprises : les lieux ajoutés ensuite dans ta région s'ouvrent avec le même code.";
-  $("excard").innerHTML=`<span class="acc${accCls(SAMPLE.etat)}">${esc(SAMPLE.etat)}</span><small>${esc(SAMPLE.cat)} · ${esc(byCode[SAMPLE.dep]?.n||"")}</small><h3>${esc(SAMPLE.nom)}</h3>${SAMPLE.niveau?`<div><b>Niveau :</b> ${esc(SAMPLE.niveau)}</div>`:""}<div>${esc(SAMPLE.notes)}</div><ul><li>Position GPS : ${SAMPLE.lat.toFixed(4)}, ${SAMPLE.lon.toFixed(4)}</li><li>Lien direct vers ton GPS</li><li>Pastille sur la carte du département</li></ul><a href="https://www.google.com/maps?q=${SAMPLE.lat},${SAMPLE.lon}" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Ouvrir dans Google Maps</a>`;
+  $("excard").innerHTML=`<span class="acc${accCls(SAMPLE.etat)}">${esc(SAMPLE.etat)}</span><small>${esc(SAMPLE.cat)} · ${esc(byCode[SAMPLE.dep]?.n||"")}</small><h3>${esc(SAMPLE.nom)}</h3>${accTxt(SAMPLE.etat)}${SAMPLE.niveau?`<div><b>Niveau :</b> ${esc(SAMPLE.niveau)}</div>`:""}<div>${esc(SAMPLE.notes)}</div><ul><li>Position GPS : ${SAMPLE.lat.toFixed(4)}, ${SAMPLE.lon.toFixed(4)}</li><li>Lien direct vers ton GPS</li><li>Pastille sur la carte du département</li></ul><a href="https://www.google.com/maps?q=${SAMPLE.lat},${SAMPLE.lon}" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Ouvrir dans Google Maps</a>`;
   $("offers").innerHTML=(L.libre?[{h:"Mégalithes, France entière",z:1,d:"Tous les menhirs, dolmens, allées couvertes et alignements de la carte, avec leur position."}]:L.seul?[{h:`${esc(L.nom)}, France entière`,p:L.prix*.8,o:L.prix,d:`Les ${nb(total())} lieux de la carte, à vie, mises à jour comprises. Prix avec le code BIENVENUE sur ta première carte.`,t:"Toute la carte"}]:[
     {h:"Une région",p:PRICE*.8,o:PRICE,d:"Tous les lieux de la région, tous ses départements compris, à vie, mises à jour comprises. Prix avec le code BIENVENUE."},
     {h:"France entière",p:FRANCE,d:"Les 13 régions et chaque nouveau lieu ajouté, à vie, avec un seul code.",t:"Le plus complet"}
@@ -737,7 +755,7 @@ async function copyText(t){try{await navigator.clipboard.writeText(t);return tru
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const ok=await copyText(b.dataset.copy);b.textContent=ok?"Coordonnées copiées ✓":"Copie impossible, sélectionne-les à la main";b.classList.toggle("done",ok);setTimeout(()=>{b.textContent="Copier les coordonnées";b.classList.remove("done");},1800);});
 function printDep(){
   if(!sel)return;const d=byCode[sel],list=(unlocked[sel]||[]).slice().sort((a,b)=>a.nom.localeCompare(b.nom,"fr"));
-  $("printzone").innerHTML=`<h1>${esc(LAYERS[LK].nom)} · ${esc(d.n)} (${d.c})</h1><p class="pz-meta">Spots de France · ${list.length} ${list.length>1?"lieux":"lieu"} · imprimé le ${new Date().toLocaleDateString("fr-FR")}</p>${list.map(s=>`<article><h2>${esc(s.nom)}</h2><p><b>${esc(s.etat)}</b> · ${esc(s.cat)}${s.niveau?` · ${esc(s.niveau)}`:""}</p><p>GPS : ${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}${s.src==="Approximative"?" (position approximative)":""}</p>${s.notes?`<p>${esc(s.notes)}</p>`:""}</article>`).join("")}<p class="pz-meta">Vérifie horaires et conditions sur le site de chaque lieu avant d'y aller. On reste dans les zones ouvertes.</p>`;
+  $("printzone").innerHTML=`<h1>${esc(LAYERS[LK].nom)} · ${esc(d.n)} (${d.c})</h1><p class="pz-meta">Spots de France · ${list.length} ${list.length>1?"lieux":"lieu"} · imprimé le ${new Date().toLocaleDateString("fr-FR")}</p>${list.map(s=>`<article><h2>${esc(s.nom)}</h2><p><b>${esc(s.etat)}</b> : ${esc(ACCES[s.etat]||"")} ${esc(s.cat)}${s.niveau?` · ${esc(s.niveau)}`:""}</p><p>GPS : ${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}${s.src==="Approximative"?" (position approximative)":""}</p>${s.notes?`<p>${esc(s.notes)}</p>`:""}</article>`).join("")}<p class="pz-meta">Vérifie horaires et conditions sur le site de chaque lieu avant d'y aller. On reste dans les zones ouvertes.</p>`;
   document.documentElement.classList.add("printing");window.print();
 }
 const fold=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
@@ -927,6 +945,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .filtres{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px}.filtres[hidden]{display:none}
 .filtres select{min-height:44px;border:1px solid var(--line);border-radius:4px;background-color:var(--card);color:var(--ink);padding:0 10px;max-width:100%}
 .filtres .cx{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.filtres .cx input{width:20px;height:20px;accent-color:var(--red)}#fN{color:var(--mute);font-size:15px}
+.quoi{border-left:3px solid var(--red);padding:2px 0 2px 10px;margin:6px 0}.regle{font-size:15px;line-height:1.5;margin:14px 0 6px}.sens{font-size:15px;margin-bottom:10px}.sens summary{cursor:pointer;padding:8px 0;font-weight:650}.sens dl{margin:4px 0 0}.sens dt{font-weight:650;margin-top:10px}.sens dt small{color:var(--mute);font-weight:500}.sens dd{margin:2px 0 0;color:var(--mute)}
 .acces{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}.acces>b{flex-basis:100%;color:var(--ink)}.acces span b{color:var(--ink)}
 .dons,.outils{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.outils{grid-template-columns:1fr 1fr}.outils>b,.outils p{grid-column:1/-1;margin:0}
 .dons button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-weight:600;background:var(--bg);border-color:var(--red)}.dons small{color:var(--mute);font-weight:400}
