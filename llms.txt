@@ -10,15 +10,15 @@ Le nombre de lieux par région et par département est visible gratuitement. Pai
 
 ## Pages principales
 - [Accueil : choix de la carte](https://spots-de-france.fr/)
-- [Carte urbex](https://spots-de-france.fr/carte/?t=urbex)
-- [Carte grottes](https://spots-de-france.fr/carte/?t=grottes)
-- [Carte baignades et cascades](https://spots-de-france.fr/carte/?t=eau)
-- [Carte phares](https://spots-de-france.fr/carte/?t=phares)
-- [Carte menhirs et dolmens](https://spots-de-france.fr/carte/?t=megalithes)
-- [Carte sauts et plongeons](https://spots-de-france.fr/carte/?t=sauts)
-- [Carte via ferrata et escalade](https://spots-de-france.fr/carte/?t=grimpe)
-- [Carte des épaves](https://spots-de-france.fr/carte/?t=epaves)
-- [Carte des légendes](https://spots-de-france.fr/carte/?t=legendes)
+- [Carte urbex](https://spots-de-france.fr/urbex/)
+- [Carte grottes](https://spots-de-france.fr/grottes/)
+- [Carte baignades et cascades](https://spots-de-france.fr/eau/)
+- [Carte phares](https://spots-de-france.fr/phares/)
+- [Carte menhirs et dolmens](https://spots-de-france.fr/megalithes/)
+- [Carte sauts et plongeons](https://spots-de-france.fr/sauts/)
+- [Carte via ferrata et escalade](https://spots-de-france.fr/grimpe/)
+- [Carte des épaves](https://spots-de-france.fr/epaves/)
+- [Carte des légendes](https://spots-de-france.fr/legendes/)
 - [Tarifs](https://spots-de-france.fr/pricing.md)
 
 ## Urbex légal par région
