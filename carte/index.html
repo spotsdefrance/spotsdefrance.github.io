@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carte interactive : urbex légal, grottes, baignades, phares | Spots de France</title>
-<meta name="description" content="Cinq cartes de France par région et par département : urbex légal, grottes, baignades et cascades, phares, mégalithes. Positions GPS et fiches d'accès.">
+<meta name="description" content="Cinq cartes de France par région et par département : urbex légal, grottes, baignades et cascades, phares, menhirs et dolmens. Positions GPS et fiches d'accès.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Spots de France">
 <meta property="og:title" content="Spots de France · Urbex légal et grottes à visiter, région par région">
-<meta property="og:description" content="Cinq cartes de France par région et par département : urbex légal, grottes, baignades et cascades, phares, mégalithes. Positions GPS et fiches d'accès.">
+<meta property="og:description" content="Cinq cartes de France par région et par département : urbex légal, grottes, baignades et cascades, phares, menhirs et dolmens. Positions GPS et fiches d'accès.">
 <meta property="og:url" content="https://spots-de-france.fr/carte/">
 <meta property="og:image" content="https://spots-de-france.fr/og-urbex.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -302,7 +302,7 @@ details p{margin:8px 0 0;color:var(--mute)}
   <h2 style="margin-bottom:12px">Questions fréquentes</h2>
   <details><summary>Est-ce vraiment légal ?</summary><p>Oui. On ne référence que des lieux ouverts au public, en accès libre ou en visite organisée. Pas de propriété privée, pas de zone militaire, pas de lieu interdit. Pour les cascades et les mégalithes, l'accès n'est pas toujours renseigné : la fiche le dit, et c'est à toi de respecter les panneaux et les terrains privés.</p></details>
   <details><summary>Les grottes, ce n'est pas dangereux ?</summary><p>On n'indique que des grottes aménagées, des grottes faciles d'accès à pied, des grottes marines accessibles à marée basse et des sorties encadrées par des professionnels. Chaque fiche précise le niveau et le matériel. Ne t'engage jamais seul sous terre, renseigne-toi sur la météo (les crues sont rapides) et, en bord de mer, sur l'horaire des marées. Beaucoup de grottes ferment l'hiver pour protéger les chauves-souris : respecte les fermetures.</p></details>
-  <details><summary>Je paie une fois ou tous les mois ?</summary><p>Une seule fois. L'urbex et les grottes se vendent par région ou pour toute la France, les baignades et les phares pour toute la France, et les mégalithes sont gratuits. Les nouveaux lieux ajoutés ensuite sont inclus sans supplément.</p></details>
+  <details><summary>Je paie une fois ou tous les mois ?</summary><p>Une seule fois. L'urbex et les grottes se vendent par région ou pour toute la France, les baignades, les phares et les menhirs pour toute la France. Les nouveaux lieux ajoutés ensuite sont inclus sans supplément.</p></details>
   <details><summary>Comment je débloque ma carte ?</summary><p>Après le paiement, tu reçois ton code personnel, dans l'e-mail de confirmation et sur la page de téléchargement. Clique sur « J'ai un code », colle-le, et ta carte s'ouvre. Il marche sur tous tes appareils. Ce code n'appartient qu'à toi : un code partagé en public est désactivé.</p></details>
   <details><summary>Comment payer ?</summary><p>Par carte bancaire ou PayPal, sur une page de paiement sécurisée. Utilise le code BIENVENUE pour −20 % sur ta première carte.</p></details>
   <details><summary>Le site connaît-il ma position ?</summary><p>Seulement si tu touches le bouton de localisation et que tu l'autorises. Ta position sert à afficher le point bleu et les lieux autour de toi, directement sur ton appareil : elle n'est jamais envoyée ni enregistrée.</p></details>
@@ -359,7 +359,7 @@ footer button{min-height:36px;font-size:14px;border-width:1px;margin-top:10px}
 </style>
 <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet">
   <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="dTitle">J'ai un code</h2><button type="button" id="dClose" aria-label="Fermer">✕</button></div>
-  <p>Colle le code d'accès reçu après ton paiement. Il commence par SDF (urbex), SDG (grottes), SDE (baignades) ou SDP (phares).</p>
+  <p>Colle le code d'accès reçu après ton paiement. Il commence par SDF (urbex), SDG (grottes), SDE (baignades), SDP (phares) ou SDM (menhirs).</p>
   <form id="codeForm" novalidate style="display:grid;gap:10px">
     <label for="codeIn" style="font-weight:600">Code d'accès</label>
     <input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SDF-NOR-XXXX-XXXX-XXXX" style="min-height:48px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:8px 10px;font-size:18px;letter-spacing:.04em">
@@ -404,6 +404,7 @@ const BOUTIQUE="";
 /* cartes vendues pour toute la France seulement */
 const LIENS_E={"FR":"https://payhip.com/b/W0PG3"};
 const LIENS_P={"FR":"https://payhip.com/b/j8otJ"};
+const LIENS_M={"FR":"https://payhip.com/b/ijWER"};
 const LAYERS={
   urbex:{file:"/carte.json",pre:"SDF",liens:LIENS,nom:"Urbex",tag:"Urbex · 100 % légal",title:"Explore la France oubliée.",
     lead:"Forts, bunkers, villages abandonnés, ruines et friches industrielles que tu as le droit de visiter. Chaque lieu est placé sur la carte et décrit en quelques lignes : tu n'as plus qu'à prendre la route.",
@@ -417,8 +418,8 @@ const LAYERS={
   phares:{file:"/phares.json",pre:"SDP",liens:LIENS_P,nom:"Phares",tag:"Phares et feux du littoral",title:"Fais le tour des phares.",seul:true,prix:6.9,carte:"Les phares de France, région par région",
     lead:"De la mer du Nord à la Corse : les phares ouverts au public, ceux qui se regardent depuis la côte et ceux qui sont plantés en pleine mer.",
     key:[["var(--hot)","Ouvert au public"],["#6b4a2e","À voir de l'extérieur"],["#2f6c8a","En mer, à voir de loin"]]},
-  megalithes:{file:"/megalithes.json",pre:"",liens:{},nom:"Mégalithes",tag:"Carte gratuite",title:"Marche vers les pierres.",dense:true,libre:true,carte:"Menhirs et dolmens, région par région",
-    lead:"Menhirs, dolmens, allées couvertes et alignements, avec les légendes qu'on leur prête. Cette carte est entièrement gratuite : choisis une région et les pierres apparaissent.",
+  megalithes:{file:"/megalithes.json",pre:"SDM",liens:LIENS_M,nom:"Menhirs & dolmens",tag:"Menhirs, dolmens et alignements",title:"Marche vers les pierres.",dense:true,seul:true,prix:6.9,carte:"Menhirs et dolmens, région par région",
+    lead:"Menhirs, dolmens, allées couvertes et alignements, avec les légendes qu'on leur prête. L'accès n'est pas connu pour tous les sites : la fiche le dit.",
     key:[["var(--hot)","Accès libre ou site aménagé"],["#4d4a42","Accès non renseigné"]]}
 };
 const PRICE=7.9,FRANCE=29.9;
@@ -491,7 +492,7 @@ async function openRegion(code,R,L){
   return out;
 }
 async function useCode(raw){
-  const c=norm(raw),m=c.match(/^(SDF|SDG|SDE|SDP)(\d{2}|2A|2B|FR|[A-Z]{3})[A-Z0-9]{12}$/);
+  const c=norm(raw),m=c.match(/^(SDF|SDG|SDE|SDP|SDM)(\d{2}|2A|2B|FR|[A-Z]{3})[A-Z0-9]{12}$/);
   if(!m)return{ok:false,why:"Ce code n'a pas le bon format."};
   const layer=Object.keys(LAYERS).find(k=>LAYERS[k].pre===m[1]),zone=m[2],L=D[layer];
   if(!await charge(layer))return{ok:false,net:true,why:"La carte ne se charge pas. Vérifie ta connexion et réessaie."};

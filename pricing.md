@@ -19,8 +19,8 @@ Prix en euros, TTC. Paiement unique, sans abonnement. Accès à vie, mises à jo
 - Prix : 6,90 €
 - Contenu : 270 phares et feux
 
-## Mégalithes, France entière
-- Prix : gratuit, sans code
+## Menhirs et dolmens, France entière
+- Prix : 6,90 €
 - Contenu : 1132 menhirs, dolmens, allées couvertes et alignements
 
 ## Réduction

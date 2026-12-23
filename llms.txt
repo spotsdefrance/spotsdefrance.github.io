@@ -1,6 +1,6 @@
 # Spots de France
 
-> Cinq cartes en ligne de lieux à voir en France : urbex légal (720 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés), grottes et cavités (540 lieux), baignades en eau douce et cascades (1438 lieux), phares (270 lieux) et mégalithes (1132 lieux, carte gratuite). Chaque lieu est placé sur la carte avec une fiche qui indique d'où vient sa position.
+> Cinq cartes en ligne de lieux à voir en France : urbex légal (720 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés), grottes et cavités (540 lieux), baignades en eau douce et cascades (1438 lieux), phares (270 lieux) et mégalithes (1132 lieux). Chaque lieu est placé sur la carte avec une fiche qui indique d'où vient sa position.
 
 Les cartes urbex et grottes ne référencent que des lieux visitables légalement : accès libre, visite organisée ou visite sur autorisation du propriétaire. Aucun lieu privé ou interdit.
 
@@ -14,7 +14,7 @@ Le nombre de lieux par région et par département est visible gratuitement. Pai
 - [Carte grottes](https://spots-de-france.fr/carte/?t=grottes)
 - [Carte baignades et cascades](https://spots-de-france.fr/carte/?t=eau)
 - [Carte phares](https://spots-de-france.fr/carte/?t=phares)
-- [Carte mégalithes, gratuite](https://spots-de-france.fr/carte/?t=megalithes)
+- [Carte menhirs et dolmens](https://spots-de-france.fr/carte/?t=megalithes)
 - [Tarifs](https://spots-de-france.fr/pricing.md)
 
 ## Urbex légal par région

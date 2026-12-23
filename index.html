@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartes de France : urbex légal, grottes, baignades, phares | Spots de France</title>
-<meta name="description" content="Cinq cartes de lieux à voir en France, par région et par département : urbex légal, grottes, baignades et cascades, phares, menhirs et dolmens (gratuite).">
+<meta name="description" content="Cinq cartes de lieux à voir en France, par région et par département : urbex légal, grottes, baignades et cascades, phares, menhirs et dolmens.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Spots de France">
@@ -60,7 +60,8 @@ main{overflow-x:clip}.open .go{text-decoration:none}
 .silh path{fill:none;stroke:rgba(74,48,28,.6);stroke-width:1;vector-effect:non-scaling-stroke}
 html{scroll-behavior:smooth}#choisir{scroll-margin-top:20px}
 .intro p{margin:0 0 .7em;color:var(--brun)}
-.maps{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(16px,3vw,48px);padding:6px 0 56px}
+.maps{display:grid;grid-template-columns:repeat(6,1fr);gap:64px clamp(16px,2.4vw,36px);padding:28px 0 56px}
+.mapcard{grid-column:span 2;display:flex!important;flex-direction:column}.mapcard:nth-child(4){grid-column:2/span 2}.label{flex:1;grid-template-rows:auto 1fr auto auto}
 .mapcard{display:block;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .scene{position:relative;margin:0 -7% 0 -5%}
 .scene img,.scene canvas{display:block;width:100%;height:auto;aspect-ratio:1000/760}
@@ -68,13 +69,13 @@ html{scroll-behavior:smooth}#choisir{scroll-margin-top:20px}
 .scene{-webkit-mask:linear-gradient(90deg,#000 96.5%,transparent);mask:linear-gradient(90deg,#000 96.5%,transparent)}
 @media (min-width:821px){.intro h2{white-space:nowrap}.intro{justify-content:space-between}.scene{margin-top:-2%}}
 .label{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 18px;border-top:1px solid var(--encre);padding-top:16px}
-.label h2{font-size:clamp(26px,3vw,40px);line-height:1.1;margin:0}
-.label .n{font:600 clamp(26px,3vw,40px)/1.1 Besley,Georgia,serif;white-space:nowrap}
+.label h2{font-size:clamp(22px,2vw,27px);line-height:1.1;margin:0}
+.label .n{font:600 clamp(22px,2vw,27px)/1.1 Besley,Georgia,serif;white-space:nowrap}
 .label .n small{font:500 15px/1 Archivo,sans-serif;color:var(--brun);margin-left:6px}
 .label p{grid-column:1/-1;margin:0;color:var(--brun);max-width:32em}
 .go{justify-self:start;margin-top:12px;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--rouge);color:#fff8ee;font-weight:650}
 .g .go{background:#7b4a27}.e .go{background:#2b6470}.p .go{background:#9a4623}.m .go{background:#565848}
-.trois{grid-template-columns:repeat(3,1fr);gap:0 clamp(16px,2.4vw,36px);padding-top:0}.trois .label h2,.trois .label .n{font-size:clamp(22px,2vw,28px)}.trois .label p{font-size:16px}.trois .label{grid-template-rows:auto auto auto 1fr}.label .pr{color:var(--encre);font-weight:600}
+.label .pr{color:var(--encre);font-weight:600}
 .mapcard:hover .go{filter:brightness(1.14)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){
@@ -99,8 +100,14 @@ html{scroll-behavior:smooth}#choisir{scroll-margin-top:20px}
 .deplinks a{text-decoration:none;color:var(--brun)}.deplinks a:hover{color:var(--rouge);text-decoration:underline}
 .reglinks{font-size:16px;font-weight:600}.reglinks a{color:var(--encre)}
 footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:14px}
-@media (max-width:820px){.two{grid-template-columns:1fr}.open{min-height:min(92svh,760px)}.open .view{width:190%;transform:translate(-46%,4%)}.ex{grid-template-columns:110px 1fr;gap:20px}.intro{grid-template-columns:1fr;padding-top:18px}.maps,.trois{grid-template-columns:1fr;gap:44px}.steps ol{grid-template-columns:1fr;gap:22px}}
+@media (max-width:820px){.two{grid-template-columns:1fr}.open{min-height:min(92svh,760px)}.ex{grid-template-columns:110px 1fr;gap:20px}.intro{grid-template-columns:1fr;padding-top:18px}.maps{grid-template-columns:1fr;gap:44px}.mapcard,.mapcard:nth-child(4){grid-column:auto}.steps ol{grid-template-columns:1fr;gap:22px}}
 @media (max-width:420px){.logo{font-size:19px}.hbtn{padding:0 14px;font-size:14px}}
+@media (min-width:560px) and (max-width:1000px){.maps{grid-template-columns:repeat(4,1fr)!important}.mapcard,.mapcard:nth-child(4){grid-column:span 2!important}.mapcard:nth-child(5){grid-column:2/span 2!important}}
+/* ouverture : le texte en haut, la maquette dessous, jamais l'un sur l'autre */
+.open{flex-direction:column;min-height:min(100svh,1000px)}
+.open .wrap{flex:none;padding-top:clamp(92px,12vh,140px)}
+.open .sol{position:relative;flex:1 1 340px;min-height:340px;margin-top:22px;container-type:size;overflow:hidden}
+.open .view{position:absolute;left:50%;top:0;bottom:auto;width:max(100cqw,264cqh);max-width:none;height:auto;transform:translate(-50%,-30.5%)}
 </style>
 </head>
 <body>
@@ -111,12 +118,12 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
 </div></header>
 <main>
 <section class="open">
-  <img class="view" src="/img/accueil.webp" width="2000" height="1156" alt="Maquette en relief de la France, piquée d'épingles rouges" fetchpriority="high">
   <div class="wrap">
     <h1 class="wide">La France que tu n'as pas encore vue.</h1>
     <p>Forts oubliés, gouffres, cascades, phares et menhirs. Spots de France réunit <span id="tot">4 100</span> lieux à voir en vrai, placés un par un sur la carte.</p>
     <a class="go" href="#choisir">Choisir ma carte</a>
   </div>
+  <div class="sol"><img class="view" src="/img/accueil.webp" width="2000" height="1156" alt="Maquette en relief de la France, piquée d'épingles rouges" fetchpriority="high"></div>
 </section>
 <div class="wrap">
   <section class="taste">
@@ -129,7 +136,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
 
   <section class="intro" id="choisir">
     <h2 class="wide">Choisis ta carte.</h2>
-    <p>Cinq façons de parcourir la France, dont une gratuite. Touche une maquette pour ouvrir sa carte.</p>
+    <p>Cinq façons de parcourir la France. Touche une maquette pour ouvrir sa carte.</p>
   </section>
 
   <section class="maps" id="cartes" aria-label="Les cartes">
@@ -137,20 +144,20 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
       <div class="scene" data-k="urbex"><img src="/img/m-urbex-12.webp" width="1000" height="760" alt="" loading="lazy"></div>
       <div class="label">
         <h2 class="wide">Urbex légal</h2><div class="n"><span data-total="urbex">720</span><small>lieux</small></div>
-        <p>Forts, bunkers, ruines, friches industrielles et villages abandonnés qui se visitent.</p>
-        <span class="go">Ouvrir la carte urbex</span>
+        <p>Forts, bunkers, ruines, friches et villages abandonnés qui se visitent.</p>
+        <p class="pr">7,90 € la région</p>
+        <span class="go">Ouvrir la carte</span>
       </div>
     </a>
     <a class="mapcard g" href="/carte/?t=grottes" aria-label="Ouvrir la carte des grottes et cavités">
       <div class="scene" data-k="grottes"><img src="/img/m-grottes-12.webp" width="1000" height="760" alt="" loading="lazy"></div>
       <div class="label">
         <h2 class="wide">Grottes &amp; cavités</h2><div class="n"><span data-total="grottes">540</span><small>lieux</small></div>
-        <p>Grottes aménagées, mines, sites troglodytes, rivières souterraines et grottes marines.</p>
-        <span class="go">Ouvrir la carte grottes</span>
+        <p>Grottes aménagées, mines, sites troglodytes et grottes marines.</p>
+        <p class="pr">7,90 € la région</p>
+        <span class="go">Ouvrir la carte</span>
       </div>
     </a>
-  </section>
-  <section class="maps trois" aria-label="Les autres cartes">
     <a class="mapcard e" href="/carte/?t=eau" aria-label="Ouvrir la carte des baignades et cascades">
       <div class="scene" data-k="eau" data-pas="2"><img src="/img/m-eau-12.webp" width="1000" height="760" alt="" loading="lazy"></div>
       <div class="label">
@@ -169,12 +176,12 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
         <span class="go">Ouvrir la carte</span>
       </div>
     </a>
-    <a class="mapcard m" href="/carte/?t=megalithes" aria-label="Ouvrir la carte gratuite des menhirs et dolmens">
+    <a class="mapcard m" href="/carte/?t=megalithes" aria-label="Ouvrir la carte des menhirs et dolmens">
       <div class="scene" data-k="megalithes" data-pas="2"><img src="/img/m-megalithes-12.webp" width="1000" height="760" alt="" loading="lazy"></div>
       <div class="label">
         <h2 class="wide">Menhirs &amp; dolmens</h2><div class="n"><span data-total="megalithes">1 132</span><small>lieux</small></div>
         <p>Les pierres dressées et les légendes qu'on leur prête.</p>
-        <p class="pr">Gratuit, sans code</p>
+        <p class="pr">6,90 € toute la France</p>
         <span class="go">Ouvrir la carte</span>
       </div>
     </a>
@@ -184,7 +191,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
     <h2 class="wide">Comment ça marche</h2>
     <ol>
       <li><b>Choisis une carte</b><span>Le nombre de lieux de chaque région et de chaque département est visible gratuitement.</span></li>
-      <li><b>Paie une seule fois</b><span>Urbex et grottes : 7,90 € la région, 29,90 € la France entière. Baignades : 9,90 €. Phares : 6,90 €. Sans abonnement, mises à jour comprises.</span></li>
+      <li><b>Paie une seule fois</b><span>Urbex et grottes : 7,90 € la région, 29,90 € la France entière. Baignades : 9,90 €. Phares ou menhirs : 6,90 €. Sans abonnement, mises à jour comprises.</span></li>
       <li><b>Entre ton code</b><span>Les lieux s'affichent sur la carte, avec leur position et une fiche pour chacun. La fiche précise d'où vient la position.</span></li>
     </ol>
     <p class="promo">−20 % sur ta première carte avec le code <strong>BIENVENUE</strong>.</p>
