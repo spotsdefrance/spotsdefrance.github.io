@@ -25,7 +25,7 @@ Prix en euros, TTC. Paiement unique, sans abonnement. Accès à vie, mises à jo
 
 ## Sauts et plongeons, France entière
 - Prix : 4,90 €
-- Contenu : 148 falaises, canyons avec guide, plongeoirs publics et parcs de water jump
+- Contenu : 159 falaises, canyons avec guide, plongeoirs publics et parcs de water jump
 
 ## Réduction
 - −20 % sur la première carte avec le code BIENVENUE
