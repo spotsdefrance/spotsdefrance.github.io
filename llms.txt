@@ -1,6 +1,6 @@
 # Spots de France
 
-> Cartes en ligne des lieux qu'on a le droit de visiter en France : urbex légal (720 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés) et grottes et cavités à visiter (540 lieux : grottes aménagées, mines, sites troglodytes, rivières souterraines, grottes marines). Chaque lieu est vérifié et placé sur la carte avec une fiche d'accès.
+> Cartes en ligne des lieux qu'on a le droit de visiter en France : urbex légal (720 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés) et grottes et cavités à visiter (540 lieux : grottes aménagées, mines, sites troglodytes, rivières souterraines, grottes marines). Chaque lieu est placé sur la carte avec une fiche d'accès, qui indique si la position est vérifiée ou approximative.
 
 Spots de France ne référence que des lieux visitables légalement : accès libre, visite organisée ou visite sur autorisation du propriétaire. Aucun lieu privé ou interdit.
 

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carte interactive de l'urbex légal et des grottes en France | Spots de France</title>
-<meta name="description" content="Carte de l'urbex légal et des grottes à visiter en France, par région et par département : forts, bunkers, ruines, grottes marines. Positions GPS vérifiées.">
+<meta name="description" content="Carte de l'urbex légal et des grottes à visiter en France, par région et par département : forts, bunkers, ruines, grottes marines. Positions GPS et fiches d'accès.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Spots de France">
 <meta property="og:title" content="Spots de France · Urbex légal et grottes à visiter, région par région">
-<meta property="og:description" content="Carte de l'urbex légal et des grottes à visiter en France, par région et par département : forts, bunkers, ruines, grottes marines. Positions GPS vérifiées.">
+<meta property="og:description" content="Carte de l'urbex légal et des grottes à visiter en France, par région et par département : forts, bunkers, ruines, grottes marines. Positions GPS et fiches d'accès.">
 <meta property="og:url" content="https://spots-de-france.fr/carte/">
 <meta property="og:image" content="https://spots-de-france.fr/og-urbex.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -140,8 +140,8 @@ footer a:hover{color:var(--red)!important}
   <div class="tabs tabsbox" role="tablist" aria-label="Thème de la carte"></div>
   <span class="tag" id="hTag">Urbex · 100 % légal</span>
   <h1 id="hTitle">Explore la France oubliée.</h1>
-  <p class="lead" id="hLead">Forts, bunkers, villages abandonnés, ruines et friches industrielles que tu as le droit de visiter. Chaque lieu est vérifié, placé à son emplacement exact et décrit en quelques lignes : tu n'as plus qu'à prendre la route.</p>
-  <div class="stats"><div><b id="sLieux">–</b>lieux vérifiés</div><div><b id="sDeps">–</b>départements couverts</div><div><b>7,90 €</b>la région, à vie</div></div>
+  <p class="lead" id="hLead">Forts, bunkers, villages abandonnés, ruines et friches industrielles que tu as le droit de visiter. Chaque lieu est placé sur la carte et décrit en quelques lignes : tu n'as plus qu'à prendre la route.</p>
+  <div class="stats"><div><b id="sLieux">–</b>lieux à visiter</div><div><b id="sDeps">–</b>départements couverts</div><div><b>7,90 €</b>la région, à vie</div></div>
   <div class="acts"><a href="#carte"><button class="cta" type="button" tabindex="-1">Explorer la carte</button></a><a href="#tarifs"><button class="ghost" type="button" tabindex="-1">Voir les réductions</button></a></div>
 </div></section>
 
@@ -220,7 +220,7 @@ footer a:hover{color:var(--red)!important}
 <section id="carte"><div class="wrap">
   <div class="tabs tabsbox" role="tablist" aria-label="Thème de la carte"></div>
   <h2 style="margin-bottom:6px" id="mapTitle">L'urbex légal, région par région</h2>
-  <p class="lead" style="margin-bottom:14px">Le nombre de lieux de chaque région et de chaque département est visible gratuitement. Achète l'accès à une région pour voir tous ses lieux, leur position exacte et leurs fiches.</p>
+  <p class="lead" style="margin-bottom:14px">Le nombre de lieux de chaque région et de chaque département est visible gratuitement. Achète l'accès à une région pour voir tous ses lieux, leur position et leurs fiches.</p>
   <form class="find" id="find" role="search"><label for="findIn" class="sr">Chercher une région, un département ou un lieu</label><input id="findIn" type="search" list="findList" placeholder="Région, département (Calvados, 14…) ou lieu débloqué" autocomplete="off" enterkeyhint="search"><button class="cta" type="submit">Chercher</button><datalist id="findList"></datalist></form>
   <p class="msg" id="findMsg" aria-live="polite"></p>
   <div class="hgrid">
@@ -251,7 +251,7 @@ footer a:hover{color:var(--red)!important}
   <div class="steps">
     <div><b>1</b><h3>Choisis ta région</h3><p>Regarde combien de lieux contient chaque région et chaque département avant de payer quoi que ce soit.</p></div>
     <div><b>2</b><h3>Paie une seule fois</h3><p>Par carte bancaire ou PayPal, sur une page de paiement sécurisée. Tu reçois aussitôt ton code d'accès.</p></div>
-    <div><b>3</b><h3>Entre ton code</h3><p>Toute la région s'ouvre : pastilles à l'emplacement exact, lien direct vers ton GPS, état d'accès et conseils pour chaque lieu.</p></div>
+    <div><b>3</b><h3>Entre ton code</h3><p>Toute la région s'ouvre : une épingle par lieu, lien direct vers ton GPS, état d'accès et conseils pour chaque lieu.</p></div>
   </div>
 </div></section>
 
@@ -402,10 +402,10 @@ const LIENS_G={"FR":"https://payhip.com/b/zoxF4","ARA":"https://payhip.com/b/2zq
 const BOUTIQUE="";
 const LAYERS={
   urbex:{file:"/carte.json",pre:"SDF",liens:LIENS,nom:"Urbex",tag:"Urbex · 100 % légal",title:"Explore la France oubliée.",
-    lead:"Forts, bunkers, villages abandonnés, ruines et friches industrielles que tu as le droit de visiter. Chaque lieu est vérifié, placé à son emplacement exact et décrit en quelques lignes : tu n'as plus qu'à prendre la route.",
+    lead:"Forts, bunkers, villages abandonnés, ruines et friches industrielles que tu as le droit de visiter. Chaque lieu est placé sur la carte et décrit en quelques lignes : tu n'as plus qu'à prendre la route.",
     key:[["var(--hot)","Ouvert au public"],["#e39b2d","Conditions à vérifier"],["#7d7d75","Fermé"]]},
   grottes:{file:"/grottes.json",pre:"SDG",liens:LIENS_G,nom:"Grottes & cavités",tag:"Grottes · 100 % légal",title:"Explore la France souterraine.",
-    lead:"Grottes aménagées, grottes faciles d'accès à pied, grottes marines à marée basse, sites troglodytes, carrières et mines qui se visitent, sorties spéléo encadrées. Chaque entrée est vérifiée, placée à son emplacement exact, avec le niveau et le matériel à prévoir.",
+    lead:"Grottes aménagées, grottes faciles d'accès à pied, grottes marines à marée basse, sites troglodytes, carrières et mines qui se visitent, sorties spéléo encadrées. Chaque entrée est placée sur la carte, avec le niveau et le matériel à prévoir.",
     key:[["var(--hot)","Ouvert ou encadré"],["#7a52d1","Seulement à marée basse"],["#e39b2d","Conditions à vérifier"]]}
 };
 const PRICE=7.9,FRANCE=29.9;
