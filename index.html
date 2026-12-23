@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartes de France : urbex légal, grottes, baignades, phares | Spots de France</title>
-<meta name="description" content="Sept cartes de lieux à voir en France, par région et par département : urbex légal, grottes, baignades et cascades, phares, menhirs, sauts, via ferrata et escalade.">
+<meta name="description" content="Neuf cartes de lieux à voir en France, région par région : urbex légal, grottes, cascades, phares, menhirs, sauts, via ferrata, épaves et lieux de légende.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Spots de France">
-<meta property="og:title" content="Spots de France · Sept cartes de lieux à voir, région par région">
-<meta property="og:description" content="Urbex légal, grottes, baignades et cascades, phares, menhirs, sauts, via ferrata et escalade : positions GPS et fiches, partout en France.">
+<meta property="og:title" content="Spots de France · Neuf cartes de lieux à voir, région par région">
+<meta property="og:description" content="Urbex légal, grottes, baignades et cascades, phares, menhirs, sauts, via ferrata, épaves et légendes : positions GPS et fiches, partout en France.">
 <meta property="og:url" content="https://spots-de-france.fr/">
 <meta property="og:image" content="https://spots-de-france.fr/og-urbex.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
 /* anciens liens du type /?t=grottes&reg=OCC : ils ouvrent la carte */
 (function(){var q=location.search,h=location.hash;if(/[?&](t|reg|dep|code)=/.test(q)||h==="#code"||h==="#carte"||h==="#tarifs"||h==="#faq")location.replace("/carte/"+q+h);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Spots de France","url":"https://spots-de-france.fr/","inLanguage":"fr-FR","description":"Cartes de lieux à voir en France, par région et par département : urbex légal, grottes, baignades et cascades, phares, mégalithes, sauts et plongeons."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Spots de France","url":"https://spots-de-france.fr/","inLanguage":"fr-FR","description":"Cartes de lieux à voir en France, par région et par département : urbex légal, grottes, baignades et cascades, phares, mégalithes, sauts, via ferrata, épaves et légendes."}</script>
 <style>
 @font-face{font-family:"Archivo";src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Besley";src:url(/fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -76,9 +76,9 @@ html{scroll-behavior:smooth}#choisir{scroll-margin-top:20px}
 .label .n small{font:500 15px/1 Archivo,sans-serif;color:var(--brun);margin-left:6px}
 .label p{grid-column:1/-1;margin:0;color:var(--brun);max-width:32em}
 .go{justify-self:start;margin-top:12px;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--rouge);color:#fff8ee;font-weight:650}
-.g .go{background:#7b4a27}.e .go{background:#2b6470}.p .go{background:#23466e}.m .go{background:#4f6128}.j .go{background:#a8480f}.v .go{background:#5b4470}
+.g .go{background:#7b4a27}.e .go{background:#2b6470}.p .go{background:#23466e}.m .go{background:#4f6128}.j .go{background:#a8480f}.v .go{background:#5b4470}.n .go{background:#8a2f5c}.l .go{background:#4a3a63}
 .label .pr{color:var(--encre);font-weight:600}
-.mapcard:hover .go{filter:brightness(1.14)}
+.go{transition:transform .12s,box-shadow .12s,filter .12s;box-shadow:0 2px 0 rgba(30,16,8,.45)}.mapcard:hover .go,a.go:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 4px 0 rgba(30,16,8,.45)}.mapcard:active .go,a.go:active{transform:translateY(2px);box-shadow:none}.mapcard .n small{display:inline}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){
   ::view-transition-old(root){animation:vt-out .12s ease both}::view-transition-new(root){animation:vt-in .18s ease both}
@@ -113,7 +113,10 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
 .tousdep summary{justify-content:flex-start;font-weight:500;font-size:15px;color:var(--brun);text-decoration:underline;text-underline-offset:4px}
 .atouts,.steps,.faq,.links{content-visibility:auto;contain-intrinsic-size:auto 420px}
 @media (max-width:820px){.trois{grid-template-columns:1fr;gap:26px}}
-@media (min-width:1001px){.maps .mapcard.v{grid-column:1/-1;flex-direction:row;align-items:center;gap:clamp(24px,5vw,72px)}.mapcard.v .scene{flex:0 0 46%}.mapcard.v .label{flex:1}}@media (min-width:560px) and (max-width:1000px){.maps .mapcard.v{grid-column:2/span 2!important}}
+.pack{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;background:#32251c;color:#f6ecdc;border-radius:6px;padding:clamp(28px,4vw,60px);margin:12px 0 72px}
+.pack h2{font-size:clamp(30px,3.6vw,50px);line-height:1.04;margin:0 0 16px;text-wrap:balance}.pack p{margin:0;color:#d9c8b0;max-width:34em}.pack .px{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:22px 0 8px}.px b{font-size:clamp(40px,4.4vw,60px);line-height:1;color:#fff8ee}.pack .go{background:#c23a26;text-decoration:none;min-height:54px;padding:0 26px;font-size:18px}.pack .pt{font-size:14px;margin-top:14px}
+.pile{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:-3% -4% -3% 0}.pile img{display:block;width:118%;height:auto;margin:-4% -9%}
+@media (max-width:820px){.pack{grid-template-columns:1fr;margin:8px -24px 56px;border-radius:0;padding:36px 24px}.pile{margin:0 -3%}}
 </style>
 </head>
 <body>
@@ -126,7 +129,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
 <section class="open">
   <div class="wrap">
     <h1 class="wide">Sors de la carte postale.</h1>
-    <p>Forts oubliés, gouffres, cascades, via ferrata, falaises où sauter. Spots de France réunit <span id="tot">8 188</span> lieux à voir en vrai, placés sur la carte.</p>
+    <p>Forts oubliés, gouffres, cascades, épaves, châteaux hantés. Spots de France réunit plus de <span id="tot">8 500</span> lieux à voir en vrai, placés sur la carte.</p>
     <a class="go" href="#choisir">Choisir ma carte</a>
   </div>
   <div class="sol"><picture><source type="image/avif" srcset="/img/accueil-900.avif 900w, /img/accueil-1600.avif 1600w" sizes="(max-width:700px) 220vw, 100vw"><img class="view" src="/img/accueil.webp" width="2000" height="1156" alt="Maquette en relief de la France, piquée d'épingles rouges" fetchpriority="high"></picture></div>
@@ -143,7 +146,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
 
   <section class="intro" id="choisir">
     <h2 class="wide">Choisis ta carte.</h2>
-    <p>Sept façons de parcourir la France. Touche une maquette pour ouvrir sa carte.</p>
+    <p>Neuf façons de parcourir la France. Touche une maquette pour ouvrir sa carte.</p>
   </section>
 
   <section class="maps" id="cartes" aria-label="Les cartes">
@@ -153,7 +156,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
         <h2 class="wide">Urbex légal</h2><div class="n"><span data-total="urbex">673</span><small>lieux</small></div>
         <p>Forts, bunkers, ruines, friches et villages abandonnés qui se visitent.</p>
         <p class="pr">7,90 € la région</p>
-        <span class="go">Ouvrir la carte</span>
+        <span class="go">Explorer l’urbex</span>
       </div>
     </a>
     <a class="mapcard g" href="/carte/?t=grottes" aria-label="Ouvrir la carte des grottes et cavités">
@@ -162,7 +165,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
         <h2 class="wide">Grottes &amp; cavités</h2><div class="n"><span data-total="grottes">540</span><small>lieux</small></div>
         <p>Grottes aménagées, mines, sites troglodytes et grottes marines.</p>
         <p class="pr">7,90 € la région</p>
-        <span class="go">Ouvrir la carte</span>
+        <span class="go">Descendre sous terre</span>
       </div>
     </a>
     <a class="mapcard e" href="/carte/?t=eau" aria-label="Ouvrir la carte des baignades et cascades">
@@ -171,7 +174,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
         <h2 class="wide">Baignades &amp; cascades</h2><div class="n"><span data-total="eau">1 438</span><small>lieux</small></div>
         <p>Lacs et rivières contrôlés par l'État, cascades et gorges.</p>
         <p class="pr">9,90 € toute la France</p>
-        <span class="go">Ouvrir la carte</span>
+        <span class="go">Trouver une cascade</span>
       </div>
     </a>
     <a class="mapcard p" href="/carte/?t=phares" aria-label="Ouvrir la carte des phares">
@@ -180,7 +183,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
         <h2 class="wide">Phares</h2><div class="n"><span data-total="phares">270</span><small>lieux</small></div>
         <p>Ceux qui se visitent, ceux de la côte et ceux de pleine mer.</p>
         <p class="pr">6,90 € toute la France</p>
-        <span class="go">Ouvrir la carte</span>
+        <span class="go">Voir les phares</span>
       </div>
     </a>
     <a class="mapcard m" href="/carte/?t=megalithes" aria-label="Ouvrir la carte des menhirs et dolmens">
@@ -189,7 +192,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
         <h2 class="wide">Menhirs &amp; dolmens</h2><div class="n"><span data-total="megalithes">1 132</span><small>lieux</small></div>
         <p>Les pierres dressées et les légendes qu'on leur prête.</p>
         <p class="pr">6,90 € toute la France</p>
-        <span class="go">Ouvrir la carte</span>
+        <span class="go">Marcher vers les pierres</span>
       </div>
     </a>
     <a class="mapcard j" href="/carte/?t=sauts" aria-label="Ouvrir la carte des sauts et plongeons">
@@ -198,7 +201,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
         <h2 class="wide">Sauts &amp; plongeons</h2><div class="n"><span data-total="sauts">164</span><small>lieux</small></div>
         <p>Falaises, canyons avec guide, plongeoirs et water jumps.</p>
         <p class="pr">4,90 € toute la France</p>
-        <span class="go">Ouvrir la carte</span>
+        <span class="go">Trouver où sauter</span>
       </div>
     </a>
     <a class="mapcard v" href="/carte/?t=grimpe" aria-label="Ouvrir la carte via ferrata et escalade">
@@ -207,10 +210,36 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
         <h2 class="wide">Via ferrata &amp; escalade</h2><div class="n"><span data-total="grimpe">3 971</span><small>lieux</small></div>
         <p>Via ferrata, falaises, canyons, cascades de glace, accrobranches.</p>
         <p class="pr">9,90 € toute la France</p>
-        <span class="go">Ouvrir la carte</span>
+        <span class="go">Prendre de la hauteur</span>
+      </div>
+    </a>
+    <a class="mapcard n" href="/carte/?t=epaves" aria-label="Ouvrir la carte des épaves">
+      <div class="scene" data-k="epaves"><picture><source type="image/avif" srcset="/img/maq-epaves.avif"><img src="/img/m-epaves-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="label">
+        <h2 class="wide">Épaves</h2><div class="n"><span data-total="epaves">208</span><small>lieux</small></div>
+        <p>Bateaux échoués, cimetières de navires, avions posés et chars.</p>
+        <p class="pr">6,90 € toute la France</p>
+        <span class="go">Trouver une épave</span>
+      </div>
+    </a>
+    <a class="mapcard l" href="/carte/?t=legendes" aria-label="Ouvrir la carte des légendes">
+      <div class="scene" data-k="legendes"><picture><source type="image/avif" srcset="/img/maq-legendes.avif"><img src="/img/m-legendes-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="label">
+        <h2 class="wide">Légendes</h2><div class="n"><span data-total="legendes">396</span><small>lieux</small></div>
+        <p>Châteaux hantés, trésors, ponts du Diable, fées et Templiers.</p>
+        <p class="pr">6,90 € toute la France</p>
+        <span class="go">Entrer dans la légende</span>
       </div>
     </a>
   </section>
+
+  <!--PACK--><section class="pack" id="pack">
+    <div><h2 class="wide">Les neuf cartes, un seul code</h2>
+    <p>Plus de 8 500 lieux dans toute la France. Tu paies une fois, et les lieux ajoutés plus tard sont compris.</p>
+    <p class="px"><b class="wide">39,90 €</b><span>Achetées une par une, elles coûtent 112,10 €.</span></p>
+    <a class="go" href="https://payhip.com/b/Z5drz" rel="noopener">Débloquer les neuf cartes</a><p class="pt">Carte bancaire ou PayPal. Ton code s'affiche juste après le paiement.</p></div>
+    <div class="pile" aria-hidden="true"><picture><source type="image/avif" srcset="/img/maq-grottes.avif"><img src="/img/m-grottes-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-eau.avif"><img src="/img/m-eau-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-legendes.avif"><img src="/img/m-legendes-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-epaves.avif"><img src="/img/m-epaves-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-urbex.avif"><img src="/img/m-urbex-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-phares.avif"><img src="/img/m-phares-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-grimpe.avif"><img src="/img/m-grimpe-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-megalithes.avif"><img src="/img/m-megalithes-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-sauts.avif"><img src="/img/m-sauts-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture></div>
+  </section><!--/PACK-->
 
   <section class="atouts">
     <h2 class="wide">De l'urbex sans te cacher</h2>
@@ -225,7 +254,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
     <h2 class="wide">Comment ça marche</h2>
     <ol>
       <li><b>Choisis une carte</b><span>Le nombre de lieux de chaque région et de chaque département est visible gratuitement.</span></li>
-      <li><b>Paie une seule fois</b><span>Urbex et grottes : 7,90 € la région, 29,90 € la France entière. Baignades ou via ferrata : 9,90 €. Phares ou menhirs : 6,90 €. Sauts : 4,90 €. Sans abonnement, mises à jour comprises.</span></li>
+      <li><b>Paie une seule fois</b><span>Urbex et grottes : 7,90 € la région, 29,90 € la France entière. Baignades ou via ferrata : 9,90 €. Phares, menhirs, épaves ou légendes : 6,90 €. Sauts : 4,90 €. Sans abonnement, mises à jour comprises.</span></li>
       <li><b>Entre ton code</b><span>Les lieux s'affichent sur la carte, avec leur position et une fiche pour chacun. La fiche précise d'où vient la position.</span></li>
     </ol>
     <p class="promo">−20 % sur ta première carte avec le code <strong>BIENVENUE</strong>.</p>
@@ -236,7 +265,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
     <details><summary>C'est un abonnement ?</summary><p>Non. Tu paies une fois, par carte bancaire ou PayPal, et les lieux ajoutés plus tard sont compris.</p></details>
     <details><summary>Et si ma carte ne s'ouvre pas ?</summary><p>Écris-nous avec l'e-mail de ton achat, par le <a href="https://payhip.com/SpotsdeFrance/contact" rel="noopener">formulaire de contact</a>. On corrige le problème ou, si on n'y arrive pas, on te rembourse.</p></details>
     <details><summary>Ça marche sur téléphone ?</summary><p>Oui, sur téléphone, tablette et ordinateur, sans rien installer. Ton code marche sur tous tes appareils.</p></details>
-    <details><summary>D'où viennent les lieux ?</summary><p>L'urbex et les grottes viennent de nos recherches. Les baignades viennent de la liste officielle du ministère de la Santé. Les cascades, phares et menhirs viennent de données ouvertes, non vérifiées sur place : la fiche le précise. Les sauts viennent des sites des guides, des parcs et de guides locaux, non vérifiés sur place. La via ferrata et l'escalade viennent du recensement officiel du ministère des Sports.</p></details>
+    <details><summary>D'où viennent les lieux ?</summary><p>L'urbex et les grottes viennent de nos recherches. Les baignades viennent de la liste officielle du ministère de la Santé. Les cascades, phares et menhirs viennent de données ouvertes, non vérifiées sur place : la fiche le précise. Les sauts viennent des sites des guides, des parcs et de guides locaux, non vérifiés sur place. Les épaves et les légendes viennent de données ouvertes et de sites de communes, non vérifiées sur place. La via ferrata et l'escalade viennent du recensement officiel du ministère des Sports.</p></details>
   </section>
 
   <section class="links" id="deps">
@@ -250,6 +279,8 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
     <h3>Menhirs et dolmens</h3><div class="deplinks reglinks"><!--REGS-megalithes--><a href="/megalithes/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>57</small></a><a href="/megalithes/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>25</small></a><a href="/megalithes/bretagne/">Bretagne <small>349</small></a><a href="/megalithes/centre-val-de-loire/">Centre-Val de Loire <small>48</small></a><a href="/megalithes/corse/">Corse <small>6</small></a><a href="/megalithes/grand-est/">Grand Est <small>27</small></a><a href="/megalithes/hauts-de-france/">Hauts-de-France <small>20</small></a><a href="/megalithes/normandie/">Normandie <small>64</small></a><a href="/megalithes/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>105</small></a><a href="/megalithes/occitanie/">Occitanie <small>148</small></a><a href="/megalithes/pays-de-la-loire/">Pays de la Loire <small>177</small></a><a href="/megalithes/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>53</small></a><a href="/megalithes/ile-de-france/">Île-de-France <small>53</small></a><!--/REGS-megalithes--></div>
     <h3>Sauts et plongeons</h3><div class="deplinks reglinks"><!--REGS-sauts--><a href="/sauts/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>48</small></a><a href="/sauts/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>4</small></a><a href="/sauts/bretagne/">Bretagne <small>6</small></a><a href="/sauts/centre-val-de-loire/">Centre-Val de Loire <small>2</small></a><a href="/sauts/corse/">Corse <small>22</small></a><a href="/sauts/grand-est/">Grand Est <small>1</small></a><a href="/sauts/normandie/">Normandie <small>1</small></a><a href="/sauts/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>8</small></a><a href="/sauts/occitanie/">Occitanie <small>40</small></a><a href="/sauts/pays-de-la-loire/">Pays de la Loire <small>1</small></a><a href="/sauts/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>30</small></a><a href="/sauts/ile-de-france/">Île-de-France <small>1</small></a><!--/REGS-sauts--></div>
     <h3>Via ferrata et escalade</h3><div class="deplinks reglinks"><!--REGS-grimpe--><a href="/grimpe/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>1185</small></a><a href="/grimpe/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>181</small></a><a href="/grimpe/bretagne/">Bretagne <small>61</small></a><a href="/grimpe/centre-val-de-loire/">Centre-Val de Loire <small>26</small></a><a href="/grimpe/corse/">Corse <small>141</small></a><a href="/grimpe/grand-est/">Grand Est <small>134</small></a><a href="/grimpe/hauts-de-france/">Hauts-de-France <small>20</small></a><a href="/grimpe/normandie/">Normandie <small>56</small></a><a href="/grimpe/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>228</small></a><a href="/grimpe/occitanie/">Occitanie <small>716</small></a><a href="/grimpe/pays-de-la-loire/">Pays de la Loire <small>56</small></a><a href="/grimpe/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>1002</small></a><a href="/grimpe/ile-de-france/">Île-de-France <small>165</small></a><!--/REGS-grimpe--></div>
+    <h3>Épaves</h3><div class="deplinks reglinks"><!--REGS-epaves--><a href="/epaves/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>17</small></a><a href="/epaves/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>6</small></a><a href="/epaves/bretagne/">Bretagne <small>57</small></a><a href="/epaves/centre-val-de-loire/">Centre-Val de Loire <small>4</small></a><a href="/epaves/corse/">Corse <small>4</small></a><a href="/epaves/grand-est/">Grand Est <small>24</small></a><a href="/epaves/hauts-de-france/">Hauts-de-France <small>13</small></a><a href="/epaves/normandie/">Normandie <small>29</small></a><a href="/epaves/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>14</small></a><a href="/epaves/occitanie/">Occitanie <small>19</small></a><a href="/epaves/pays-de-la-loire/">Pays de la Loire <small>6</small></a><a href="/epaves/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>9</small></a><a href="/epaves/ile-de-france/">Île-de-France <small>6</small></a><!--/REGS-epaves--></div>
+    <h3>Lieux de légende</h3><div class="deplinks reglinks"><!--REGS-legendes--><a href="/legendes/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>59</small></a><a href="/legendes/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>25</small></a><a href="/legendes/bretagne/">Bretagne <small>63</small></a><a href="/legendes/centre-val-de-loire/">Centre-Val de Loire <small>10</small></a><a href="/legendes/corse/">Corse <small>1</small></a><a href="/legendes/grand-est/">Grand Est <small>34</small></a><a href="/legendes/hauts-de-france/">Hauts-de-France <small>18</small></a><a href="/legendes/normandie/">Normandie <small>23</small></a><a href="/legendes/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>33</small></a><a href="/legendes/occitanie/">Occitanie <small>46</small></a><a href="/legendes/pays-de-la-loire/">Pays de la Loire <small>42</small></a><a href="/legendes/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>26</small></a><a href="/legendes/ile-de-france/">Île-de-France <small>16</small></a><!--/REGS-legendes--></div>
   </section>
 </div>
 </main>

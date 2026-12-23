@@ -31,6 +31,18 @@ Prix en euros, TTC. Paiement unique, sans abonnement. Accès à vie, mises à jo
 - Prix : 9,90 €
 - Contenu : 3971 via ferrata, falaises, blocs, canyons, cascades de glace et accrobranches
 
+## Épaves, France entière
+- Prix : 6,90 €
+- Contenu : 208 bateaux échoués, cimetières de bateaux, avions posés dehors, stèles de crash et chars
+
+## Légendes, France entière
+- Prix : 6,90 €
+- Contenu : 396 lieux : châteaux hantés, trésors, ponts du Diable, grottes aux fées, villes englouties, Templiers
+
+## Pack, les neuf cartes
+- Prix : 39,90 €
+- Contenu : plus de 8500 lieux, les neuf cartes pour toute la France avec un seul code (112,10 € si on les achète une par une)
+
 ## Réduction
 - −20 % sur la première carte avec le code BIENVENUE
 

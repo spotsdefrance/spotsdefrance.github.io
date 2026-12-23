@@ -1,6 +1,6 @@
 # Spots de France
 
-> Sept cartes en ligne de lieux à voir en France : urbex légal (673 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés), grottes et cavités (540 lieux), baignades en eau douce et cascades (1438 lieux), phares (270 lieux), mégalithes (1132 lieux), via ferrata, escalade, canyons et accrobranches (3971 lieux) et sauts et plongeons (164 lieux : falaises, canyons avec guide, plongeoirs publics, water jumps). Chaque lieu est placé sur la carte avec une fiche qui indique d'où vient sa position.
+> Neuf cartes en ligne de lieux à voir en France : urbex légal (673 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés), grottes et cavités (540 lieux), baignades en eau douce et cascades (1438 lieux), phares (270 lieux), mégalithes (1132 lieux), via ferrata, escalade, canyons et accrobranches (3971 lieux), épaves de bateaux, d'avions et chars (208 lieux), lieux de légende (396 lieux : châteaux hantés, trésors, ponts du Diable, fées, géants, Templiers) et sauts et plongeons (164 lieux : falaises, canyons avec guide, plongeoirs publics, water jumps). Chaque lieu est placé sur la carte avec une fiche qui indique d'où vient sa position.
 
 Les cartes urbex et grottes ne référencent que des lieux visitables légalement : accès libre, visite organisée ou visite sur autorisation du propriétaire. Aucun lieu privé ou interdit.
 
@@ -17,6 +17,8 @@ Le nombre de lieux par région et par département est visible gratuitement. Pai
 - [Carte menhirs et dolmens](https://spots-de-france.fr/carte/?t=megalithes)
 - [Carte sauts et plongeons](https://spots-de-france.fr/carte/?t=sauts)
 - [Carte via ferrata et escalade](https://spots-de-france.fr/carte/?t=grimpe)
+- [Carte des épaves](https://spots-de-france.fr/carte/?t=epaves)
+- [Carte des légendes](https://spots-de-france.fr/carte/?t=legendes)
 - [Tarifs](https://spots-de-france.fr/pricing.md)
 
 ## Urbex légal par région
@@ -118,6 +120,36 @@ Le nombre de lieux par région et par département est visible gratuitement. Pai
 - [Via ferrata et escalade dans les Pays de la Loire](https://spots-de-france.fr/grimpe/pays-de-la-loire/)
 - [Via ferrata et escalade en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/grimpe/provence-alpes-cote-d-azur/)
 - [Via ferrata et escalade en Île-de-France](https://spots-de-france.fr/grimpe/ile-de-france/)
+
+## Épaves par région
+- [Épaves en Auvergne-Rhône-Alpes](https://spots-de-france.fr/epaves/auvergne-rhone-alpes/)
+- [Épaves en Bourgogne-Franche-Comté](https://spots-de-france.fr/epaves/bourgogne-franche-comte/)
+- [Épaves en Bretagne](https://spots-de-france.fr/epaves/bretagne/)
+- [Épaves en Centre-Val de Loire](https://spots-de-france.fr/epaves/centre-val-de-loire/)
+- [Épaves en Corse](https://spots-de-france.fr/epaves/corse/)
+- [Épaves dans le Grand Est](https://spots-de-france.fr/epaves/grand-est/)
+- [Épaves dans les Hauts-de-France](https://spots-de-france.fr/epaves/hauts-de-france/)
+- [Épaves en Normandie](https://spots-de-france.fr/epaves/normandie/)
+- [Épaves en Nouvelle-Aquitaine](https://spots-de-france.fr/epaves/nouvelle-aquitaine/)
+- [Épaves en Occitanie](https://spots-de-france.fr/epaves/occitanie/)
+- [Épaves dans les Pays de la Loire](https://spots-de-france.fr/epaves/pays-de-la-loire/)
+- [Épaves en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/epaves/provence-alpes-cote-d-azur/)
+- [Épaves en Île-de-France](https://spots-de-france.fr/epaves/ile-de-france/)
+
+## Lieux de légende par région
+- [Lieux de légende en Auvergne-Rhône-Alpes](https://spots-de-france.fr/legendes/auvergne-rhone-alpes/)
+- [Lieux de légende en Bourgogne-Franche-Comté](https://spots-de-france.fr/legendes/bourgogne-franche-comte/)
+- [Lieux de légende en Bretagne](https://spots-de-france.fr/legendes/bretagne/)
+- [Lieux de légende en Centre-Val de Loire](https://spots-de-france.fr/legendes/centre-val-de-loire/)
+- [Lieux de légende en Corse](https://spots-de-france.fr/legendes/corse/)
+- [Lieux de légende dans le Grand Est](https://spots-de-france.fr/legendes/grand-est/)
+- [Lieux de légende dans les Hauts-de-France](https://spots-de-france.fr/legendes/hauts-de-france/)
+- [Lieux de légende en Normandie](https://spots-de-france.fr/legendes/normandie/)
+- [Lieux de légende en Nouvelle-Aquitaine](https://spots-de-france.fr/legendes/nouvelle-aquitaine/)
+- [Lieux de légende en Occitanie](https://spots-de-france.fr/legendes/occitanie/)
+- [Lieux de légende dans les Pays de la Loire](https://spots-de-france.fr/legendes/pays-de-la-loire/)
+- [Lieux de légende en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/legendes/provence-alpes-cote-d-azur/)
+- [Lieux de légende en Île-de-France](https://spots-de-france.fr/legendes/ile-de-france/)
 
 ## Informations
 - [Conditions générales de vente](https://spots-de-france.fr/cgv/)
