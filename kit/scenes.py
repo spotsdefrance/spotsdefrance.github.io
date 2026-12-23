@@ -368,7 +368,7 @@ def e16(E):
             if t>T(10): d.w(X+4,GY-207,chauss,.75,1,-1.5)
             per(d,d.wx(Xa+390),GY,'push' if T(10)<=t<T(11) else ('cheer' if t>T(12) else 'wave'),3 if not b else 5,face=-1,eyes='^')
         if t>F+.4: d.at(170-300*(1-ez((t-F-.4)/.6)),GY+90,canard,1.8)
-    E.gq=lambda d:dict(acc=('barbe',) if T(11)<d.t<F else ()); E.back=back; E.front=lambda d:neige(d)
+    E.gq=lambda d:dict(age=29 if d.t>T(11) else E.age); E.back=back; E.front=lambda d:neige(d)
 JR=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"]
 def e17(E):
     T,F=E.T,E.fin; E.tint=hexc("F1E9DA"); f=T(6,.55); E.build([(0,'walk',150),(1.6,'push',90),(T(3),'push',150),(T(4),'push',230),(T(5),'push',230),(T(6),'walk',330),(T(6,.3),'up',0),(f,'flat',0),(T(8),'up',0),(T(9),'hands',0),(F+.4,'stand',0)])
@@ -391,7 +391,7 @@ def e17(E):
         if t>F+.4: 
             k=ez((t-F-.4)/.4); x,y=CX-60,GY-250; d.L([(x,y),(x+6,y-150*k)],13); d.O(x+6,y-150*k,14,WH); 
             if t>F+.9: d.at(x+20,y-150,lambda d:(d.R(-110,-130,220,120,(1,.96,.6)),d.T("Lundi",0,-50,70)),1,1,-.06)
-    E.back,E.front=back,front
+    E.gq=lambda d:dict(y=GY-165*ez((d.t-T(8))/.4)) if E.age else {}; E.back,E.front=back,front
 def e18(E):
     T,F=E.T,E.fin; E.tint=hexc("E5F2D8"); E.build([(0,'walk',220),(1.0,'dig',0),(T(2),'point',0),(T(3),'stand',0),(T(5),'think',0),(T(7),'hands',0),(T(8),'shout',0),(T(9),'sit',0),(T(10),'up',0),(T(11),'cheer',0),(T(12),'stand',0),(T(13),'point',0),(F,'bow',0),(F+1.7,'stand',0),(F+2.1,'sit',0)],[(T(5),70,.35),(T(7),70,.35)])
     E.mood=[(T(7),.2),(T(9),.1),(T(10),1),(F+2.1,.2)]; E.eyes=[(T(3),'o'),(T(5),'-'),(T(8),'g'),(T(9),'-'),(T(10),'O'),(T(11),'^'),(F,'-'),(F+2.1,'x')]; E.fx+=[(T(10),'ding'),(T(11),'pop'),(F+2.1,'boum'),(1.4,'pop')]; Xg=E.X(1.6)+215
@@ -533,7 +533,7 @@ def e24(E):
         if t<T(6): x,y=d.hand; d.at(x+14,y+34,tel,1,1,.15)
         for i in(2,3,4):    # photo qui surgit
             if T(i,.35)<t<T(i+1): 
-                k=ez((t-T(i,.35))/.2); d.at(800,1000,lambda d,i=i:(d.R(-150,-330,300,330,WH),d.c.rectangle(-125,-305,250,230),d.c.clip(),d.R(-130,-310,260,240,d.bg),d.at(-30,-60,(mont,cascade,baleine)[i-2],.36),d.O(40,-150,46,WH),d.L([(40,-104),(40,0)],10),[d.L([(X-8,-150),(X,-160),(X+8,-150)],5) for X in(28,56)],d.at(100,-90,chauss,.55)),k,1,.07)
+                k=ez((t-T(i,.35))/.2); d.at(800,1000,lambda d,i=i:(d.R(-150,-330,300,330,WH),d.c.rectangle(-125,-305,250,230),d.c.clip(),d.R(-130,-310,260,240,d.bg),d.at(-30,-60,(mont,cascade,baleine)[i-2],.36),perso(d,40,0,pose('stand',0),E.age or 15,k=.5,eyes='^'),d.at(100,-90,chauss,.55)),k,1,.07)
         bub(d,CX+170,880,"0 %",T(5,.6),T(6),60)
     E.back,E.front=back,front
 def vitrine(d,i=0,s=False): d.R(-200,-560,400,560,WH if i%2 else d.t2); d.L([(-225,-430),(225,-430),(200,-370),(-200,-370)],None,None,True,d.t3); d.T(("CHAPEAUX","MODE","CAPES","STYLE")[i%4],0,-470,60); d.R(-165,-335,200,250,mix(d.bg,WH,.6)); d.L([(-65,-90),(-65,-240)],8); d.O(-65,-270,28,WH); d.L([(-110,-220),(-20,-220)],8); s and d.at(-68,-160,chauss,.95); d.R(75,-280,90,280,d.t3)
@@ -568,7 +568,7 @@ def e26(E):
         elif t<F+2.4: x,y=CX+(-130)+0,GY; nm='flat'
         else: x,y=CX-140,GY; nm='cheer'
         if a<t<T(3)-.4: x,y=CX-120,GY-60; nm='chair'
-        body(d,x,y+(18 if nm=='chair' else 0),pose(nm,t*9),k=.33,sock=.5,eyes='g' if t<T(8) else ('O' if t<T(9) else ('-' if t<F+.4 else ('x' if t<F+2.4 else '^'))),col=mix(INK,d.bg,.1))
+        perso(d,x,y+(18 if nm=='chair' else 0),pose(nm,t*9),E.age,k=.36,sock=.5,eyes='g' if t<T(8) else ('O' if t<T(9) else ('-' if t<F+.4 else ('x' if t<F+2.4 else '^'))))
     def front(d):
         t=d.t; h=d.head; mini(d); L=CX-160
         bub(d,L,800,"Bravo, champion.",T(2,.35),T(3),54,-1); bub(d,CX+60,790,"Ça arrive, viens !",T(4,.2),T(5),54,-1); bub(d,CX+110,800,"Et moi ?",T(7,.3),T(8),58,-1); bub(d,L,820,"Euh…",T(8),T(9),58,-1)
@@ -624,7 +624,7 @@ def e29(E):
             if j==1: c.scale(1.25,.42)
             q=pose('stand',d.t*2)
             if j==2: q['l']=26; q['g']=[40,-50,-30,38]; q['a']=[60,-40,-60,40]; q['h']=-40
-            body(d,0,0,q,face=-1,sock=.7,eyes='O'); j==1 and d.at(-62,-330,chauss,1.25)
+            perso(d,0,0,q,E.age or 13,face=-1,sock=.7,eyes='O'); j==1 and d.at(-62,-330,chauss,1.25)
             if j==1: pass
         c.restore(); d.R(-116,-616,232,592,None); d.L([(-80,-560),(-50,-590)],5); d.L([(-80,-510),(-20,-575)],5)
     def back(d):
@@ -695,7 +695,7 @@ def e32(E):
         [d.w(q,GY,lambda d:d.L([(0,0),(0,700)],9)) for q in(A,B)]
         if t>T(4,.5): 
             x=d.wx(Xo) if t<w else CX-215+0*(t-w); g=t<T(7,.9)
-            body(d,x,GY,pose('chair' if False else ('sit' if g else ('stand' if t<w else 'walk')),t*7+1),sock=.85,eyes='o' if t<T(8) else ('O' if t<T(9) else ('g' if t<w else '^')),face=1 if t<w else -1,acc=('cheveux',))
+            perso(d,x,GY,pose('sit' if g else ('stand' if t<w else 'walk'),t*7+1),64,sock=.85,pied=0,haut=(.80,.55,.66),chev=(.93,.92,.94),eyes='o' if t<T(8) else ('O' if t<T(9) else ('g' if t<w else '^')),face=1 if t<w else -1,acc=('femme',))
     def front(d):
         t=d.t; x0,x1=d.wx(B),d.wx(A)
         if x1>0 and x0<W: c=d.c; c.save(); c.rectangle(x0+5,0,x1-x0-10,H); c.clip(); vagues(d,GY+60,1,mix(d.bg,(.45,.7,.85),.6),16); [d.at((i*330-d.cam)%1500-200,GY+230+70*(i%3),poisson) for i in range(5)]; c.restore()

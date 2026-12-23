@@ -1,7 +1,6 @@
 """voix2.py scen.json n [n...] : voix expressive. scen.json = {"n":{"titre","lecon","phrases":[...],"groupes":[3,3,...] facultatif}} -> voix/NN.wav + eps.json (calage mot à mot)"""
 import torch
 _l=torch.load
-# lancer depuis le dossier qui contient fabien.wav et cache/ ; GUS = dossier de travail
 torch.load=lambda *a,**k:_l(*a,**{**k,"map_location":"cpu"})
 import sys,json,re,difflib,unicodedata,os,numpy as np,soundfile as sf,librosa,time
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS as C
@@ -56,4 +55,4 @@ for n in sys.argv[2:]:
         s,a,w=groupe(ph[i:i+g],.75 if gi==0 else .7); L=cale(ph[i:i+g],a,w)
         for q,l in zip(ph[i:i+g],L): P.append([q,round(t+l[0][1],3),round(t+l[-1][2],3)]); MO.append([[x,round(t+u,3),round(t+v,3)] for x,u,v in l])
         bufs+=[a/np.abs(a).max()*.89,np.zeros(int(.3*SR),'f4')]; t+=len(a)/SR+.3; i+=g
-    sf.write(f"{G}/voix/{int(n):02d}.wav",np.concatenate(bufs),SR); eps=json.load(open(EP)); eps[n]={"titre":e["titre"],"lecon":e.get("lecon",""),"phrases":P,"mots":MO,"fin":round(t,3)}; json.dump(eps,open(EP,"w"),ensure_ascii=False,indent=0); print(n,round(t,1),"s de voix en",round(time.time()-t0),"s",flush=True)
+    sf.write(f"{G}/voix/{int(n):02d}.wav",np.concatenate(bufs),SR); eps=json.load(open(EP)); eps[n]={"titre":e["titre"],"lecon":e.get("lecon",""),"age":e.get("age"),"style":e.get("style","malin"),"phrases":P,"mots":MO,"fin":round(t,3)}; json.dump(eps,open(EP,"w"),ensure_ascii=False,indent=0); print(n,round(t,1),"s de voix en",round(time.time()-t0),"s",flush=True)

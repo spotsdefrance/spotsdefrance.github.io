@@ -6,6 +6,12 @@ Branche de travail de la chaîne YouTube @Gusetsachaussette (id UCIC3TkDZe5_-bTB
 - `kit/` : dessin, voix, musique et publication (`poster.js`) de Gus. `astuce/` : la chaîne d'astuces « Ah ouais, pas bête ».
 - `voix/NN.wav` et `kit/eps.json` : voix déjà faites (champ `mots` = nouvelle voix ; sans ce champ, c'est l'ancienne voix, refusée par Eliott).
 
+## SAISON « Gus grandit » (décidée par Eliott le 24/12) : lire en premier
+Gus n'est plus un bonhomme bâton : c'est un vrai personnage dessiné (`perso()` dans moteur.py) qui grandit à chaque épisode, de 6 à 70 ans. Il garde une seule chaussette orange. L'ORDRE DE PUBLICATION EST CELUI DE file.json (12, 18, 17, 16, 28, 19, 13, 29, 25, 24, 26, 23, 14, 22, 20, 21, 27, 15, 30, 31, 32), pas l'ordre des numéros : ne jamais publier un âge avant le précédent.
+- Les 21 textes sont déjà écrits dans `kit/scen.json` et les 21 scènes sont dessinées et vérifiées. Il reste pour chacun : la voix (`voix2.py scen.json n…`, en arrière-plan, garder l'ordre de file.json), une planche rapide, le rendu (`moteur.py n`), l'ajout dans videos/.
+- `eps_v1.json` = anciens calages, seulement pour prévisualiser une scène sans sa voix.
+- Après 70 ans, nouvelle saison avec un héros vraiment différent (sa petite-fille, un animal, un autre style de dessin ou de la 3D) et des aventures en plusieurs épisodes. Changer de tête ne suffit pas : c'est l'histoire, le décor et la leçon qui doivent être nouveaux à chaque fois.
+
 ## Installer (une fois par session)
 ```
 pip install --break-system-packages soundfile cairocffi opencv-python-headless mido faster-whisper torch torchaudio

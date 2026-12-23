@@ -168,7 +168,91 @@ def body(d,x,y,q,k=1,face=1,sock=None,acc=(),eyes='o',mouth=0,bare=False,rot=0,l
         elif eyes=='g': c.arc(X+ex,-1,6.5,0,2*pi); c.set_source_rgb(*col); c.fill(); d.L([(X-11,-18 if X<20 else -10),(X+11,-10 if X<20 else -18)],6,col)
     if mouth: d.O(24,26,9*mouth,col,col,3,11*mouth)
     c.restore(); c.restore()
-def P(d,x,y,name='stand',ph=None,**q): body(d,x,y,pose(name,(d.t*RATE.get(name,2)) if ph is None else ph),**q)
+# ---------- Gus qui grandit : un vrai petit personnage, dont le corps, la coiffure et les habits changent avec l'âge
+AGES=[(4,(.78,42,72,38,68)),(6,(.82,48,80,42,67)),(10,(.90,60,93,50,63)),(14,(.97,78,108,62,57)),(18,(1.02,88,121,67,54)),(30,(1.03,90,126,68,55)),(45,(1.02,88,127,67,56)),(65,(.97,82,120,64,57)),(80,(.92,76,114,61,58))]
+def taille(age): return [float(np.interp(age,[a for a,_ in AGES],[v[i] for _,v in AGES])) for i in range(5)]
+PEAU=(1,.86,.74)
+def habits(age):
+    for lim,h in ((8,((1,.86,.36),(.42,.60,.86),1)),(12,((.52,.80,.62),(.45,.50,.72),1)),(16,((.60,.55,.82),(.33,.38,.52),0)),(21,((.93,.95,.98),(.34,.44,.66),0)),(28,((.42,.66,.88),(.27,.31,.42),0)),(40,((.36,.62,.60),(.42,.40,.46),0)),(58,((.72,.38,.42),(.36,.38,.46),0)),(200,((.55,.62,.48),(.52,.46,.42),0))):
+        if age<lim: return h
+def perso(d,x,y,q,age,k=1,face=1,sock=.6,eyes='o',mouth=0,rot=0,look=0,acc=(),pied=1,haut=None,chev=None):
+    """même interface que body() ; pied=1 : chaussette au pied droit, 0 : au pied gauche"""
+    c=d.c; k0,LG,TR,AR,HR=taille(age); k=k*k0; r=math.radians; go=lambda p,a,l:(p[0]+l*sin(r(a)),p[1]+l*cos(r(a))); shirt,pant,short=habits(age); shirt=haut or shirt
+    vieux=age>=62; l=q['l']+(9 if vieux and abs(q['l'])<40 else 0); hip=(0,0); nk=(TR*sin(r(l)),-TR*cos(r(l))); sh=(nk[0]*.84,nk[1]*.84); ha=l*.75+q['h']; hd=(nk[0]+(HR*.86)*sin(r(ha)),nk[1]-(HR*.86)*cos(r(ha)))
+    k1=go(hip,q['g'][0],LG); f1=go(k1,q['g'][1],LG); k2=go(hip,q['g'][2],LG); f2=go(k2,q['g'][3],LG); e1=go(sh,q['a'][0],AR); h1=go(e1,q['a'][1],AR); e2=go(sh,q['a'][2],AR); h2=go(e2,q['a'][3],AR)
+    low=max(0,k1[1],f1[1]+16,k2[1],f2[1]+16,hd[1]+HR,h1[1]+8 if q['l']>40 else -99)*(1-q['free'])
+    c.save(); c.translate(x,y)
+    if rot: c.translate(0,-low*k); c.rotate(rot); c.translate(0,low*k)
+    c.scale(k*face,k); c.translate(0,-low); c.set_line_cap(1); c.set_line_join(1); O_=11
+    def trait(pts,w,col):
+        P=[d.n(*p) for p in pts]; c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.set_source_rgb(*col); c.set_line_width(w); c.stroke()
+    def bras(e,h):
+        trait([sh,e,h],24+O_,INK); trait([e,h],20,PEAU); trait([sh,e,(e[0]+(h[0]-e[0])*(.12 if short or age<21 else .62),e[1]+(h[1]-e[1])*(.12 if short or age<21 else .62))],23,shirt); trait([h,h],25,PEAU)
+    def jambe(kn,f,a,ch):
+        a=r(a*.75); toe=(f[0]+27*cos(a),f[1]-27*sin(a)); trait([hip,kn,f],27+O_,INK); trait([f,toe],23+O_,INK); trait([kn,f,toe],23,PEAU); trait([hip,kn,(kn[0]+(f[0]-kn[0])*(-.25 if short else .78),kn[1]+(f[1]-kn[1])*(-.25 if short else .78))],27,pant); trait([f,toe],23,PEAU if pied!=2 else (.30,.28,.34))
+        if ch and pied!=2:
+            u=.25+.5*sock; top=(f[0]+(kn[0]-f[0])*u,f[1]+(kn[1]-f[1])*u); trait([top,f,toe],27+O_,INK); trait([top,f,toe],27,OR); n=(top[0]+(f[0]-top[0])*.16,top[1]+(f[1]-top[1])*.16); trait([top,n],31,mix(OR,(0,0,0),.18))
+    bras(e1,h1); jambe(k1,f1,q['g'][1],pied==0); 
+    if 'cape' in acc: d.L([nk,(nk[0]-90,nk[1]+190),(nk[0]-10,nk[1]+175)],8,None,True,d.t3)
+    jambe(k2,f2,q['g'][3],pied==1)
+    w=50 if age<8 else (46 if age<16 else (52 if age<40 else 62)); a_,b_=(nk[0]*.80,nk[1]*.80),(nk[0]*.10,nk[1]*.10); trait([a_,b_],w+O_,INK); trait([a_,b_],w,shirt)
+    if 14<=age<21: trait([(a_[0]+9,a_[1]+4),(b_[0]+9,b_[1]-2)],4,mix(shirt,INK,.55))
+    if age>=21: [trait([(a_[0]+(b_[0]-a_[0])*u+10,a_[1]+(b_[1]-a_[1])*u)]*2,8,mix(shirt,INK,.6)) for u in(.15,.5,.85)]
+    if 'manteau' in acc: trait([a_,(b_[0],b_[1]+34)],w+24+O_,INK); trait([a_,(b_[0],b_[1]+34)],w+24,d.t2); trait([a_,(b_[0]+4,b_[1]+44)],6,INK)
+    if 'robe' in acc: hb=(b_[0]*.5,LG*.72); d.L([(a_[0]-14,a_[1]+30),(a_[0]+18,a_[1]+30),(hb[0]+50,hb[1]),(hb[0]-50,hb[1])],8,None,True,shirt)
+    # tête
+    c.save(); c.translate(*hd); c.rotate(r(ha)); H=(.36,.24,.17) if age<48 else ((.62,.60,.58) if age<60 else (.95,.95,.96)); H=chev or H
+    if 'cheveux' in acc: d.S([(-HR*.6,-HR*.7),(-HR*1.25,-HR*.1),(-HR*1.2,HR*.9),(-HR*.55,HR*.95),(-HR*.3,0)],8,None,True,H)
+    if 16>age>=12: d.S([(-HR*.95,-4),(-HR*1.12,30),(-HR*.8,50),(-HR*.5,20)],8,None,True,H)
+    d.O(0,0,HR,PEAU,None,10); d.O(-HR*.5,10,11,PEAU,None,6)
+    q_=HR/60; Z=lambda L:[(a*q_,b*q_) for a,b in L]
+    if age<8: d.S(Z([(-58,-6),(-64,-44),(-30,-74),(-4,-70),(6,-98),(16,-72),(46,-56),(58,-22),(36,-34),(14,-26),(-10,-38),(-34,-20)]),8,None,True,H)
+    elif age<12: d.S(Z([(-60,4),(-66,-40),(-34,-78),(6,-84),(48,-62),(62,-24),(44,-20),(30,-34),(8,-22),(-14,-34),(-34,-10)]),8,None,True,H)
+    elif age<16: d.S(Z([(-62,14),(-72,-34),(-40,-82),(10,-86),(56,-58),(64,-14),(50,2),(40,-26),(12,-16),(-18,-26),(-38,2)]),8,None,True,H)
+    elif age<48: d.S(Z([(-60,2),(-64,-40),(-36,-74),(0,-78),(30,-92),(58,-60),(58,-34),(30,-42),(-6,-38),(-32,-26),(-40,0)]),8,None,True,H)
+    elif 'femme' in acc: d.O(-HR*.75,-HR*.95,24,H); d.S(Z([(-60,10),(-66,-34),(-40,-72),(2,-78),(44,-60),(60,-24),(36,-34),(4,-44),(-26,-34),(-42,4)]),8,None,True,H)
+    elif age<62: d.S(Z([(-60,6),(-64,-34),(-40,-66),(-4,-72),(34,-60),(10,-52),(-24,-42),(-38,-16),(-42,6)]),8,None,True,H)
+    else: d.S(Z([(-58,16),(-68,-10),(-58,-34),(-44,-22),(-42,6)]),8,None,True,H)
+    if 28<=age<34 or 'barbe' in acc and age<60: d.S(Z([(-40,30),(-24,58),(14,64),(46,42),(52,22),(28,34),(0,34)]),7,None,True,H)
+    if age>=60 and 'femme' not in acc: d.S(Z([(-44,26),(-34,66),(8,84),(48,56),(54,24),(30,32),(0,36)]),8,None,True,H); d.S(Z([(12,27),(22,21),(30,26),(38,21),(48,27)]),10,H)
+    if age>=58 or 'lunettes' in acc: d.O(4*q_,-6,17,None,None,6); d.O(42*q_,-6,17,None,None,6); d.L([(21*q_,-6),(25*q_,-6)],6)
+    if 'chapeau' in acc: d.L([(-72,-50),(72,-50)],13); d.R(-42,-128,84,78,INK,INK)
+    if 'chapeau2' in acc: d.L([(-60,-134),(60,-134)],11); d.R(-30,-190,60,56,d.t3)
+    if 'casquette' in acc: d.S(Z([(-60,-20),(-46,-66),(0,-84),(46,-66),(60,-26)]),9,None,True,d.t3); d.L([(50,-30),(108,-22)],13)
+    if 'bonnet' in acc: d.S(Z([(-62,-20),(-50,-70),(0,-96),(50,-70),(62,-20)]),9,None,True,(.62,.42,.62)); d.O(0,-104,15,WH,None,7)
+    ex=look*8+3; col=INK
+    if eyes=='o' and int(d.t*30)%104<4: eyes='-'
+    for X in(6*q_,42*q_):
+        if eyes=='o': c.arc(X+ex,-5,7.5,0,2*pi); c.set_source_rgb(*col); c.fill()
+        elif eyes=='O': d.O(X+ex,-6,14,WH,col,6); c.arc(X+ex+2,-6,5,0,2*pi); c.set_source_rgb(*col); c.fill()
+        elif eyes=='-': d.L([(X-7,-3),(X+9,-3)],6)
+        elif eyes=='^': d.L([(X-8,1),(X+1,-10),(X+10,1)],6)
+        elif eyes=='x': d.L([(X-7,-12),(X+8,3)],6); d.L([(X+8,-12),(X-7,3)],6)
+        elif eyes=='g': c.arc(X+ex,0,7.5,0,2*pi); c.set_source_rgb(*col); c.fill(); d.L([(X-10,-20 if X<20 else -11),(X+12,-11 if X<20 else -20)],7)
+    if age<60:
+        m=(28*q_,27*q_)
+        if eyes=='O': d.O(m[0],m[1]+2,7,(.55,.2,.2),col,5,9)
+        elif eyes=='^': d.S([(m[0]-14,m[1]-5),(m[0],m[1]+7),(m[0]+15,m[1]-7)],6)
+        elif eyes in('g','x'): d.S([(m[0]-12,m[1]+5),(m[0],m[1]-3),(m[0]+12,m[1]+5)],6)
+        else: d.L([(m[0]-8,m[1]),(m[0]+8,m[1]-1)],6)
+        if age<12: c.set_source_rgba(1,.45,.4,.35); c.arc(-2*q_,18*q_,9,0,7); c.fill(); c.arc(50*q_,16*q_,7,0,7); c.fill()
+    c.restore(); bras(e2,h2)
+    if vieux and 'canne' in acc: d.L([h2,(h2[0]+8,-low*0+max(f1[1],f2[1])+12)],10)
+    c.restore(); T_=lambda p:(x+face*k*p[0],y+k*(p[1]-low)); d.hand,d.head,d.hip,d.foot=T_(h2),T_(hd),T_(hip),T_(f2)
+def etiquette(d,age,t):
+    """« Gus, 6 ans » au début de la vidéo"""
+    if t<2.6: 
+        z=ez(t/.25)*(1-ez((t-2.35)/.25)); d.at(CX,560,lambda d:(d.R(-190,-62,380,92,WH),d.T(f"Gus, {age} ans",0,4,64)),max(.01,z))
+AUTRES={'chapeau':(52,(.45,.44,.60),None),'cheveux':(26,(.86,.52,.62),(.55,.30,.18)),'casquette':(19,(.45,.68,.55),(.80,.62,.32)),'bonnet':(33,(.50,.60,.78),(.20,.17,.18)),'lunettes':(27,(.88,.74,.44),(.16,.14,.17)),'barbe':(41,(.55,.50,.44),(.50,.28,.16)),'manteau':(38,(.5,.5,.6),None)}
+def P(d,x,y,name='stand',ph=None,**q):
+    po=pose(name,(d.t*RATE.get(name,2)) if ph is None else ph); a=q.get('acc') or ()
+    if getattr(d.E,'age',None) and q.get('col') is None:
+        cle=next((z for z in('chapeau','barbe','casquette','bonnet','lunettes','cheveux','manteau') if z in a),'lunettes'); ag,ha,ch=AUTRES[cle]; so=q.pop('sock',None); q.pop('eyes',None) if False else None
+        ko=q.pop('k',1); 
+        if ko<.75 and cle=='bonnet' and d.E.n==21: ag=9; ko=1; ha=(.95,.75,.40); q['acc']=()
+        if d.E.n==16 and d.t<d.E.T(11): ag=9; ko=1
+        perso(d,x,y,po,ag,k=ko,pied=1 if so is not None else 2,sock=so or .6,haut=ha,chev=ch,**{z:w for z,w in q.items() if z in('face','eyes','mouth','rot','look','acc')})
+    else: body(d,x,y,po,**q)
 # ---------- objets (0,0 = pied de l'objet)
 def cloud(d,fill=None): d.S([(-110,20),(-120,-20),(-70,-46),(-30,-80),(30,-74),(66,-40),(116,-24),(112,20)],None,None,True,fill or WH)
 def imm(d,i=0,h=None,sockw=None):
@@ -249,7 +333,7 @@ def montgf(d,i=0): d.S([(-30,-50),(-120,-190),(-90,-310),(0,-350),(90,-310),(120
 class Ep:
     tint=hexc("F6EFE0")
     def __init__(s,n,e):
-        s.n,s.titre,s.ph,s.fin=n,e['titre'],e['phrases'],e['fin']; s.dur=round(s.fin+4.6,2); s.mots=e.get('mots'); s.style=e.get('style','malin'); s.lecon=e.get('n_lecon') or max(2,len(s.ph)-2); s.mood=[]; s.eyes=[]; s.fx=[]; s.J=[]; s.hint=True; s.front=lambda d:None; s.back=lambda d:None; s.zoom=lambda t:1
+        s.n,s.titre,s.ph,s.fin=n,e['titre'],e['phrases'],e['fin']; s.dur=round(s.fin+4.6,2); s.age=e.get('age'); s.mots=e.get('mots'); s.style=e.get('style','malin'); s.lecon=e.get('n_lecon') or max(2,len(s.ph)-2); s.mood=[]; s.eyes=[]; s.fx=[]; s.J=[]; s.hint=True; s.front=lambda d:None; s.back=lambda d:None; s.zoom=lambda t:1
     def T(s,i,fr=0): 
         if i>len(s.ph): return s.fin+fr
         a,b=s.ph[i-1][1:]; return a+fr*(b-a)
@@ -284,7 +368,7 @@ class Ep:
         md=s.val(s.mood,t,.6); a=[m for m in s.mood if m[0]<=t]
         if len(a)>1: md=a[-2][1]+(a[-1][1]-a[-2][1])*ez((t-a[-1][0])/.4)
         elif a: md=.6+(a[-1][1]-.6)*ez((t-a[-1][0])/.4)
-        o=dict(sock=md,eyes=s.val(s.eyes,t,'o'),face=g[4] or 1); o.update(q); body(d,x,y-dy,po,**o)
+        o=dict(sock=md,eyes=s.val(s.eyes,t,'o'),face=g[4] or 1); o.update(q); age=o.pop('age',None) or s.age; (perso(d,x,y-dy,po,age,**{w:z for w,z in o.items() if w not in('bare','col')}) if age else body(d,x,y-dy,po,**o))
 FT="Poppins"
 def mots(E):
     out=[]
@@ -327,7 +411,7 @@ def frame(E,M,t,surf,f):
     c=K.Context(surf); c.set_source_rgb(*E.tint); c.paint(); c.set_line_cap(1); c.set_line_join(1)
     d=D(c,E,t,f); c.save(); c.translate(CX,GY); c.scale(d.z,d.z); c.translate(-CX,-GY); E.back(d)
     if not getattr(E,'nogus',None) or not E.nogus(t): E.gus(d,**(E.gq(d) if hasattr(E,'gq') else {}))
-    E.front(d); c.restore(); sous(d,M,E)
+    E.front(d); c.restore(); E.age and etiquette(d,E.age,t); sous(d,M,E)
     if E.hint and t>E.fin+1.1:
         k=ez((t-E.fin-1.1)/.3); c.push_group(); c.select_font_face(FT,0,1); c.set_font_size(50)
         for i,s in enumerate(("Tu as trouvé","l'autre chaussette ?")):
