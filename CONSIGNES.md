@@ -2,6 +2,8 @@
 
 **RYTHME (validé par Eliott le 24/12) : 3 vidéos par jour et par chaîne, pas plus. Garder environ 6 vidéos d'avance par chaîne ; au-delà, ne rien fabriquer.**
 
+**Les deux chaînes sortent bien 3 vidéos chaque nuit (demande d'Eliott, 24/12).** S'il y a moins de 3 vidéos « à publier » sur une chaîne en début de nuit, fabriquer d'abord celles qui manquent, puis publier les 3, puis compléter la réserve. Nuit du 24 au 25/12 : une seule astuce est prête (la 11), donc fabriquer la 12 et la 13 avant de publier les astuces.
+
 Branche de travail de la chaîne YouTube @Gusetsachaussette (id UCIC3TkDZe5_-bTB8pHOJTew). Elle ne touche pas au site.
 
 - `videos/NN.mp4` : vidéos prêtes. `file.json` : titre, description, statut (`à publier` / `publiée` / `à refaire` = ancienne voix, ne pas publier), youtube_id, date, vues.
