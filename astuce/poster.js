@@ -34,7 +34,7 @@ window.poster = async n => {
     const p = await jusqua(() => q('tp-yt-paper-radio-button[name="PUBLIC"]'), 10000, 'visibilité'); p.click(); await S(1200);
     if (p.getAttribute('aria-checked') !== 'true') throw new Error('pas en public');
     q('ytcp-uploads-dialog #done-button').click(); e.etape = 'publication';
-    await jusqua(() => [...document.querySelectorAll(FIN)].some(d => d.innerText.includes(v.titre)), 120000, 'confirmation');
+    await jusqua(() => [...document.querySelectorAll(FIN)].some(d => d.innerText.includes(v.titre.slice(0, 25))), 120000, 'confirmation');
     e.etape = 'publiée'; e.titre = v.titre; await S(1500); await fermer();
   } catch (x) { e.erreur = String(x); }
   return e;

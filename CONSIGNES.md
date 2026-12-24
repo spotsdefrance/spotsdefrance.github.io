@@ -39,6 +39,12 @@ mkdir -p cache voix out teas final
 ## Règles de la série
 Gus : bonhomme bâton, une seule chaussette orange au pied droit, reste au centre, le décor bouge. Il ne parle pas (bulles des autres et du décor possibles). Une chaussette orange cachée dans chaque décor. Chute drôle après la leçon. Chaque épisode a une vraie idée et un décor différents : jamais deux fois la même leçon ni une vidéo de remplissage. Aucun personnage, marque, musique ou texte connu. Les 32 premiers épisodes n'ont pas d'aperçu (choix d'Eliott) ; tous les suivants en ont un.
 
+## Constats techniques (24/12)
+- Changer de chaîne, méthode la plus sûre : ouvrir l'adresse Studio de la chaîne voulue ; si « Petit problème… », cliquer sur « Changer de compte », puis sur la chaîne dans la liste : Studio s'ouvre directement au bon endroit. Vérifier l'id dans l'adresse.
+- `poster.js` reprend une fiche restée ouverte et attend plus longtemps (la page est lente quand le panneau est masqué). L'erreur « délai dépassé : confirmation » peut arriver alors que la vidéo est bien publiée : vérifier dans Contenus avant de recommencer.
+- Mémoire : la voix prend 5,5 Go sur 8. Ne lancer qu'un rendu à la fois à côté. Si le noyau tue la voix, la relancer sur les numéros manquants. Compter 5 à 7 min de calcul par vidéo (voix en bfloat16).
+- Astuces : `apercu.py n` montre les dessins AVANT d'avoir la voix (écrire et vérifier les scènes pendant que la voix se calcule). Outils communs dans `astuces_scenes.py` : `mt(E,phrase,mot)` = instant d'un mot, `app` = apparition, `bandeau`, `doigt`, `coche`, `croix`, `fl` = flèche, `suite` = aperçu de la prochaine.
+
 ## Chaîne « Ah ouais, pas bête » (dossier `astuce/`)
 Écran coupé en deux : en haut un dessin animé qui montre l'astuce pas à pas (`astuces_scenes.py`, fonction `hN`), en bas une vidéo satisfaisante ou un animal mignon (`bas/`, réutilisable), voix d'homme, sous-titres au milieu.
 - Vidéos du bas : Coverr (licence gratuite, usage commercial permis), liste dans `astuce/bas.txt`, à télécharger ; ne pas mettre les fichiers bruts dans ce dépôt public. Pas de « premium » (filigrane). On peut aussi en fabriquer.
