@@ -60,7 +60,9 @@ Gus : bonhomme bâton, une seule chaussette orange au pied droit, reste au centr
 - Astuces : `apercu.py n` montre les dessins AVANT d'avoir la voix (écrire et vérifier les scènes pendant que la voix se calcule). Outils communs dans `astuces_scenes.py` : `mt(E,phrase,mot)` = instant d'un mot, `app` = apparition, `bandeau`, `doigt`, `coche`, `croix`, `fl` = flèche, `suite` = aperçu de la prochaine.
 
 ## Chaîne « Ah ouais, pas bête » (dossier `astuce/`)
-Écran coupé en deux : en haut un dessin animé qui montre l'astuce pas à pas (`astuces_scenes.py`, fonction `hN`), en bas une vidéo satisfaisante ou un animal mignon (`bas/`, réutilisable), voix d'homme, sous-titres au milieu.
-- Vidéos du bas : Coverr (licence gratuite, usage commercial permis), liste dans `astuce/bas.txt`, à télécharger ; ne pas mettre les fichiers bruts dans ce dépôt public. Pas de « premium » (filigrane). On peut aussi en fabriquer.
-- `GUS=<dossier astuce> python -u ../voix2.py a.json n`, puis `python3 astuce.py p n` (planche à regarder) et `python3 astuce.py n`.
+**Changé par Eliott le 24/12 : plus AUCUNE vidéo satisfaisante en bas, et plus l'ancienne voix (voix2.py), qu'il trouve horrible.** L'astuce prend tout l'écran : titre court en haut, dessin animé 1080x930 dans une carte (`astuces_scenes.py`, fonction `hN`), sous-titres dessous. Titre court = champ `titre` de a.json.
+- Voix : `voix3.py` (Qwen3-TTS, licence Apache 2.0), voix de référence `kit/voix_pote.wav` + `.txt` (voix inventée par description, personne de réel). Eliott n'a pas encore confirmé son choix entre A (voix_pote), B (homme posé) et C (femme) : garder A tant que rien d'autre n'est écrit ici. Ne plus jamais publier une astuce faite avec voix2.py.
+- Installer : `python3 -m venv --system-site-packages qw && . qw/bin/activate && pip install qwen-tts faster-whisper librosa` (venv séparé de celui de Gus). « sox not found » est sans conséquence. Environ 5 Go de mémoire, 4 à 5 min par astuce : ne jamais lancer en même temps que voix2.py.
+- `REF=voix_pote GUS=<dossier astuce> python -u voix3.py a.json n` (dans un dossier qui contient voix_pote.wav et .txt), puis hors du venv `KIT=<dossier kit> python3 astuce.py p n` (planche à regarder) et `python3 astuce.py n`.
+- Textes : écrire comme on parle à un pote, phrases qui s'enchaînent, peu de points d'exclamation (une intonation forcée sonne faux).
 - Astuces VRAIES et vérifiées par une recherche rapide, sans danger (pas de produits ménagers mélangés, électricité, feu, santé, médicaments), faciles à montrer. Ne pas copier la vidéo de quelqu'un.

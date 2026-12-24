@@ -1,9 +1,9 @@
-"""astuce.py n : vidéo coupée en deux. Haut : dessin animé de l'astuce (scène hN(E)). Bas : vidéos libres (bas/*.mp4). Sous-titres au milieu."""
+"""astuce.py n : astuce en plein écran : titre en haut, dessin animé (scène hN(E)), sous-titres dessous. Plus de vidéo du bas (demande d'Eliott, 24/12)."""
 import sys,json,os,subprocess,random,glob
-sys.path.insert(0,os.environ.get("KIT","/home/claude/gus")); from moteur import *; import musique, cv2
+sys.path.insert(0,os.environ.get("KIT","/home/claude/gus")); from moteur import *; import musique, cv2, math
 HH=930   # hauteur de la moitié haute
 class A(Ep):
-    def __init__(s,n,e): super().__init__(n,{**e,'fin':e['fin']}); s.dur=round(s.fin+.5,2); s.mots=e['mots']; s.hint=False
+    def __init__(s,n,e): super().__init__(n,{**e,'fin':e['fin']}); s.dur=round(s.fin+.5,2); s.mots=e['mots']; s.hint=False; s.titre=e['titre']
 def groupes(E):
     out=[]
     for L in E.mots:
@@ -20,34 +20,35 @@ def titres(c,t,M):
     if cur is None or t>cur[-1][2]+.5: return
     c.select_font_face(FT,0,1); size=82; c.set_font_size(size); ws=[c.text_extents(w)[4] for w,_,_ in cur]; sp=24; tot=sum(ws)+sp*(len(ws)-1)
     if tot>980: size=int(size*980/tot); c.set_font_size(size); ws=[c.text_extents(w)[4] for w,_,_ in cur]; tot=sum(ws)+sp*(len(ws)-1)
-    x=CX-tot/2; y=HH+28; c.set_line_join(1)
+    x=CX-tot/2; y=1430; c.set_line_join(1)
     for (w,a,b),l in zip(cur,ws):
         on=a-.05<=t<b+.03; c.save(); k=1+(.1*max(0,1-abs(t-a)/.12) if on else 0); c.translate(x+l/2,y); c.scale(k,k); c.move_to(-l/2,0); c.text_path(w); c.set_source_rgb(.06,.06,.08); c.set_line_width(24); c.stroke_preserve(); c.set_source_rgb(*((1,.84,.2) if on else WH)); c.fill(); c.restore(); x+=l+sp
-def fond(n,dur,liste):
-    """enchaîne des vidéos du dossier bas/, cadrées sur 1080x990"""
-    R=random.Random(n); fs=[f"bas/{f}" for f in liste] if liste else sorted(glob.glob("bas/*.mp4")); 
-    if not liste: R.shuffle(fs)
-    for f in fs*3:
-        cap=cv2.VideoCapture(f); fps=cap.get(5) or 30; N=int(cap.get(7)); w,h=int(cap.get(3)),int(cap.get(4)); th=H-HH; k=max(W/w,th/h); i=-1; im=None; t=0
-        while True:
-            j=int(t*fps)
-            if j>=N-2: break
-            while i<j: ok=cap.grab(); i+=1
-            ok,im=cap.retrieve()
-            if not ok: break
-            z=k*(1+.012*t); cw,chh=W/z,th/z; x0,y0=(w-cw)/2,(h-chh)/2; yield cv2.resize(im[int(y0):int(y0+chh),int(x0):int(x0+cw)],(W,th),interpolation=cv2.INTER_LINEAR); t+=1/FPS
+Y0=430   # haut de la carte ; titre au-dessus, sous-titres dessous
+def rrect(c,x,y,w,h,r): c.new_sub_path(); c.arc(x+w-r,y+r,r,-math.pi/2,0); c.arc(x+w-r,y+h-r,r,0,math.pi/2); c.arc(x+r,y+h-r,r,math.pi/2,math.pi); c.arc(x+r,y+r,r,math.pi,1.5*math.pi); c.close_path()
+def entete(c,E):
+    c.select_font_face(FT,0,1); size=92; mots=E.titre.split(); 
+    while True:
+        c.set_font_size(size); L=[]; cur=""
+        for m in mots:
+            z=(cur+" "+m).strip()
+            if cur and c.text_extents(z)[4]>900: L.append(cur); cur=m
+            else: cur=z
+        L.append(cur)
+        if len(L)<=2 and max(c.text_extents(q)[4] for q in L)<=920: break
+        size-=4
+    y=300-(len(L)-1)*size*.55+size*.35; c.set_line_join(1)
+    for q in L: c.move_to(CX-c.text_extents(q)[4]/2,y); c.text_path(q); c.set_source_rgb(.06,.06,.08); c.fill(); y+=size*1.1
 def image_h(E,t,s):
-    c=K.Context(s); c.set_source_rgb(*E.tint); c.paint(); c.set_line_cap(1); c.set_line_join(1); c.save(); c.rectangle(0,0,W,HH); c.clip(); d=D(c,E,t,int(t*30)); E.back(d); c.restore(); return c
+    """plein écran : fond teinté, titre, dessin de l'astuce (1080x930 dans une carte), sous-titres dessous"""
+    c=K.Context(s); c.identity_matrix(); c.reset_clip(); r=E.tint; c.set_source_rgb(*[v*.86 for v in r]); c.paint(); entete(c,E); k=1000/W
+    c.save(); c.translate(40,Y0); c.scale(k,k); rrect(c,0,0,W,HH,48); c.set_source_rgb(*r); c.fill_preserve(); c.clip(); c.set_line_cap(1); c.set_line_join(1); E.back(D(c,E,t,int(t*30))); c.restore()
+    c.save(); c.translate(40,Y0); c.scale(k,k); rrect(c,0,0,W,HH,48); c.set_source_rgb(.06,.06,.08); c.set_line_width(9); c.stroke(); c.restore(); return c
 def faire(n,seul=None):
     import astuces_scenes as Z
-    e=json.load(open("eps.json"))[str(n)]; E=A(n,e); E.build([(0,'stand')]); getattr(Z,f"h{n}")(E); M=groupes(E); s=K.ImageSurface(K.FORMAT_RGB24,W,H); g=fond(n,E.dur,getattr(E,'bas',None)); buf=np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4) if False else None
-    def img(t,b):
-        c=image_h(E,t,s); s.flush(); a=np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4); a[HH:,:,:3]=b; s.mark_dirty(); c.set_source_rgb(1,1,1); c.rectangle(0,HH-5,W,10); c.fill(); titres(c,t,M); return s.get_data()
+    e=json.load(open("eps.json"))[str(n)]; E=A(n,e); E.build([(0,'stand')]); getattr(Z,f"h{n}")(E); M=groupes(E); s=K.ImageSurface(K.FORMAT_RGB24,W,H); 
+    def img(t): c=image_h(E,t,s); titres(c,t,M); s.flush(); return s.get_data()
     if seul:
-        L=[]; ts=set(int(E.dur*(i+.5)/seul*30) for i in range(seul))
-        for f in range(int(E.dur*FPS)):
-            b=next(g)
-            if f in ts: L.append(cv2.resize(np.frombuffer(img(f/FPS,b),np.uint8).reshape(H,W,4)[:,:,:3],None,fx=.3,fy=.3,interpolation=cv2.INTER_AREA))
+        L=[cv2.resize(np.frombuffer(img(E.dur*(i+.5)/seul),np.uint8).reshape(H,W,4)[:,:,:3],None,fx=.35,fy=.35,interpolation=cv2.INTER_AREA) for i in range(seul)]
         cv2.imwrite("planche.png",np.hstack(L)); return
     v,sr=sf.read(f"voix/{n:02d}.wav"); N_=int(E.dur*SR); x=np.zeros(N_); vv=np.interp(np.arange(int(len(v)*SR/sr))*sr/SR,np.arange(len(v)),v)[:N_]; x[:len(vv)]+=vv*.95
     m=musique.jouer(E.ph,E.fin+9,E.dur+10,'joyeux',len(E.ph)+0,n,"/tmp/ma.wav")[:N_]; m=m/np.abs(m).max(); x[:len(m)]+=m*.11*np.minimum(1,(E.dur-np.arange(len(m))/SR)/.6)
@@ -56,6 +57,6 @@ def faire(n,seul=None):
         if a<N_: w=fxs(k)[:N_-a]; x[a:a+len(w)]+=w*.7
     sf.write("/tmp/as.wav",(np.tanh(x)*.97).astype('f4'),SR); os.makedirs("out",exist_ok=True); tmp=f"out/tmp{n}.mp4"
     p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr0","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i","/tmp/as.wav"]+ENC+["-shortest",tmp],stdin=subprocess.PIPE)
-    for f in range(int(E.dur*FPS)): p.stdin.write(img(f/FPS,next(g)))
+    for f in range(int(E.dur*FPS)): p.stdin.write(img(f/FPS))
     p.stdin.close(); assert p.wait()==0; os.replace(tmp,f"out/{n:02d}.mp4"); print(n,E.dur,"ok")
 if __name__=="__main__": faire(int(sys.argv[2]),6) if sys.argv[1]=="p" else [faire(int(x)) for x in sys.argv[1:]]
