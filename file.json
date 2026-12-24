@@ -106,7 +106,8 @@
   "statut": "à publier",
   "youtube_id": null,
   "date": null,
-  "vues": null
+  "vues": null,
+  "sortie": "2026-12-25 12:00"
  },
  {
   "n": 12,
@@ -116,7 +117,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 6
+  "age": 6,
+  "sortie": "2026-12-25 17:00"
  },
  {
   "n": 18,
@@ -126,7 +128,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 7
+  "age": 7,
+  "sortie": "2026-12-25 20:00"
  },
  {
   "n": 17,
@@ -136,7 +139,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 8
+  "age": 8,
+  "sortie": "2026-12-26 12:00"
  },
  {
   "n": 16,
@@ -146,7 +150,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 9
+  "age": 9,
+  "sortie": "2026-12-26 17:00"
  },
  {
   "n": 28,
@@ -156,7 +161,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 10
+  "age": 10,
+  "sortie": "2026-12-26 20:00"
  },
  {
   "n": 19,
@@ -166,7 +172,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 11
+  "age": 11,
+  "sortie": "2026-12-27 12:00"
  },
  {
   "n": 13,
@@ -176,7 +183,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 12
+  "age": 12,
+  "sortie": "2026-12-27 17:00"
  },
  {
   "n": 29,
@@ -186,7 +194,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 13
+  "age": 13,
+  "sortie": "2026-12-27 20:00"
  },
  {
   "n": 25,
@@ -196,7 +205,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 14
+  "age": 14,
+  "sortie": "2026-12-28 12:00"
  },
  {
   "n": 24,
@@ -206,7 +216,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 15
+  "age": 15,
+  "sortie": "2026-12-28 17:00"
  },
  {
   "n": 26,
@@ -216,7 +227,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 16
+  "age": 16,
+  "sortie": "2026-12-28 20:00"
  },
  {
   "n": 23,
@@ -226,7 +238,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 18
+  "age": 18,
+  "sortie": "2026-12-29 12:00"
  },
  {
   "n": 14,
@@ -236,7 +249,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 19
+  "age": 19,
+  "sortie": "2026-12-29 17:00"
  },
  {
   "n": 22,
@@ -246,7 +260,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 22
+  "age": 22,
+  "sortie": "2026-12-29 20:00"
  },
  {
   "n": 20,
@@ -256,7 +271,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 25
+  "age": 25,
+  "sortie": "2026-12-30 12:00"
  },
  {
   "n": 21,
@@ -266,7 +282,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 27
+  "age": 27,
+  "sortie": "2026-12-30 17:00"
  },
  {
   "n": 27,
@@ -276,7 +293,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 30
+  "age": 30,
+  "sortie": "2026-12-30 20:00"
  },
  {
   "n": 15,
@@ -286,7 +304,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 34
+  "age": 34,
+  "sortie": "2026-12-31 12:00"
  },
  {
   "n": 30,
@@ -296,7 +315,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 40
+  "age": 40,
+  "sortie": "2026-12-31 17:00"
  },
  {
   "n": 31,
@@ -306,7 +326,8 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 50
+  "age": 50,
+  "sortie": "2026-12-31 20:00"
  },
  {
   "n": 32,
@@ -316,6 +337,7 @@
   "youtube_id": null,
   "date": null,
   "vues": null,
-  "age": 70
+  "age": 70,
+  "sortie": "2027-01-01 12:00"
  }
 ]

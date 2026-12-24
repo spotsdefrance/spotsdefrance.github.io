@@ -1,12 +1,14 @@
-// À exécuter dans l'onglet studio.youtube.com/channel/UCnQ27lIAhymJ3V9CQAto9Ig (tableau de bord), en COLLANT ce code dans l'outil JavaScript du navigateur (la page refuse eval), avec à la fin window.serie([n, n+1…]) ; suivre window.etat (environ 30 s par vidéo). S'arrête à la première erreur.
+// À exécuter dans l'onglet studio.youtube.com/channel/UCnQ27lIAhymJ3V9CQAto9Ig (tableau de bord), en COLLANT ce code dans l'outil JavaScript du navigateur (la page refuse eval), puis pour chaque vidéo : 1) window.preparer(n) et attendre etat[n].etape = 'CLIQUER LE JOUR' ; 2) VRAI clic (outil computer) sur le jour, à etat[n].clic multiplié par (largeur du repère de capture / etat[n].fenetre[0]) : un clic simulé en JavaScript ne marche pas ; vérifier d'un coup d'œil ; 3) window.valider(n), qui met l'heure, contrôle tout et programme.
 const S = ms => new Promise(r => setTimeout(r, ms));
 const q = s => document.querySelector(s);
 const jusqua = async (f, ms, nom) => { const t = Date.now(); while (Date.now() - t < ms) { const v = f(); if (v) return v; await S(400); } throw new Error('délai dépassé : ' + nom); };
 const base = 'https://raw.githubusercontent.com/spotsdefrance/spotsdefrance.github.io/gus/astuce/';
 const FIN = 'ytcp-video-share-dialog,ytcp-uploads-still-processing-dialog';
 const fermer = async () => { const c = [...document.querySelectorAll(FIN)].flatMap(d => [...d.querySelectorAll('#close-button,#close-icon-button')]).find(x => x.offsetParent); if (c) { c.click(); await S(1800); } };
+const vis = s => [...document.querySelectorAll(s)].find(b => b.offsetParent);
+const MOIS = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'];
 window.etat = window.etat || {};
-window.poster = async n => {
+window.preparer = async n => {
   const e = window.etat[n] = { etape: 'début' };
   try {
     if (!location.pathname.includes('UCnQ27lIAhymJ3V9CQAto9Ig')) throw new Error('mauvaise chaîne');
@@ -31,13 +33,31 @@ window.poster = async n => {
     document.activeElement.blur(); document.body.click(); await S(600);
     await jusqua(() => /termin|Traitement|Vérification|HD/i.test(q('ytcp-uploads-dialog .progress-label')?.innerText || ''), 240000, 'fin envoi');
     for (let j = 0; j < 3; j++) { q('ytcp-uploads-dialog #next-button').click(); await S(1500); }
-    const p = await jusqua(() => q('tp-yt-paper-radio-button[name="PUBLIC"]'), 10000, 'visibilité'); p.click(); await S(1200);
-    if (p.getAttribute('aria-checked') !== 'true') throw new Error('pas en public');
-    q('ytcp-uploads-dialog #done-button').click(); e.etape = 'publication';
-    await jusqua(() => [...document.querySelectorAll(FIN)].some(d => d.innerText.includes(v.titre.slice(0, 25))), 120000, 'confirmation');
-    e.etape = 'publiée'; e.titre = v.titre; await S(1500); await fermer();
+    if (!v.sortie) throw new Error('pas de date de sortie dans file.json');
+    const [jour, heure] = v.sortie.split(' '), [A, M, J] = jour.split('-').map(Number);
+    if (new Date(jour + 'T' + heure) < new Date(Date.now() + 1800000)) throw new Error('date de sortie passée ou trop proche : ' + v.sortie);
+    (await jusqua(() => vis('#second-container-expand-button'), 15000, 'bloc Programmer')).click(); await S(1500);
+    (await jusqua(() => vis('#datepicker-trigger'), 10000, 'choix de la date')).click(); await S(1500);
+    const mo = [...document.querySelectorAll('ytcp-date-picker .calendar-month')].find(x => { const l = x.textContent.trim().toLowerCase(); return l.startsWith(MOIS[M - 1]) && l.slice(0, 14).includes(String(A)); });
+    const d = mo && [...mo.querySelectorAll('.calendar-day')].find(x => x.textContent.trim() === String(J)); if (!d) throw new Error('jour introuvable');
+    d.scrollIntoView({ block: 'center' }); await S(700); const r = d.getBoundingClientRect();
+    Object.assign(e, { etape: 'CLIQUER LE JOUR', sortie: v.sortie, heure, attendu: J + ' ' + MOIS[M - 1], annee: A, titre: v.titre, clic: [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)], fenetre: [innerWidth, innerHeight] });
   } catch (x) { e.erreur = String(x); }
   return e;
 };
-window.serie = async L => { window.etat.fini = false; for (const n of L) { const e = await window.poster(n); if (e.erreur) break; } window.etat.fini = true; };
+window.valider = async n => {
+  const e = window.etat[n];
+  try {
+    if (!e || e.etape !== 'CLIQUER LE JOUR') throw new Error('preparer() pas terminé');
+    const i = vis('#time-of-day-container input'); i.focus(); i.select(); document.execCommand('insertText', false, e.heure); await S(500); i.dispatchEvent(new Event('change', { bubbles: true })); i.blur(); await S(1500);
+    const D = vis('#datepicker-trigger').innerText.trim().toLowerCase(), H = vis('#time-of-day-container input').value;
+    if (!D.startsWith(e.attendu) || !D.includes(String(e.annee)) || H !== e.heure) throw new Error('date ou heure fausse : ' + D + ' ' + H);
+    if (!q('ytcp-uploads-dialog').innerText.includes('Programmer comme publique')) throw new Error('pas en mode programmé');
+    e.bouton = q('ytcp-uploads-dialog #done-button').innerText.trim(); if (!/programmer/i.test(e.bouton)) throw new Error('bouton inattendu : ' + e.bouton);
+    q('ytcp-uploads-dialog #done-button').click(); e.etape = 'programmation';
+    await jusqua(() => [...document.querySelectorAll(FIN)].some(d => d.innerText.includes(e.titre.slice(0, 25))) || !vis('ytcp-uploads-dialog #done-button'), 120000, 'confirmation');
+    e.etape = 'programmée'; await S(1500); await fermer();
+  } catch (x) { e.erreur = String(x); }
+  return e;
+};
 'prêt'
