@@ -1,5 +1,7 @@
 # Atelier de « Gus et sa chaussette »
 
+**RYTHME (validé par Eliott le 24/12) : 3 vidéos par jour et par chaîne, pas plus. Garder environ 6 vidéos d'avance par chaîne ; au-delà, ne rien fabriquer.**
+
 Branche de travail de la chaîne YouTube @Gusetsachaussette (id UCIC3TkDZe5_-bTB8pHOJTew). Elle ne touche pas au site.
 
 - `videos/NN.mp4` : vidéos prêtes. `file.json` : titre, description, statut (`à publier` / `publiée` / `à refaire` = ancienne voix, ne pas publier), youtube_id, date, vues.
@@ -40,7 +42,7 @@ mkdir -p cache voix out teas final
 Gus : bonhomme bâton, une seule chaussette orange au pied droit, reste au centre, le décor bouge. Il ne parle pas (bulles des autres et du décor possibles). Une chaussette orange cachée dans chaque décor. Chute drôle après la leçon. Chaque épisode a une vraie idée et un décor différents : jamais deux fois la même leçon ni une vidéo de remplissage. Aucun personnage, marque, musique ou texte connu. Les 32 premiers épisodes n'ont pas d'aperçu (choix d'Eliott) ; tous les suivants en ont un.
 
 ## Où on en est (24/12, 7 h)
-- Saison « Gus grandit » : les 21 épisodes sont FINIS et contrôlés, plus le 11. Il ne reste qu'à les publier dans l'ordre de file.json (le 11 d'abord), 10 par 24 h. Ensuite : préparer la nouvelle saison (nouveau héros).
+- Saison « Gus grandit » : les 21 épisodes sont FINIS et contrôlés, plus le 11. Il ne reste qu'à les publier dans l'ordre de file.json (le 11 d'abord), 3 par nuit. Ensuite : préparer la nouvelle saison (nouveau héros).
 - Astuces : 1 à 10 publiées le 24/12 entre 3 h 55 et 5 h 10, la 11 est prête et finit sur l'aperçu « le bout du scotch, tu ne le chercheras plus jamais » : la 12 doit donc parler du scotch (replier le bout). Les 24 h glissantes se libèrent à partir de 5 h 10.
 - Vues : à 4 h, les 3 premiers Gus (publiés en premier) avaient environ 1 000 vues chacun, les 7 suivants 0 à 2 : YouTube ne pousse pas tout un lot d'un coup, trop tôt pour juger les sujets.
 - Studio garde parfois l'ancienne chaîne même après le changement : passer deux fois par « Changer de compte » (adresse channel_switcher?next=…) jusqu'à voir le bon id.
