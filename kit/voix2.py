@@ -5,11 +5,25 @@ torch.load=lambda *a,**k:_l(*a,**{**k,"map_location":"cpu"})
 import sys,json,re,difflib,unicodedata,os,numpy as np,soundfile as sf,librosa,time
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS as C
 from faster_whisper import WhisperModel
-torch.set_num_threads(2); m=C.from_pretrained(torch.device("cpu")); W=WhisperModel("small",device="cpu",compute_type="int8"); SR=24000; LIM=[1000]; _inf=m.t3.inference
+torch.set_num_threads(2); m=C.from_pretrained(torch.device("cpu")); W=WhisperModel("small",device="cpu",compute_type="int8"); SR=24000
+if os.environ.get("BF","1")=="1":   # transformeur en bfloat16 (processeurs AMX) : 2 fois plus rapide, 1 Go de mémoire en moins
+    _tf=m.t3.tfmr.to(torch.bfloat16); _fw=_tf.forward
+    def _bf(*a,inputs_embeds=None,**k):
+        o=_fw(*a,inputs_embeds=inputs_embeds.to(torch.bfloat16),**k)
+        for z in ("last_hidden_state",):
+            if getattr(o,z,None) is not None: o[z]=o[z].float()
+        if o.hidden_states is not None: o["hidden_states"]=tuple(h.float() for h in o.hidden_states[-1:])
+        return o
+    _tf.forward=_bf
+import gc,ctypes; gc.collect(); ctypes.CDLL("libc.so.6").malloc_trim(0)
+LIM=[1000]; _inf=m.t3.inference
 def _lim(*a,**k): k["max_new_tokens"]=min(k.get("max_new_tokens") or 1000,LIM[0]); return _inf(*a,**k)
 m.t3.inference=_lim
 G=os.environ.get("GUS","/home/claude/gus")
-N=lambda s:re.sub(r"[^a-z0-9]+","",unicodedata.normalize("NFD",s.lower()).encode("ascii","ignore").decode())
+from num2words import num2words
+def lettres(s): return re.sub(r"\d+",lambda m:" "+num2words(int(m[0]),lang="fr")+" ",s.replace(" h"," heures")) if re.search(r"\d",s) else s
+N0=lambda s:re.sub(r"[^a-z0-9]+","",unicodedata.normalize("NFD",s.lower()).encode("ascii","ignore").decode())
+N=lambda s:N0(lettres(s))
 def ecoute(x):
     s,_=W.transcribe(librosa.resample(x.astype('f4'),orig_sr=SR,target_sr=16000),language="fr",word_timestamps=True); return [w for a in s for w in a.words]
 def rogne(x):
