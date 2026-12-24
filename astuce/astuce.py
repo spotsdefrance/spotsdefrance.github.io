@@ -37,7 +37,7 @@ def entete(c,E):
         if len(L)<=2 and max(c.text_extents(q)[4] for q in L)<=920: break
         size-=4
     y=300-(len(L)-1)*size*.55+size*.35; c.set_line_join(1)
-    for q in L: c.move_to(CX-c.text_extents(q)[4]/2,y); c.text_path(q); c.set_source_rgb(.06,.06,.08); c.fill(); y+=size*1.1
+    for q in L: c.move_to(CX-c.text_extents(q)[4]/2,y); c.text_path(q); c.set_source_rgb(*((1,1,1) if sum(E.tint)<1.3 else (.06,.06,.08))); c.fill(); y+=size*1.1
 def image_h(E,t,s):
     """plein écran : fond teinté, titre, dessin de l'astuce (1080x930 dans une carte), sous-titres dessous"""
     c=K.Context(s); c.identity_matrix(); c.reset_clip(); r=E.tint; c.set_source_rgb(*[v*.86 for v in r]); c.paint(); entete(c,E); k=1000/W
