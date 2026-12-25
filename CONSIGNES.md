@@ -14,6 +14,11 @@ Branche de travail de la chaîne YouTube @Gusetsachaussette (id UCIC3TkDZe5_-bTB
 - `kit/` : dessin, voix, musique et publication (`poster.js`) de Gus. `astuce/` : la chaîne d'astuces « Ah ouais, pas bête ».
 - `voix/NN.wav` et `kit/eps.json` : voix déjà faites (champ `mots` = nouvelle voix ; sans ce champ, c'est l'ancienne voix, refusée par Eliott).
 
+## DEMANDES DU 25/12 (elles remplacent les règles contraires plus bas)
+- **Intrigue à la fin de chaque nouvelle vidéo, sur les deux chaînes** : 3 à 5 s qui donnent envie de voir la suivante (question sans réponse, détail étrange, danger coupé), jamais une simple annonce, puis « La suite sur mon compte ». La vidéo suivante y répond dès le début.
+- « Mission trésor » (33, 34, 35) est FAITE, à envoyer après la 32. Ne pas la refaire. Les nouveaux épisodes de Gus commencent au 36.
+- Eliott n'a pas son PC du 27/12 au soir au 03/01 : les deux chaînes doivent être programmées jusqu'au 03/01 à 20 h avant. Astuces : 2 par jour (12 h et 20 h) du 28/12 au 03/01, puis retour à 3.
+
 ## SAISON « Gus grandit » (décidée par Eliott le 24/12) : lire en premier
 Gus n'est plus un bonhomme bâton : c'est un vrai personnage dessiné (`perso()` dans moteur.py) qui grandit à chaque épisode, de 6 à 70 ans. Il garde une seule chaussette orange. L'ORDRE DE PUBLICATION EST CELUI DE file.json (12, 18, 17, 16, 28, 19, 13, 29, 25, 24, 26, 23, 14, 22, 20, 21, 27, 15, 30, 31, 32), pas l'ordre des numéros : ne jamais publier un âge avant le précédent.
 - Les 21 textes sont déjà écrits dans `kit/scen.json` et les 21 scènes sont dessinées et vérifiées. Il reste pour chacun : la voix (`voix2.py scen.json n…`, en arrière-plan, garder l'ordre de file.json), une planche rapide, le rendu (`moteur.py n`), l'ajout dans videos/.
