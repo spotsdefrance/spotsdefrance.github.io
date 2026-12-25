@@ -47,14 +47,16 @@ mkdir -p cache voix out teas final
 ## Règles de la série
 Gus : bonhomme bâton, une seule chaussette orange au pied droit, reste au centre, le décor bouge. Il ne parle pas (bulles des autres et du décor possibles). Une chaussette orange cachée dans chaque décor. Chute drôle après la leçon. Chaque épisode a une vraie idée et un décor différents : jamais deux fois la même leçon ni une vidéo de remplissage. Aucun personnage, marque, musique ou texte connu. Les 32 premiers épisodes n'ont pas d'aperçu (choix d'Eliott) ; tous les suivants en ont un.
 
-## Où on en est (24/12, 7 h)
-- Saison « Gus grandit » : les 21 épisodes sont FINIS et contrôlés, plus le 11. Il ne reste qu'à les publier dans l'ordre de file.json (le 11 d'abord), selon le champ `sortie`. Ensuite : préparer la nouvelle saison (nouveau héros).
-- Astuces : 1 à 10 publiées le 24/12 entre 3 h 55 et 5 h 10, la 11 est prête et finit sur l'aperçu « le bout du scotch, tu ne le chercheras plus jamais » : la 12 doit donc parler du scotch (replier le bout). Les 24 h glissantes se libèrent à partir de 5 h 10.
-- Vues : à 4 h, les 3 premiers Gus (publiés en premier) avaient environ 1 000 vues chacun, les 7 suivants 0 à 2 : YouTube ne pousse pas tout un lot d'un coup, trop tôt pour juger les sujets.
+## Où on en est (25/12, 6 h)
+- Gus : 11, 12, 18, 17, 16, 28, 19, 13, 29, 25 PROGRAMMÉS (dernier : 28/12 12 h), envoyés le 25/12 vers 4 h. Restent 11 épisodes prêts, à envoyer dans l'ordre de file.json dès le 26/12 après 4 h (24 h glissantes). Nouvelle saison pas commencée : la réserve de 21 était pleine.
+- Astuces : 11 programmée (25/12 12 h). 12 à 26 FINIES et contrôlées, pas encore envoyées : le PC s'est éteint vers 4 h 57 avant la fin des 24 h glissantes. Décaler les `sortie` à partir du prochain créneau libre, puis en envoyer 10. La 26 finit sur « le trou au bout du manche de ta casserole » : la 27 doit en parler (y glisser sa cuillère).
+- ORDRE CONSEILLÉ LA NUIT : le PC peut s'éteindre à tout moment. Envoyer d'abord tout ce qui est prêt et permis, fabriquer ensuite.
+- Vues au 25/12 : Gus 1, 2, 3 = 1 128, 1 077, 951 ; les 7 autres 0 à 2. Astuces : la 1 (flèche de la jauge) = 413, les 9 autres 0 à 2. Seules les premières vidéos de chaque lot ont été montrées par YouTube : c'est l'effet de lot, pas le sujet. À juger avec les sorties espacées.
 - Studio garde parfois l'ancienne chaîne même après le changement : passer deux fois par « Changer de compte » (adresse channel_switcher?next=…) jusqu'à voir le bon id.
 
 ## Constats techniques (24/12)
 - Changer de chaîne, méthode la plus sûre : ouvrir l'adresse Studio de la chaîne voulue ; si « Petit problème… », cliquer sur « Changer de compte », puis sur la chaîne dans la liste : Studio s'ouvre directement au bon endroit. Vérifier l'id dans l'adresse.
+- `poster.js` (25/12) : coller depuis le TABLEAU DE BORD et ne plus recharger la page ; `suite(a, b)` valide a et prépare b (environ 30 s par vidéo). Le vrai clic se fait entre les deux, à `etat[n].clic`. Les appels groupés sont coupés à 50 s : un seul `suite` par appel.
 - `poster.js` reprend une fiche restée ouverte et attend plus longtemps (la page est lente quand le panneau est masqué). L'erreur « délai dépassé : confirmation » peut arriver alors que la vidéo est bien publiée : vérifier dans Contenus avant de recommencer.
 - Mémoire : la voix prend 5,5 Go sur 8. Ne lancer qu'un rendu à la fois à côté. Si le noyau tue la voix, la relancer sur les numéros manquants. Compter 5 à 7 min de calcul par vidéo (voix en bfloat16).
 - Astuces : `apercu.py n` montre les dessins AVANT d'avoir la voix (écrire et vérifier les scènes pendant que la voix se calcule). Outils communs dans `astuces_scenes.py` : `mt(E,phrase,mot)` = instant d'un mot, `app` = apparition, `bandeau`, `doigt`, `coche`, `croix`, `fl` = flèche, `suite` = aperçu de la prochaine.
@@ -62,6 +64,7 @@ Gus : bonhomme bâton, une seule chaussette orange au pied droit, reste au centr
 ## Chaîne « Ah ouais, pas bête » (dossier `astuce/`)
 **Changé par Eliott le 24/12 : plus AUCUNE vidéo satisfaisante en bas, et plus l'ancienne voix (voix2.py), qu'il trouve horrible.** L'astuce prend tout l'écran : titre court en haut, dessin animé 1080x930 dans une carte (`astuces_scenes.py`, fonction `hN`), sous-titres dessous. Titre court = champ `titre` de a.json.
 - Voix : `voix3.py` (Qwen3-TTS, licence Apache 2.0), voix de référence `kit/voix_pote.wav` + `.txt` (voix inventée par description, personne de réel). Eliott n'a pas encore confirmé son choix entre A (voix_pote), B (homme posé) et C (femme) : garder A tant que rien d'autre n'est écrit ici. Ne plus jamais publier une astuce faite avec voix2.py.
+- Lancer les voix avec `bash voix_lot.sh 27 28 …` (une vidéo par processus). Dans un seul processus, la mémoire grossit et chaque voix passe de 3 min 30 à plus de 12 min. Si Hugging Face répond 429, attendre 90 s et réessayer avec `snapshot_download(…, max_workers=1)`. Le rendu prend environ 20 s.
 - Installer : `python3 -m venv --system-site-packages qw && . qw/bin/activate && pip install qwen-tts faster-whisper librosa` (venv séparé de celui de Gus). « sox not found » est sans conséquence. Environ 5 Go de mémoire, 4 à 5 min par astuce : ne jamais lancer en même temps que voix2.py.
 - `REF=voix_pote GUS=<dossier astuce> python -u voix3.py a.json n` (dans un dossier qui contient voix_pote.wav et .txt), puis hors du venv `KIT=<dossier kit> python3 astuce.py p n` (planche à regarder) et `python3 astuce.py n`.
 - Textes : écrire comme on parle à un pote, phrases qui s'enchaînent, peu de points d'exclamation (une intonation forcée sonne faux).
