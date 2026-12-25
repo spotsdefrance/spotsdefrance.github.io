@@ -42,6 +42,7 @@ class D:
         c=s.c; c.select_font_face(font,K.FONT_SLANT_NORMAL,K.FONT_WEIGHT_BOLD if bold else K.FONT_WEIGHT_NORMAL); c.set_font_size(size)
         e=c.text_extents(txt); c.move_to(x-e[4]/2,y); c.set_source_rgb(*(col or s.ink)); c.show_text(txt); c.new_path()
     def at(s,x,y,fn,k=1,flip=1,rot=0,*a,**q):
+        if k<=0: return
         if -900-s.m<x<W+900+s.m and -1500-s.m<y<H+1500+s.m:
             k=max(k,.004); c=s.c; c.save(); c.translate(x,y); c.rotate(rot); c.scale(k*flip,k); lw=s.lw; s.lw=lw/max(k,.25)**.6; fn(s,*a,**q); s.lw=lw; c.restore()
     def wx(s,X,par=1): return CX+(X-s.cam)*par

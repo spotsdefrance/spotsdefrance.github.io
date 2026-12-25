@@ -140,5 +140,215 @@
    "Un saladier, ça marche aussi. Teste, et garde le meilleur.",
    "La prochaine fois : le bout du scotch, tu ne le chercheras plus jamais."
   ]
+ },
+ "12": {
+  "titre": "Le bout du scotch",
+  "lecon": "",
+  "phrases": [
+   "Le bout du scotch, tu le cherches encore avec l'ongle, toi ?",
+   "Tu tournes, tu tournes, tu grattes, et tu t'énerves.",
+   "Alors la prochaine fois que tu coupes un morceau, fais juste un truc.",
+   "Tu replies le bout sur lui-même, un petit centimètre.",
+   "Ça fait une languette qui ne colle pas.",
+   "Et la fois d'après, tu l'attrapes direct, sans chercher.",
+   "Pas envie de plier ? Colle un trombone au bout, ça marche pareil.",
+   "La prochaine fois : pourquoi tes lacets se défont tout le temps."
+  ]
+ },
+ "13": {
+  "titre": "Le lacet qui tient",
+  "lecon": "",
+  "phrases": [
+   "Tes lacets se défont tout le temps ? C'est pas la faute de tes lacets.",
+   "Regarde ta boucle, une fois la chaussure nouée.",
+   "Si elle se met dans la longueur du pied, ton nœud est à l'envers.",
+   "Celui-là, il se desserre à chaque pas.",
+   "Refais-le, mais au moment de la boucle, passe le lacet dans l'autre sens.",
+   "Là, regarde, la boucle se pose bien en travers.",
+   "C'est le même geste, et ça tient beaucoup mieux.",
+   "La prochaine fois : un œuf dur ou un œuf cru, sans le casser."
+  ]
+ },
+ "14": {
+  "titre": "Œuf cru ou œuf dur ?",
+  "lecon": "",
+  "phrases": [
+   "Il y a un œuf dur dans ton frigo, mais lequel ? Ils sont tous pareils.",
+   "Pose-le sur la table, et fais-le tourner comme une toupie.",
+   "S'il tourne vite et bien droit, il est dur.",
+   "S'il tourne mal et qu'il tremble, il est cru.",
+   "Normal, à l'intérieur, c'est liquide, et ça freine tout.",
+   "Pour être sûr, arrête-le avec un doigt, et lâche-le tout de suite.",
+   "S'il repart tout seul, c'est un œuf cru.",
+   "La prochaine fois : le calcul que tout le monde rate pendant les soldes."
+  ]
+ },
+ "15": {
+  "titre": "Le pourcentage à l'envers",
+  "lecon": "",
+  "phrases": [
+   "Huit pour cent de cinquante, là, de tête, tu dirais combien ?",
+   "Pas facile, hein. Alors retourne le calcul.",
+   "Cinquante pour cent de huit, ça, tu sais faire.",
+   "C'est la moitié de huit, donc quatre.",
+   "Et huit pour cent de cinquante, c'est quatre aussi !",
+   "Ça marche à tous les coups, parce que c'est la même multiplication.",
+   "Allez, à toi : seize pour cent de vingt-cinq. Dis-le en commentaire.",
+   "La prochaine fois : tu ouvres ta banane du mauvais côté."
+  ]
+ },
+ "16": {
+  "titre": "La banane à l'envers",
+  "lecon": "",
+  "phrases": [
+   "Ta banane, tu l'ouvres par la queue, comme tout le monde ?",
+   "Et une fois sur deux, elle résiste, et le bout finit en purée.",
+   "Retourne-la.",
+   "De l'autre côté, il y a un petit bout noir.",
+   "Tu le pinces entre deux doigts, et la peau se fend toute seule.",
+   "Tu tires de chaque côté, et c'est ouvert, sans rien écraser.",
+   "Et en plus, la queue te sert de poignée.",
+   "La prochaine fois : le bout de ton mètre bouge, et c'est fait exprès."
+  ]
+ },
+ "17": {
+  "titre": "Le mètre qui bouge",
+  "lecon": "",
+  "phrases": [
+   "Le petit crochet au bout de ton mètre, il bouge. Tu crois qu'il est cassé ?",
+   "Eh ben non, c'est fait exprès.",
+   "Quand tu l'accroches au bord d'une planche, il avance un tout petit peu.",
+   "Et quand tu le pousses contre un mur, il recule.",
+   "Il bouge pile de sa propre épaisseur, à peu près un millimètre.",
+   "Comme ça, le zéro est toujours au bon endroit, dans les deux cas.",
+   "Donc surtout, ne le bloque pas, et ne le recolle pas !",
+   "La prochaine fois : peindre sans avoir un pot qui dégouline."
+  ]
+ },
+ "18": {
+  "titre": "Le pot qui ne coule plus",
+  "lecon": "",
+  "phrases": [
+   "Quand tu peins, tu essuies ton pinceau sur le bord du pot ?",
+   "Du coup, ça coule partout, et le couvercle reste collé.",
+   "Prends un gros élastique.",
+   "Tu le passes autour du pot, bien au milieu de l'ouverture.",
+   "Tu trempes ton pinceau, et tu l'essuies sur l'élastique.",
+   "La peinture en trop retombe directement dans le pot.",
+   "Le bord reste propre, et le couvercle se referme sans forcer.",
+   "La prochaine fois : le petit pot de sauce qui cache un secret."
+  ]
+ },
+ "19": {
+  "titre": "Le pot de sauce",
+  "lecon": "",
+  "phrases": [
+   "Tu vois les petits pots en papier, pour la sauce, au restaurant ?",
+   "Ils sont tout petits, alors tu en prends trois.",
+   "Regarde bien les côtés : ils sont pliés.",
+   "Attrape le bord, et tire doucement, tout autour.",
+   "Les plis s'ouvrent, et ton pot devient une petite assiette.",
+   "Il y a plus de place, et tu trempes ta frite sans te battre.",
+   "Un seul pot, et tout le monde se sert.",
+   "La prochaine fois : ton ordinateur retient tout ce que tu copies."
+  ]
+ },
+ "20": {
+  "titre": "Le copier-coller magique",
+  "lecon": "",
+  "phrases": [
+   "Tu copies un truc, puis un autre, et le premier est perdu ?",
+   "Pas forcément. Sur Windows, ne fais pas Contrôle V.",
+   "Fais la touche Windows, et V.",
+   "La première fois, il te demande d'activer l'historique. Dis oui.",
+   "Et maintenant, tout ce que tu copies s'affiche dans une liste.",
+   "Tu cliques sur celui que tu veux, et il se colle.",
+   "Par contre, n'y copie pas tes mots de passe, hein.",
+   "La prochaine fois : le petit trou sous ton cadenas, il sert à quelque chose."
+  ]
+ },
+ "21": {
+  "titre": "Le trou du cadenas",
+  "lecon": "",
+  "phrases": [
+   "Sous ton cadenas, à côté de la serrure, il y a un tout petit trou. Tu l'avais vu ?",
+   "Il est pas là pour faire joli.",
+   "Dehors, quand il pleut, l'eau rentre dans le cadenas.",
+   "Et si elle reste dedans, il rouille, et il se bloque.",
+   "Avec le trou, l'eau ressort par en bas.",
+   "Et ta clé tourne mal ? Mets une goutte d'huile dans ce trou.",
+   "Tu tournes la clé deux ou trois fois, et ça repart.",
+   "La prochaine fois : une table bancale, réparée sans rien glisser dessous."
+  ]
+ },
+ "22": {
+  "titre": "La table bancale",
+  "lecon": "",
+  "phrases": [
+   "En terrasse, ta table bouge, et tu plies une serviette pour la caler ?",
+   "Laisse la serviette tranquille.",
+   "Si le sol est bosselé, fais juste tourner la table.",
+   "Doucement, sur place, un quart de tour maximum.",
+   "À un moment, les quatre pieds touchent le sol, et elle ne bouge plus.",
+   "Et c'est pas de la chance, des mathématiciens l'ont démontré !",
+   "Par contre, si c'est un pied qui est trop court, là, ça ne marche pas.",
+   "La prochaine fois : l'orage, il est loin ou pas ?"
+  ]
+ },
+ "23": {
+  "titre": "L'orage est à combien ?",
+  "lecon": "",
+  "phrases": [
+   "Tu vois un éclair, et tu te demandes si l'orage est loin ?",
+   "Dès que tu vois la lumière, compte les secondes.",
+   "Un, deux, trois, quatre, cinq, six, et là, boum !",
+   "Maintenant, divise par trois : six secondes, ça fait deux kilomètres.",
+   "La lumière arrive tout de suite, mais le son met trois secondes par kilomètre.",
+   "Si tu comptes de moins en moins, c'est qu'il se rapproche.",
+   "Et si tu l'entends, il est déjà assez près, donc rentre te mettre à l'abri.",
+   "La prochaine fois : remplir un sachet sans en mettre partout."
+  ]
+ },
+ "24": {
+  "titre": "Le sachet qui tient debout",
+  "lecon": "",
+  "phrases": [
+   "Tu veux verser de la soupe dans un sachet, et il s'écroule ?",
+   "Il te faut trois mains, et t'en as que deux.",
+   "Alors prends un grand verre.",
+   "Tu mets le sachet dedans, et tu rabats les bords par-dessus.",
+   "Comme une poubelle, en fait.",
+   "Là, il reste ouvert tout seul, et tu verses tranquille.",
+   "Tu remontes les bords, tu fermes, et ton verre est resté propre.",
+   "La prochaine fois : savoir quand le soleil se couche, avec ta main."
+  ]
+ },
+ "25": {
+  "titre": "L'heure du coucher de soleil",
+  "lecon": "",
+  "phrases": [
+   "Tu es dehors, et tu veux savoir dans combien de temps il fera nuit ?",
+   "Tends le bras devant toi, la main à plat.",
+   "Pose ton petit doigt sur l'horizon, et compte les doigts jusqu'au soleil.",
+   "Un doigt, c'est à peu près un quart d'heure.",
+   "Donc quatre doigts, il te reste environ une heure.",
+   "Deux mains, l'une sur l'autre ? Deux heures.",
+   "C'est pas une montre, hein, et surtout, ne fixe pas le soleil.",
+   "La prochaine fois : ouvrir ton porte-clés sans te casser un ongle."
+  ]
+ },
+ "26": {
+  "titre": "Le porte-clés sans douleur",
+  "lecon": "",
+  "phrases": [
+   "Mettre une clé sur cet anneau, c'est la bagarre, et ton ongle le sait.",
+   "Regarde plutôt dans tes affaires de bureau.",
+   "Tu vois la petite pince pour enlever les agrafes ?",
+   "Glisse ses dents entre les deux tours de l'anneau.",
+   "Tu serres un peu, et l'anneau s'écarte tout seul.",
+   "Tu passes ta clé dans l'ouverture, et tu la fais tourner.",
+   "Terminé, et tes ongles sont encore là.",
+   "La prochaine fois : le trou au bout du manche de ta casserole."
+  ]
  }
 }
