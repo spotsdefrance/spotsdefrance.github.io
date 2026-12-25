@@ -1,12 +1,12 @@
-// À exécuter dans l'onglet studio.youtube.com/channel/UCIC3TkDZe5_-bTB8pHOJTew (tableau de bord), en COLLANT ce code dans l'outil JavaScript du navigateur (la page refuse eval), puis pour chaque vidéo : 1) window.preparer(n) et attendre etat[n].etape = 'CLIQUER LE JOUR' ; 2) VRAI clic (outil computer) sur le jour, à etat[n].clic multiplié par (largeur du repère de capture / etat[n].fenetre[0]) : un clic simulé en JavaScript ne marche pas ; vérifier d'un coup d'œil ; 3) window.valider(n), qui met l'heure, contrôle tout et programme.
-const S = ms => new Promise(r => setTimeout(r, ms));
-const q = s => document.querySelector(s);
-const jusqua = async (f, ms, nom) => { const t = Date.now(); while (Date.now() - t < ms) { const v = f(); if (v) return v; await S(400); } throw new Error('délai dépassé : ' + nom); };
-const base = 'https://raw.githubusercontent.com/spotsdefrance/spotsdefrance.github.io/gus/';
-const FIN = 'ytcp-video-share-dialog,ytcp-uploads-still-processing-dialog';
-const fermer = async () => { const c = [...document.querySelectorAll(FIN)].flatMap(d => [...d.querySelectorAll('#close-button,#close-icon-button')]).find(x => x.offsetParent); if (c) { c.click(); await S(1800); } };
-const vis = s => [...document.querySelectorAll(s)].find(b => b.offsetParent);
-const MOIS = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'];
+// À exécuter dans l'onglet studio.youtube.com/channel/UCIC3TkDZe5_-bTB8pHOJTew (tableau de bord), en COLLANT ce code dans l'outil JavaScript du navigateur (la page refuse eval), puis pour chaque vidéo : 1) window.preparer(n) et attendre etat[n].etape = 'CLIQUER LE JOUR' ; 2) VRAI clic (outil computer) sur le jour, à etat[n].clic (déjà dans le repère de capture 1211x908 ; vérifier ce repère) : un clic simulé en JavaScript ne marche pas ; vérifier d'un coup d'œil ; 3) window.valider(n), qui met l'heure, contrôle tout et programme.
+window.S = ms => new Promise(r => setTimeout(r, ms));
+window.q = s => document.querySelector(s);
+window.jusqua = async (f, ms, nom) => { const t = Date.now(); while (Date.now() - t < ms) { const v = f(); if (v) return v; await S(400); } throw new Error('délai dépassé : ' + nom); };
+window.base = 'https://raw.githubusercontent.com/spotsdefrance/spotsdefrance.github.io/gus/';
+window.FIN = 'ytcp-video-share-dialog,ytcp-uploads-still-processing-dialog';
+window.fermer = async () => { const c = [...document.querySelectorAll(FIN)].flatMap(d => [...d.querySelectorAll('#close-button,#close-icon-button')]).find(x => x.offsetParent); if (c) { c.click(); await S(1800); } };
+window.vis = s => [...document.querySelectorAll(s)].find(b => b.offsetParent);
+window.MOIS = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'];
 window.etat = window.etat || {};
 window.preparer = async n => {
   const e = window.etat[n] = { etape: 'début' };
@@ -38,10 +38,10 @@ window.preparer = async n => {
     if (new Date(jour + 'T' + heure) < new Date(Date.now() + 1800000)) throw new Error('date de sortie passée ou trop proche : ' + v.sortie);
     (await jusqua(() => vis('#second-container-expand-button'), 15000, 'bloc Programmer')).click(); await S(1500);
     (await jusqua(() => vis('#datepicker-trigger'), 10000, 'choix de la date')).click(); await S(1500);
-    const mo = [...document.querySelectorAll('ytcp-date-picker .calendar-month')].find(x => { const l = x.textContent.trim().toLowerCase(); return l.startsWith(MOIS[M - 1]) && l.slice(0, 14).includes(String(A)); });
-    const d = mo && [...mo.querySelectorAll('.calendar-day')].find(x => x.textContent.trim() === String(J)); if (!d) throw new Error('jour introuvable');
+    const jr = () => { const mo = [...document.querySelectorAll('ytcp-date-picker .calendar-month')].find(x => { const l = x.textContent.trim().toLowerCase(); return l.startsWith(MOIS[M - 1]) && l.slice(0, 14).includes(String(A)); }); return mo && [...mo.querySelectorAll('.calendar-day')].find(x => x.textContent.trim() === String(J)); };
+    const d = await jusqua(jr, 15000, 'jour introuvable');
     d.scrollIntoView({ block: 'center' }); await S(700); const r = d.getBoundingClientRect();
-    Object.assign(e, { etape: 'CLIQUER LE JOUR', sortie: v.sortie, heure, attendu: J + ' ' + MOIS[M - 1], annee: A, titre: v.titre, clic: [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)], fenetre: [innerWidth, innerHeight] });
+    Object.assign(e, { etape: 'CLIQUER LE JOUR', sortie: v.sortie, heure, attendu: J + ' ' + MOIS[M - 1], annee: A, titre: v.titre, clic: [Math.round((r.x + r.width / 2) * 1211 / innerWidth), Math.round((r.y + r.height / 2) * 1211 / innerWidth)], fenetre: [innerWidth, innerHeight] });
   } catch (x) { e.erreur = String(x); }
   return e;
 };
@@ -60,4 +60,6 @@ window.valider = async n => {
   } catch (x) { e.erreur = String(x); }
   return e;
 };
+// enchaîner : valide a puis prépare b (moins de 50 s par appel)
+window.suite = async (a, b) => { const x = await valider(a); if (x.erreur) return x; window.pr = b ? preparer(b) : null; const y = b && await Promise.race([pr, S(24000)]); return [x.etape, x.sortie, x.lien, y && [y.etape, y.sortie, y.clic, y.erreur]]; };
 'prêt'
