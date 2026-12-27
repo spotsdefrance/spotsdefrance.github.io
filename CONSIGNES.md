@@ -1,5 +1,12 @@
 # Atelier de « Gus et sa chaussette »
 
+## ÉTAT AU 27/12, 16 h : lire en premier
+- Gus : programmé jusqu'au 02/01 à 12 h (9 envois le 27/12 à 15 h 48, puis limite YouTube atteinte). À envoyer ensuite, dans l'ordre : 30, 31, 32, 33, 34, 35.
+- Astuces : 22 à 26 programmées du 30/12 au 03/01 à 17 h. La 21 est à refaire (essai en vraie 3D, texte réécrit, voix `fabien`). Le créneau du 29/12 est libre.
+- Découvertes Insolites : 9 films programmés du 27/12 au 03/01 (`drone.json`).
+- Eliott trouve le fond bon mais la forme mauvaise, et les phrases « pas du tout françaises ». NE PLUS FABRIQUER de vidéo dans l'ancien style : attendre qu'il valide l'essai.
+- Vues : espacer les sorties marche (chaque Gus isolé fait 700 à 1 250 vues, contre 3 à 6 en lot). Les astuces restent entre 0 et 4 : c'est le format qui ne prend pas.
+
 ## RYTHME ET PROGRAMMATION (validé par Eliott le 24/12) : lire en premier
 - 3 sorties par jour et par chaîne, à **12:00, 17:00 et 20:00** (heure de Paris), PROGRAMMÉES à l'avance dans YouTube : son PC est souvent éteint, et YouTube publie alors tout seul.
 - Chaque vidéo a un champ `sortie` ("AAAA-MM-JJ HH:MM") dans file.json. Nouvelle vidéo : prendre le premier créneau libre après la dernière sortie prévue. Si un créneau est passé sans envoi (PC éteint), décaler toutes les vidéos pas encore envoyées, dans l'ordre, à partir du prochain créneau à plus de 2 h.
