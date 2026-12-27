@@ -6,7 +6,7 @@ def sus(z0,z1,f,dk=.45):
 def suite(f):
     """dernier plan : image figée dans le noir, « La suite sur mon compte »"""
     def g(c,u,d,t):
-        c.save(); z=1.06+.05*u; c.translate(540,960); c.scale(z,z); c.translate(-540,-960); f(c,99,100,t); c.restore(); q=ez(u/.35); teinte(c,(1-.72*q,1-.72*q,1-.66*q)); c.save(); e=1+.03*sin(t*6); c.translate(540,1190); c.scale(e,e); box(c,-390,-92,780,170,hx("E0602A"),85,q); txt(c,"La suite sur mon compte",0,20,62,(1,1,1),a=q); c.restore()
+        c.save(); z=1.06+.05*u; c.translate(540,960); c.scale(z,z); c.translate(-540,-960); f(c,99,100,t); c.restore(); q=ez(u/.35); teinte(c,(1-.72*q,1-.72*q,1-.66*q)); c.save(); e=1+.03*sin(t*6); c.translate(540,1190); c.scale(e,e); box(c,-450,-92,900,170,hx("E0602A"),85,q); txt(c,"La suite sur mon compte",0,20,62,(1,1,1),a=q); c.restore()
     return g
 def creux(a): MUS['creux'].append((a,DUR+2,.012)); AMB.append(('drone',a,DUR+1,1)); AMB.append(('coeur',a+.6,DUR,1))
 def page(L,tit=None,rat=''):
