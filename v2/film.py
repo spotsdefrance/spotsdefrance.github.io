@@ -32,7 +32,7 @@ def sous(c,t):
     cur=None
     for g in G:
         if g[0][1]-.06<=t: cur=g
-    if not cur or t>cur[-1][2]+.4: return
+    if not cur or t>cur[-1][2]+.4 or t>=PL[-2][0]: return   # dernier plan : la phrase est déjà dans la pastille
     c.select_font_face("Poppins",0,1); size=78; c.set_font_size(size); ws=[c.text_extents(w)[4] for w,_,_ in cur]; tot=sum(ws)+20*(len(ws)-1)
     if tot>940: size*=940/tot; c.set_font_size(size); ws=[c.text_extents(w)[4] for w,_,_ in cur]; tot=sum(ws)+20*(len(ws)-1)
     x=540-tot/2; c.set_line_join(1)

@@ -4,9 +4,9 @@ def sus(z0,z1,f,dk=.45):
         c.save(); k=ez(u/d); c.translate(540,960); c.scale(z0+(z1-z0)*k,z0+(z1-z0)*k); c.translate(-540,-960); f(c,u,d,t); c.restore(); teinte(c,(1-dk*k,1-dk*k,1-dk*.7*k))
     return g
 def suite(f):
-    """dernier plan : image figée dans le noir, « La suite sur ma chaîne »"""
+    """dernier plan : image figée dans le noir, « La suite sur mon compte »"""
     def g(c,u,d,t):
-        c.save(); z=1.06+.05*u; c.translate(540,960); c.scale(z,z); c.translate(-540,-960); f(c,99,100,t); c.restore(); q=ez(u/.35); teinte(c,(1-.72*q,1-.72*q,1-.66*q)); c.save(); e=1+.03*sin(t*6); c.translate(540,1190); c.scale(e,e); box(c,-390,-92,780,170,hx("E0602A"),85,q); txt(c,"La suite sur ma chaîne",0,20,62,(1,1,1),a=q); c.restore()
+        c.save(); z=1.06+.05*u; c.translate(540,960); c.scale(z,z); c.translate(-540,-960); f(c,99,100,t); c.restore(); q=ez(u/.35); teinte(c,(1-.72*q,1-.72*q,1-.66*q)); c.save(); e=1+.03*sin(t*6); c.translate(540,1190); c.scale(e,e); box(c,-390,-92,780,170,hx("E0602A"),85,q); txt(c,"La suite sur mon compte",0,20,62,(1,1,1),a=q); c.restore()
     return g
 def creux(a): MUS['creux'].append((a,DUR+2,.012)); AMB.append(('drone',a,DUR+1,1)); AMB.append(('coeur',a+.6,DUR,1))
 def page(L,tit=None,rat=''):
@@ -214,3 +214,75 @@ def s42():
     def mot(c,u,d,t):
         cam(c,1); gv(c,-200,2200,[(0,hx('4A3430')),(1,hx('2A1C1E'))]); c.save(); c.translate(540,860); c.rotate(.02); box(c,-410,-470,820,940,hx('F4ECDC'),8); ecrit(c,['S\'il revient te chercher,'],-190,62,hx('A83E3A'),(u-(mt(10,'revient')-T(10)))/1.0); ecrit(c,['ne lui pose','qu\'une seule question.'],0,70,hx('3B3150'),(u-(mt(10,'pose')-T(10)))/1.3,100); c.restore(); f_=.8+.2*sin(t*9)*sin(t*5.3); teinte(c,(.80,.70,.68)); glow(c,540,700,760,(1,.66,.3),.3*f_)
     return [(0,pg),(T(2)-.1,b),(T(3)-.1,cc),(T(4)-.1,g(GUSV,'o',.8,'p',(.3,0),-1)),(mt(4,"elle")-.15,g(DAME,'^',.6,'p',(-.3,0),1)),(T(5)-.1,four),(T(6)-.1,g(DAME,'L',1.4,'t',(.1,.3),1,("4A3038","A8684A"),0,(1,lambda c:pain(c,0,8,.7,0)),(60,-250))),(T(7)-.1,trois),(T(8)-.1,h),(T(9)-.1,sus(1,1.08,j,.15)),(T(10)-.1,sus(1,1.12,mot,.25)),(T(11)-.1,suite(mot))]
+def gp(p,eyes,brow,m,look,cote=1,fd=("151C44","4B5596"),sn=1,obj=None,hl=(-60,-150),hr=(60,-150),sc=2.3,y=2160):
+    def f(c,u,d,t):
+        cam(c,1+.08*u/d); flou(c,t,hx(fd[0]),hx(fd[1])); sn and neige(c,t,50,120,(4,9),.8); fig(c,540,y,sc,p,hl,hr,tilt=.03*sin(t*1.6),eyes=eyes,brow=brow,mouth=m,look=look,t=t,obj=obj); glow(c,540+460*cote,800,850,(1,.66,.32),.4)
+    return f
+FO=("4A3038","A8684A")
+def s43():
+    def nuit(c,g=.5): teinte(c,(.60,.64,.92)); glow(c,820,900,640,(1,.72,.34),g)
+    def a(c,u,d,t): cam(c,1.02+.12*ez(u/d),540,1100); quai(c,t); ferme(c); x=-100+470*ez(u/(d*.7)); fig(c,x,1660,1.08,GUSV,(-90,-170),(90,-170),eyes='o' if u<d*.6 else 'O',brow=.5,mouth='m',look=(.7,-.2),t=t,pas=t*7 if u<d*.65 else None); neige(c,t,90,140); nuit(c,.3)
+    def b(c,u,d,t): cam(c,1.05+.08*u/d,540,1130); quai(c,t); ferme(c); fig(c,300,1660,1.08,GUSV,(-90,-170),(90,-170),eyes='O' if t>mt(2,"aucun") else 'o',brow=.8,mouth='m',look=(.8,0),t=t); fig(c,800,1660,1.05,{**GARS,'chev':hx("4A3A30"),'haut':hx("6A5A86"),'ech':hx("D9A24A"),'manteau':1},(-120,-260-14*sin(t*5)),(90,-170),eyes='o',brow=.4,mouth='p',look=(-.7,0),t=t); neige(c,t,90,140); nuit(c,.35)
+    def cc(c,u,d,t): cam(c,1.35-.25*ez(u/d),560,1230); quai(c,t); ferme(c); banq(c,560,1590); fig(c,560,1610,1.02,VIEUX,(-40,-190),(40,-190),assis=1,eyes='s',brow=.5,mouth='m',look=(0,.2),t=t); neige(c,t,100,140); nuit(c,.6)
+    def q(c,u,d,t):
+        gp(GUSV,'O',.7,'o' if u%1<.5 else 'm',(.3*sin(u*2),-.2),-1)(c,u,d,t)
+        for i in range(9): z=ez((u-.15*i)/.3); txt(c,"?",150+rn(i,1)*780,330+rn(i,2)*560-20*sin(t+i),(70+70*rn(i,3))*max(.05,z),hx("FFE3A0"),a=.85*z)
+    def mains(c,u,d,t):
+        z=5*sin(t*40); cam(c,1.25+.12*u/d,540,1330); flou(c,t,hx("151C44"),hx("4B5596")); neige(c,t,60,130,(4,9)); fig(c,540+z*.5,2160,2.3,VIEUX,(-26+z,-236),(26+z,-232),eyes='s',brow=1,mouth='m',look=(0,.7),t=t); b_=(t*.5)%1; [el(c,600+90*b_+40*j,1330-60*b_-30*j,30+50*b_,24+36*b_,(1,1,1),.28*(1-b_)) for j in range(3)]; neige(c,t,16,190,(9,16),.8,3); teinte(c,(.82,.84,1)); glow(c,1000,800,800,(1,.7,.4),.25)
+    def dem(c,u,d,t): cam(c,1.08+.12*ez(u/d),540,1200); quai(c,t); ferme(c); banq(c,680,1590); fig(c,680,1610,1.02,VIEUX,(-40,-190),(40,-190),assis=1,eyes='O',brow=.8,mouth='m',look=(-.7,-.1),t=t); fig(c,300,1660,1.05,GUSV,(-90,-170),(120,-240),eyes='L',brow=1,mouth='p',look=(.8,.1),lean=.05,t=t); neige(c,t,90,130); nuit(c,.55)
+    def part(c,u,d,t): cam(c,1.4-.3*ez(u/d),520,1230); quai(c,t); ferme(c); banq(c,520,1590); fig(c,370,1610,1.0,GUSV,(-70,-190),(75,-225),assis=1,eyes='^',brow=.4,mouth='s',look=(.6,0),t=t,obj=(1,lambda c:pain(c,0,6,.9,2))); fig(c,680,1610,1.0,VIEUX,(-75,-225),(50,-190),assis=1,eyes='^',brow=.6,mouth='s',look=(-.6,0),t=t+1,obj=(0,lambda c:pain(c,0,6,.9,2))); neige(c,t,80,110); teinte(c,(.80,.76,.96)); glow(c,520,1200,860,(1,.68,.32),.65)
+    def mon(c,u,d,t):
+        cam(c,1.0+.12*ez(u/d)); flou(c,t,hx("151C44"),hx("4B5596")); q_=ez((t-mt(9,"montre")+.5)/.6); c.save(); c.translate(540,900+700*(1-q_)); c.rotate(.12*sin(t*2)); montre(c,2.4,t); c.restore(); neige(c,t,60,-90 if t>mt(9,"tournait") else 120,(4,10)); teinte(c,(.90,.86,1)); glow(c,540,880,640,(1,.75,.35),.45)
+    def arr(c,u,d,t): cam(c,1.0+.2*ez(u/d),600,1200); quai(c,t); ferme(c); z=ez(u/d); fig(c,330,1660,1.08,GUSV,(-90,-170),(90,-170),eyes='O',brow=.9,mouth='o',look=(.9,0),t=t); fig(c,640,1660,1.08,VIEUX,(-50,-190),(50,-190),eyes='^',brow=.2,mouth='s',look=(.5,0),t=t); neige(c,t,110,150); teinte(c,(.50,.54,.86)); glow(c,1000,1250,250+800*z,(1,.88,.6),.4+.45*z)
+    AMB[:]=[('vent',0,T(8),1),('train',T(10),DUR,1),('tic',mt(9,"montre")-.2,T(10),1.4)]; FX.extend([(mt(5,"mangé")-.6,'clo'),(mt(9,"montre")-.4,'myst'),(T(10)-.1,'frein')]); MUS.update(creux=[(T(3)-.1,T(4),.05)]); creux(mt(9,"tournait")-.3)
+    return [(0,a),(T(2)-.1,b),(T(3)-.1,cc),(T(4)-.1,q),(T(5)-.1,mains),(mt(5,"demandé")-.3,dem),(T(6)-.1,gp(VIEUX,'L',1.1,'m',(-.2,.2))),(mt(7,"personne")-.15,gp(VIEUX,'L',1.5,'p',(-.3,0),sc=2.55,y=2260)),(T(8)-.1,part),(T(9)-.1,gp(VIEUX,'^',.3,'s',(-.3,0))),(mt(9,"sorti")-.2,mon),(T(10)-.1,sus(1,1.06,arr,.05)),(T(11)-.1,suite(arr))]
+def s44():
+    def mon(c,u,d,t): cam(c,1.0+.18*ez(u/d)); flou(c,t,hx("151C44"),hx("4B5596")); c.save(); c.translate(540,880); c.rotate(.1*sin(t*2)); montre(c,2.7,t*2.2); c.restore(); neige(c,-t*1.4,80,150,(4,10)); teinte(c,(.92,.88,1)); glow(c,540,880,700,(1,.75,.35),.5)
+    def b(c,u,d,t):
+        k=ez((t-mt(2,"disparu")+.5)/.8); l=ez((t-mt(2,"rallumées")+.4)/.4); tr=ez((t-mt(2,"train")+.6)/1.2); cam(c,1.04+.06*u/d,540,1130); quai(c,t); train(c,-700+2150*tr,1470,1,1.0) if tr>0 else None; ferme(c,1-k); [lanterne(c,x,880) for x in(180,900)] if l>.3 else None; fig(c,430,1680,1.08,GUSV,(-90,-170),(90,-170),eyes='O',brow=.7,mouth='o',look=(.8*sin(u*2),-.2),t=t); fig(c,720,1680,1.08,VIEUX,(-50,-190),(50,-190),eyes='^',mouth='s',look=(-.4,0),t=t); neige(c,-t*1.2,90,140); teinte(c,mix((.50,.54,.86),(.90,.82,.92),l)); [glow(c,x,880,560,(1,.72,.34),.5*l) for x in(180,900)]
+    def dev(c,u,d,t):
+        cam(c,1.0+.22*ez(u/d),540,1150); rue(c,t,1,.75); fig(c,330,1680,1.06,GUSV,(-90,-170),(90,-170),eyes='O',brow=.8,mouth='o',look=(.4,-.4),t=t); teinte(c,(1,.86,.66)); glow(c,430,1230,700,(1,.7,.35),.35); c.save(); c.identity_matrix(); q=ez((t-mt(3,"trente")+.2)/.3); box(c,300,300,480,130,hx("20233C"),28,.85*q); txt(c,"30 ans plus tôt",540,386,58,hx("FFE3A0"),a=q); c.restore(); src(c,(1,1,1),max(0,1-u/.5)); c.paint()
+    def int_(c,t,g=1,b=1,hor=0):
+        interieur(c,t,1,horl=7+t*.05); a_=sin(t*6.5); fig(c,420,1530,1.2,GP,(-52+14*a_,-226),(52+14*a_,-226),eyes='^',brow=.2,mouth='s',look=(0,.6),t=t) if g else None; fig(c,800,1500,.86,GOSSE,(-40,-230),(50,-250) if hor<.5 else (92,-402),eyes='s',brow=.4,mouth='t',look=(-.4,-.8) if hor<.5 else (-.6,-.9),tilt=.12,t=t) if b else None; comptoir(c,1290); sh(c,[(290-14*a_,1296),(320,1246+10*a_),(430,1222-8*a_),(550,1246-8*a_),(580+14*a_,1296)],hx("F6E3C2")); teinte(c,(1,.86,.70)); glow(c,800,1150,620,(1,.6,.25),.25); poudre(c,t,40,.8)
+    def vit(c,u,d,t):
+        cam(c,1.02+.1*ez(u/d),540,1100); int_(c,t,1,0); [box(c,x,-300,w,2600,hx("143F3D")) for x,w in((-300,380),(1000,400))]; box(c,-300,-300,1700,560,hx("143F3D")); box(c,70,1640,940,900,hx("143F3D")); ln(c,[(180,1500),(560,320)],46,(1,1,1),.08); ln(c,[(300,1560),(660,420)],16,(1,1,1),.08)
+        fig(c,900,2330,2.0,GUSV,(-60,-150),(60,-150),t=t,look=(-1,0)) if 0 else None
+    def en(c,u,d,t): cam(c,1.15+.25*ez(u/d),700,1080); int_(c,t,1,1,1 if int(u*.8)%2 else 0)
+    def ho(c,u,d,t): cam(c,1.4,540,960); gv(c,-200,2200,[(0,hx("8E5F4B")),(1,hx("A8775A"))]); horloge(c,540,900,250,7+u*.06); teinte(c,(1,.86,.70))
+    def moi(c,u,d,t):
+        for i in(0,1):
+            c.save(); c.rectangle(0,(-10,965)[i],1080,965); c.clip(); c.translate(0,(-330,370)[i])
+            if i==0: flou(c,t,hx(FO[0]),hx("C98A5A")); fig(c,540,1690,1.9,GOSSE,(-60,-150),(60,-150),eyes='s',brow=.6,mouth='t',look=(.4,-.2),t=t)
+            else: flou(c,t,hx("151C44"),hx("4B5596")); fig(c,540,1690,1.9,GUSV,(-60,-150),(60,-150),eyes='L',brow=1.4,mouth='t',look=(-.4,-.2),t=t)
+            c.restore()
+        box(c,0,957,1080,16,(1,.96,.88))
+    def parti(c,u,d,t):
+        k=mt(7,"parti")-T(7); cam(c,1.08+.06*u/d,560,1150); interieur(c,t,1); q=cl((u-k)/2.0); fig(c,430,1650,1.12,GP,(-70,-190),(110,-250 if q>.1 else -180),eyes='o',brow=.9 if q>.2 else .2,mouth='s' if q<.4 else 'm',look=(.8,0),t=t); q<1 and fig(c,640+620*q,1670,.84,GOSSE,(-80,-190),(80,-190),eyes='^' if q>0 else 'o',mouth='S' if q>0 else 'm',look=(.6,0),t=t,pas=t*12 if q>0 else None); teinte(c,mix((1,.86,.70),(.62,.62,.80),ez((u-k-1.6)/1.4))); glow(c,800,1150,620,(1,.6,.25),.25)
+    def seul(c,u,d,t): cam(c,1.25-.2*ez(u/d),540,1120); interieur(c,t,.25); fig(c,480,1650,1.12,GP,(-60,-190),(60,-190),eyes='^',brow=.9,mouth='s',look=(.6,0),t=t); teinte(c,(.66,.64,.84)); glow(c,480,1150,720,(1,.7,.4),.35)
+    def ens(c,u,d,t): cam(c,1.35-.27*ez(u/d),540,1200); interieur(c,t,1); fig(c,420,1650,1.14,GP,(-70,-190),(100,-230),eyes='^',brow=.2,mouth='S',look=(.7,.2),t=t); fig(c,700,1660,.86,GOSSE,(-100,-250),(70,-190),eyes='^',brow=.2,mouth='S',look=(-.7,-.4),t=t); teinte(c,(1,.90,.78)); glow(c,560,1120,900,(1,.66,.3),.4); poudre(c,t,50,.9)
+    def mai(c,u,d,t):
+        k=ez((t-mt(9,"retenu")+.5)/.35); cam(c,1.1+.12*ez(u/d),640,1200); rue(c,t,1,.6); fig(c,560,1650,1.06,GUSV,(-90,-170),(150,-235),eyes='o' if k<.5 else 'O',brow=.8,mouth='m',look=(.8,0) if k<.5 else (-.8,0),t=t); fig(c,240+60*k,1660,1.06,VIEUX,(-60,-190),(60+110*k,-190-90*k),eyes='o',brow=-.5,mouth='m',look=(.9,0),t=t); teinte(c,(.90,.76,.70)); glow(c,740,1230,600,(1,.7,.35),.3)
+    def fi(c,u,d,t): gp(VIEUX,'o',-.8,'p',(.1,0),fd=("1A1530","4A3A50"),sn=0,sc=2.6,y=2270)(c,u,d,t)
+    AMB[:]=[('tic',0,T(2),1.4),('train',mt(2,"train")-.6,T(3),1),('tic',T(5),T(6),1),('feu',T(4),T(5),.6)]; FX.extend([(mt(2,"disparu")-.4,'clac'),(mt(2,"rallumées")-.3,'clo'),(T(3)-.1,'myst'),(T(6)-.1,'clo'),(mt(9,"retenu")-.4,'clac')]); MUS.update(creux=[(mt(7,"revu")-1.4,T(8),.05)]); creux(T(9)-.1)
+    return [(0,mon),(T(2)-.1,b),(T(3)-.1,dev),(T(4)-.1,vit),(T(5)-.1,en),(mt(5,"l'heure")-.2,ho),(T(6)-.1,moi),(T(7)-.1,gp(GUSV,'L',1.2,'m',(.3,0),1,("5A4638","B98A5A"),0)),(mt(7,"parti")-.4,parti),(mt(7,"revu")-1.0,seul),(T(8)-.1,ens),(T(9)-.1,mai),(T(10)-.1,sus(1,1.08,fi,.25)),(T(11)-.1,suite(fi))]
+def s45():
+    GC={**GUSV}
+    def bout(c,t): interieur(c,t,1)
+    def chaud(c): teinte(c,(1,.88,.74)); glow(c,800,1150,620,(1,.6,.25),.22)
+    def a(c,u,d,t): cam(c,1.03+.1*ez(u/d),540,1150); bout(c,t); fig(c,740,1560,1.1,GP,(-90,-210),(80,-210),eyes='o' if u>.5 else 's',brow=.3,mouth='p' if t>mt(1,"bonjour")-.1 else 's',look=(-.8,0),t=t); box(c,520,1340,700,500,hx("7E4D3A"),10); box(c,500,1310,760,46,hx("C98F5E"),10); [pain(c,620+i*120,1312,.95,2*(i%2)) for i in range(4)]; fig(c,280,1690,1.1,GC,(-90,-170),(90,-170),eyes='L',brow=1,mouth='m',look=(.8,0),t=t); chaud(c)
+    def c3(c,u,d,t): cam(c,1.05+.08*u/d,600,1150); bout(c,t); fig(c,640,1560,1.25,GP,(-110,-250),(70,-200),eyes='s',brow=1.2,mouth='p',look=(-.6,.3),t=t,obj=(0,lambda c:pain(c,-4,8,1.2,0,.08))); box(c,-300,1340,1700,900,hx("7E4D3A")); box(c,-300,1310,1700,46,hx("C98F5E")); [pain(c,150+i*170,1312,.95,2*(i%2)) for i in range(6)]; chaud(c)
+    def dehors(c,u,d,t): 
+        pl=t>mt(4,"pleurer")-.6; cam(c,1+.09*u/d); flou(c,t,hx("5A4638"),hx("C9966A")); fig(c,540,2160,2.3,GC,(-60,-150),(100,-215),eyes='L' if not pl else '-',brow=1.4 if pl else .8,mouth='m' if not pl else 't',look=(.1,.2),t=t,obj=(1,lambda c:pain(c,0,8,.8,0)))
+        if pl: [el(c,540+s*88,1262+((t*150+s*60)%190),13,20,hx("BFE3FF"),.9) for s in(-1,1)]
+        glow(c,1000,800,850,(1,.66,.32),.35)
+    def rev(c,u,d,t): cam(c,1.1+.1*ez(u/d),500,1170); bout(c,t); fig(c,740,1560,1.1,GP,(-90,-210),(80,-210),eyes='O' if t>mt(5,"deuxième")-1.2 else 'o',brow=.6,mouth='o' if t>mt(5,"deuxième")-1.2 else 's',look=(-.8,0),t=t); box(c,520,1340,700,500,hx("7E4D3A"),10); box(c,500,1310,760,46,hx("C98F5E"),10); [pain(c,620+i*120,1312,.95,2*(i%2)) for i in range(4)]; fig(c,280,1690,1.1,GC,(-90,-170),(110,-250),eyes='L',brow=.8,mouth='p',look=(.8,0),t=t); chaud(c)
+    def mer_(c,u,d,t): cam(c,1.05+.12*ez(u/d),500,1170); bout(c,t); fig(c,740,1620,1.12,GP,(-90,-215),(80,-170),eyes='^',brow=.4,mouth='S',look=(-.8,0),t=t); fig(c,340,1660,1.1,GC,(-90,-170),(95,-230),eyes='^',brow=.7,mouth='s',look=(.8,0),t=t); teinte(c,(1,.92,.82)); glow(c,540,1100,950,(1,.66,.3),.42); poudre(c,t,50,.9)
+    def mch(c,u,d,t): cam(c,1.05+.14*ez(u/d),560,1230); bout(c,t); fig(c,440,1670,1.12,GC,(-90,-170),(118,-196),eyes='O',brow=.6,mouth='m',look=(.7,.5),t=t); fig(c,700,1690,.86,GOSSE,(-128,-230),(70,-180),eyes='o',brow=.5,mouth='m',look=(-.7,-.6),t=t); teinte(c,(.92,.80,.76)); glow(c,540,1100,800,(1,.62,.3),.22)
+    def pieds(c,u,d,t):
+        k=ez((t-mt(9,"sienne")+1.1)/.6); cam(c,1.0,540+0*k,960); gv(c,-200,1300,[(0,hx("7E4D3A")),(1,hx("5E3D34"))]); gv(c,1300,2300,[(0,hx("9A6448")),(1,hx("5A3A2E"))]); [ln(c,[(x*1.6-300,2300),(x+100,1300)],5,hx("7A4C38"),.7) for x in range(-200,1100,150)]
+        for x,w,p,cs in((290,1.25,GUS,1),(790,.85,GOSSE,0)):
+            for s in(-1,1): X=x+s*105*w; ln(c,[(X,-100),(X,1010 if s>0 else 1230)],130*w,p['bas']); s>0 and (ln(c,[(X,1060),(X,1240)],100*w,OR),box(c,X-60*w,1030,120*w,44,mix(OR,(0,0,0),.18),18)); el(c,X+16*w,1310,115*w,62*w,p['chau'])
+        teinte(c,(.92,.80,.76)); X=(290+131,790+89)[k>.5]; glow(c,(1-k)*(421)+k*879,1150,340,(1,.6,.25),.6)
+    def gam(c,u,d,t): gp(GOSSE,'O',.7,'p',(-.1,-.5),fd=("2A1C24","6A4438"),sn=0,sc=2.6,y=2270)(c,u,d,t)
+    AMB[:]=[('feu',0,T(4),.6),('vent',T(4),T(5),.5),('feu',T(5),T(6),.6)]; FX.extend([(.1,'porte'),(T(5)-.1,'porte'),(mt(6,"carnet")-.3,'page'),(T(7),'clo'),(mt(8,"attrapé")-.2,'clac'),(T(9)-.1,'myst')]); MUS.update(creux=[(T(2),T(3),.07)]); creux(T(8)-.1)
+    return [(0,a),(T(2)-.1,gp(GC,'L',1.3,'m',(.3,0),1,FO,0)),(T(3)-.1,c3),(T(4)-.1,dehors),(T(5)-.1,rev),(T(6)-.1,gp(GP,'^',.4,'s',(-.2,.1),1,FO,0)),(mt(6,"écrit")-.3,page(["Ce matin,","quelqu'un est revenu","en acheter","un deuxième."],rat='coeur')),(T(7)-.1,mer_),(T(8)-.1,mch),(T(9)-.1,pieds),(T(10)-.1,sus(1,1.08,gam,.2)),(T(11)-.1,suite(gam))]

@@ -226,3 +226,14 @@ def atelier(c,t):
     for r in range(3): box(c,90,430+r*200,900,20,hx("8A5F42"),5); [box(c,120+j*74+10*rn(j,r),430+r*200-(90+50*rn(j,r+5)),46+14*rn(j,r+9),90+50*rn(j,r+5),mix(hx(("8E4A3A","4E6A6A","A8824A","5A4A6E")[(j+r)%4]),(0,0,0),.1),5) for j in range(11) if rn(j,r+20)>.22]
     gv(c,1480,2300,[(0,hx("5A3E34")),(1,hx("33231F"))]); box(c,120,1190,840,46,hx("A87448"),8); [box(c,x,1230,44,330,hx("7E5434")) for x in(160,880)]
 def lanterne(c,x,y): ln(c,[(x,-400),(x,y-80)],6,hx("20181C")); el(c,x,y,50,60,hx("FFD98A")); box(c,x-34,y-84,68,24,hx("2A2024"),8); box(c,x-34,y+52,68,18,hx("2A2024"),6)
+GOSSE=dict(haut=hx("4F86B8"),bas=hx("5A4A3A"),peau=PEAU,chev=hx("6B4A38"),chau=hx("3A2A26"),coupe=1,sock=1)
+def ferme(c,a=1):
+    """planches et rouille de la gare abandonnée (a : opacité)"""
+    if a<=0: return
+    c.push_group(); box(c,120,1010,260,460,hx("2A2438")); box(c,680,1080,250,230,hx("2A2438"))
+    for x,y,w,r in((250,1090,330,.12),(250,1220,330,-.1),(250,1350,330,.07),(805,1140,320,-.09),(805,1240,320,.1)): c.save(); c.translate(x,y); c.rotate(r); box(c,-w/2,-26,w,52,hx("7A6654"),5); [el(c,s*(w/2-20),0,6,6,hx("2A2438")) for s in(-1,1)]; c.restore()
+    c.save(); c.translate(540,900); c.rotate(.09); box(c,-215,-50,430,100,hx("3A4A66"),10); txt(c,"VALNEIGE",0,20,58,hx("8A94A8")); ln(c,[(-160,-48),(-120,10),(-140,48)],4,hx("20283E")); c.restore(); c.pop_group_to_source(); c.paint_with_alpha(a)
+def banq(c,x,y): box(c,x-190,y-210,380,30,hx("7A5434"),8); box(c,x-190,y-165,380,30,hx("7A5434"),8); box(c,x-205,y-100,410,34,hx("8E6440"),8); [box(c,x+s*150-10,y-215,20,215,hx("2C3152")) for s in(-1,1)]
+def montre(c,k,t,v=-1):
+    c.save(); c.scale(k,k); [el(c,0,-150-i*24,9,14,hx("C99A3A")) for i in range(14)]; el(c,0,0,140,140,hx("C99A3A")); el(c,0,-138,24,20,hx("A8741E")); el(c,0,0,118,118,hx("FBF3E0")); [ln(c,[(96*cos(i*pi/6),96*sin(i*pi/6)),(110*cos(i*pi/6),110*sin(i*pi/6))],6,hx("3A2A3A")) for i in range(12)]
+    a=v*t*2.2; ln(c,[(0,0),(56*cos(a/12-1),56*sin(a/12-1))],11,hx("3A2A3A")); ln(c,[(0,0),(86*cos(a),86*sin(a))],7,hx("D2553F")); el(c,0,0,9,9,hx("3A2A3A")); c.restore()

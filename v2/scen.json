@@ -15,7 +15,7 @@
    "Mais au milieu du carnet, une page avait été arrachée.",
    "À la place, quelqu'un avait glissé un billet de train au nom de Gus, pour le soir même.",
    "Et pourtant, son grand-père était mort depuis trente ans.",
-   "La suite est sur mon compte."
+   "La suite sur mon compte."
   ]
  },
  "38": {
@@ -32,7 +32,7 @@
    "Les plus beaux souvenirs, ce sont souvent les jours où rien ne s'est passé comme prévu.",
    "Gus est descendu au bout de la ligne. Personne ne savait qu'il venait.",
    "Et pourtant, sur le quai, un homme l'attendait, avec une pancarte à son nom.",
-   "La suite est sur mon compte."
+   "La suite sur mon compte."
   ]
  },
  "39": {
@@ -50,7 +50,7 @@
    "Puis l'homme lui a tendu une boîte en métal : « Surtout, ne l'ouvrez pas avant d'avoir vu la mer. »",
    "Gus a baissé les yeux vers la boîte, une seconde. Quand il a relevé la tête, le quai était vide.",
    "Et dans la neige, il n'y avait aucune trace de pas.",
-   "La suite est sur mon compte."
+   "La suite sur mon compte."
   ]
  },
  "40": {
@@ -68,7 +68,7 @@
    "Ils ont parlé pendant une heure. Et puis sa sœur a baissé la voix : « Attends, Gus. Tu es où, là ? »",
    "« Devant la mer. Pourquoi ? »",
    "« Parce qu'il y a quelqu'un dans ta boulangerie. »",
-   "La suite est sur mon compte."
+   "La suite sur mon compte."
   ]
  },
  "41": {
@@ -86,7 +86,7 @@
    "Mais en rangeant, Lina a retrouvé la page arrachée du carnet. Elle l'a lue, et elle est devenue toute blanche.",
    "« Gus, il est mort quand, ton grand-père ? » « Il y a trente ans. Pourquoi ? »",
    "« Parce qu'il y a mon prénom écrit dessus. »",
-   "La suite est sur mon compte."
+   "La suite sur mon compte."
   ]
  },
  "42": {
@@ -103,7 +103,58 @@
    "Au dos de la page, il y avait une vieille photo de son grand-père, et à côté de lui, Gus a reconnu l'homme de la gare.",
    "En trente ans, il n'avait pas pris une ride.",
    "Et dessous, son grand-père avait écrit : « S'il revient te chercher, ne lui pose qu'une seule question. »",
-   "La suite est sur mon compte."
+   "La suite sur mon compte."
+  ]
+ },
+ "43": {
+  "titre": "La seule question à lui poser 🤫",
+  "lecon": "",
+  "phrases": [
+   "Le lendemain, Gus est retourné à la gare, avec une seule question à poser.",
+   "Mais il y avait des planches sur les portes, et un voisin lui a dit : « Plus aucun train ne s'arrête ici depuis trente ans. »",
+   "Pourtant, l'homme était là, assis sur son banc.",
+   "Gus avait mille questions. Qui êtes-vous ? Pourquoi vous ne vieillissez pas ?",
+   "Et puis il a vu ses mains qui tremblaient de froid, et il a demandé : « Est-ce que vous avez mangé, aujourd'hui ? »",
+   "L'homme a mis du temps à répondre.",
+   "« Tout le monde me demande qui je suis. Personne ne m'avait jamais demandé comment j'allais. »",
+   "La question la plus simple, c'est souvent celle qu'on oublie de poser.",
+   "Alors l'homme a souri, et il a sorti une vieille montre de sa poche. Elle tournait à l'envers.",
+   "« Votre grand-père avait raison, vous êtes prêt. Dépêchez-vous, le train arrive. »",
+   "La suite sur mon compte."
+  ]
+ },
+ "44": {
+  "titre": "Il est remonté 30 ans en arrière ⏳",
+  "lecon": "",
+  "phrases": [
+   "La montre tournait à l'envers, et autour de Gus, la gare rajeunissait.",
+   "Les planches ont disparu, les lampes se sont rallumées, et un vieux train est entré en gare.",
+   "Quand les portes se sont rouvertes, Gus était devant sa boulangerie, trente ans plus tôt.",
+   "Derrière la vitre, son grand-père préparait le pain.",
+   "À côté de lui, un petit garçon s'ennuyait, et il regardait l'heure toutes les deux minutes.",
+   "Ce petit garçon, c'était lui.",
+   "Gus s'est souvenu de ce matin-là. Il était parti jouer sans dire au revoir, et il n'avait jamais revu son grand-père.",
+   "Les derniers moments ne préviennent pas. Alors quand tu es avec quelqu'un que tu aimes, sois vraiment là.",
+   "Gus a posé la main sur la porte, et l'homme de la gare l'a retenu.",
+   "« Vous avez cinq minutes. Mais il ne doit surtout pas vous reconnaître. »",
+   "La suite sur mon compte."
+  ]
+ },
+ "45": {
+  "titre": "Il avait 5 minutes pour tout lui dire 🥹",
+  "lecon": "",
+  "phrases": [
+   "Gus est entré, et son grand-père a levé la tête : « Bonjour monsieur, qu'est-ce que je vous sers ? »",
+   "Gus avait mille choses à lui dire, mais il a seulement réussi à demander un pain.",
+   "Son grand-père s'est excusé : « Il est un peu raté, ce matin. Je ne suis pas très doué, vous savez. »",
+   "Gus est sorti, il l'a goûté, et il s'est mis à pleurer.",
+   "Alors il est revenu : « C'est le meilleur pain de ma vie. Je vais vous en prendre un deuxième. »",
+   "Son grand-père a rougi, il a ouvert un gros carnet, et il a écrit : « Ce matin, quelqu'un est revenu en acheter un deuxième. »",
+   "Si quelqu'un te fait du bien, dis-le-lui. Il gardera peut-être ta phrase toute sa vie.",
+   "Mais au moment où Gus allait partir, le petit garçon l'a attrapé par la manche.",
+   "Il a regardé la chaussette orange de Gus, et puis il a regardé la sienne.",
+   "« Monsieur, pourquoi vous avez la même chaussette que moi ? »",
+   "La suite sur mon compte."
   ]
  }
 }
