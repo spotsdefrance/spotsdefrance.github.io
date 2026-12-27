@@ -1,3 +1,10 @@
+# NOUVELLE VERSION (demandée par Eliott le 27/12) : passe avant tout le reste de ce fichier
+- Eliott juge les anciennes vidéos : bon fond, mauvaise forme, phrases « pas du tout françaises ». Tâche de nuit arrêtée. Ne plus envoyer les vidéos « à publier » de file.json et astuce/file.json, ne plus écrire dans l'ancien style.
+- Textes : de vraies phrases complètes, qui s'enchaînent comme quand on raconte une histoire à quelqu'un. Pas de phrases hachées de trois mots, pas de « hein », « bon », « quand même » ajoutés pour faire parlé. Lire le texte en entier avant de lancer la voix.
+- Histoires TOUJOURS nouvelles : aucune reprise des 35 épisodes (ni leçon, ni décor), pour rester monétisable. Finir par une intrigue qui donne envie de voir la suite.
+- Voix : voix3.py, voix_pote. Dessins : dossier `v2/` (lib.py = personnages, décors et lumière ; pilote.py = plans, montage et son). Un plan par idée, gros plans, lumière travaillée, bruitages.
+- Pilote : « La lumière de la boulangerie », en attente de l'avis d'Eliott. La suite doit dire ce qu'ouvre la clé au prénom de Gus. Rythme proposé : une vidéo par jour et par chaîne, textes validés par Eliott avant fabrication.
+
 # Atelier de « Gus et sa chaussette »
 
 ## ÉTAT AU 27/12, 16 h : lire en premier
