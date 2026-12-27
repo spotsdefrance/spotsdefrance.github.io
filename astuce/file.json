@@ -46,8 +46,8 @@
   "statut": "publiée",
   "youtube_id": "mDXFQmRdiWE",
   "date": "2026-12-24 04:55",
-  "vues": 0,
-  "vues_le": "2026-12-25"
+  "vues": 11,
+  "vues_le": "2026-12-27"
  },
  {
   "n": 6,
@@ -57,7 +57,7 @@
   "youtube_id": "Sr128zklz24",
   "date": "2026-12-24 04:55",
   "vues": 1,
-  "vues_le": "2026-12-25"
+  "vues_le": "2026-12-27"
  },
  {
   "n": 7,
@@ -67,7 +67,7 @@
   "youtube_id": "wZgOECgdJz0",
   "date": "2026-12-24 04:55",
   "vues": 0,
-  "vues_le": "2026-12-25"
+  "vues_le": "2026-12-27"
  },
  {
   "n": 8,
@@ -106,64 +106,70 @@
   "statut": "publiée",
   "youtube_id": "ug9BmpB1Z_c",
   "date": null,
-  "vues": 1,
+  "vues": 562,
   "sortie": "2026-12-25 12:00",
-  "envoi": "2026-12-25 04:05"
+  "envoi": "2026-12-25 04:05",
+  "vues_le": "2026-12-27"
  },
  {
   "n": 12,
   "titre": "Ne cherche plus jamais le bout du scotch 😤",
   "description": "Replie le bout sur lui-même sur un petit centimètre (ou colle un trombone) : la prochaine fois, tu l'attrapes tout de suite.\n\nUne astuce toute bête par vidéo, abonne-toi pour la suivante 💡\n\n#shorts #astuce #astuces #lesaviezvous #lifehack #scotch #bureau #cadeaux",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "f2kUwAo0nrA",
   "date": null,
-  "vues": null,
+  "vues": 4,
   "sortie": "2026-12-25 20:00",
-  "envoi": "2026-12-25 16:30"
+  "envoi": "2026-12-25 16:30",
+  "vues_le": "2026-12-27"
  },
  {
   "n": 13,
   "titre": "Tes lacets se défont ? Ton nœud est à l'envers 👟",
   "description": "Si la boucle se met dans la longueur du pied, passe le lacet dans l'autre sens au moment de la boucle : elle se pose en travers et tient bien mieux.\n\nUne astuce toute bête par vidéo, abonne-toi pour la suivante 💡\n\n#shorts #astuce #astuces #lesaviezvous #lifehack #lacets #chaussures #sport",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "iSKRvxTJD3c",
   "date": null,
-  "vues": null,
+  "vues": 1,
   "sortie": "2026-12-26 12:00",
-  "envoi": "2026-12-25 16:30"
+  "envoi": "2026-12-25 16:30",
+  "vues_le": "2026-12-27"
  },
  {
   "n": 14,
   "titre": "Œuf dur ou œuf cru ? Fais-le tourner 🥚",
   "description": "Il tourne vite et droit : dur. Il tremble, ou repart tout seul quand tu l'arrêtes : cru.\n\nUne astuce toute bête par vidéo, abonne-toi pour la suivante 💡\n\n#shorts #astuce #astuces #lesaviezvous #lifehack #oeuf #cuisine #science",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "CQ8pgQ4sYL0",
   "date": null,
-  "vues": null,
+  "vues": 1,
   "sortie": "2026-12-26 17:00",
-  "envoi": "2026-12-25 16:30"
+  "envoi": "2026-12-25 16:30",
+  "vues_le": "2026-12-27"
  },
  {
   "n": 15,
   "titre": "8 % de 50, de tête, en 2 secondes 🧮",
   "description": "8 % de 50, c'est pareil que 50 % de 8 : retourne le calcul quand l'autre sens est plus facile. Alors, 16 % de 25 ?\n\nUne astuce toute bête par vidéo, abonne-toi pour la suivante 💡\n\n#shorts #astuce #astuces #lesaviezvous #lifehack #maths #calcul #soldes",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "wKVGpVGh-ok",
   "date": null,
-  "vues": null,
+  "vues": 0,
   "sortie": "2026-12-26 20:00",
-  "envoi": "2026-12-25 16:30"
+  "envoi": "2026-12-25 16:30",
+  "vues_le": "2026-12-27"
  },
  {
   "n": 16,
   "titre": "Tu ouvres ta banane du mauvais côté 🍌",
   "description": "Retourne-la et pince le petit bout noir : la peau se fend toute seule, sans rien écraser.\n\nUne astuce toute bête par vidéo, abonne-toi pour la suivante 💡\n\n#shorts #astuce #astuces #lesaviezvous #lifehack #banane #cuisine #fruit",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "lybA5CdqTew",
   "date": null,
-  "vues": null,
+  "vues": 3,
   "sortie": "2026-12-27 12:00",
-  "envoi": "2026-12-25 16:30"
+  "envoi": "2026-12-25 16:30",
+  "vues_le": "2026-12-27"
  },
  {
   "n": 17,
@@ -213,7 +219,7 @@
   "n": 21,
   "titre": "À quoi sert le petit trou sous ton cadenas ? 🔒",
   "description": "Il laisse sortir l'eau de pluie. Et si la clé tourne mal, c'est aussi là que tu peux mettre une goutte d'huile.\n\nUne astuce toute bête par vidéo, abonne-toi pour la suivante 💡\n\n#shorts #astuce #astuces #lesaviezvous #lifehack #cadenas #bricolage #velo",
-  "statut": "à publier",
+  "statut": "à refaire",
   "youtube_id": null,
   "date": null,
   "vues": null,
