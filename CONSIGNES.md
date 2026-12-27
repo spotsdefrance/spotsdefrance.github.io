@@ -3,7 +3,9 @@
 - Textes : de vraies phrases complètes, qui s'enchaînent comme quand on raconte une histoire à quelqu'un. Pas de phrases hachées de trois mots, pas de « hein », « bon », « quand même » ajoutés pour faire parlé. Lire le texte en entier avant de lancer la voix.
 - Histoires TOUJOURS nouvelles : aucune reprise des 35 épisodes (ni leçon, ni décor), pour rester monétisable. Finir par une intrigue qui donne envie de voir la suite.
 - Voix : voix3.py, voix_pote. Dessins : dossier `v2/` (lib.py = personnages, décors et lumière ; pilote.py = plans, montage et son). Un plan par idée, gros plans, lumière travaillée, bruitages.
-- Pilote : « La lumière de la boulangerie », en attente de l'avis d'Eliott. La suite doit dire ce qu'ouvre la clé au prénom de Gus. Rythme proposé : une vidéo par jour et par chaîne, textes validés par Eliott avant fabrication.
+- Eliott a adoré le pilote (36) le 27/12 : voix fluide, texte, leçon, rendu validés. À améliorer : le suspense de fin, pour que les gens aillent sur la chaîne. Il doit sortir de l'histoire (jamais un objet qui arrive tout seul), monter sur 2 ou 3 phrases, avec musique coupée, battement de cœur, lumière qui baisse (`sus`, `suite`, `creux` dans scenes2.py), puis « La suite est sur mon compte ».
+- Épisodes 36 à 42 FAITS, une histoire qui se suit, à programmer un par jour à 17 h (dates dans file.json). Mystère ouvert pour le 43 : l'homme de la gare n'a pas vieilli en trente ans, et le grand-père a écrit « S'il revient te chercher, ne lui pose qu'une seule question ». Laquelle ?
+- Fabriquer : textes dans scen.json ; `voix3.py` à relancer pour CHAQUE épisode (un seul processus pour tout sature la mémoire et devient dix fois plus lent) ; `faux.py` + `EPS=faux.json film.py n p .16` pour voir les plans avant d'avoir la voix ; `film.py n v` pour la vidéo.
 
 # Atelier de « Gus et sa chaussette »
 

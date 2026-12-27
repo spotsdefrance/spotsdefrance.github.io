@@ -47,7 +47,7 @@ def fig(c,x,y,k,p,hl=(-95,-150),hr=(95,-150),lean=0,tilt=0,eyes='o',brow=0,mouth
     c.translate(0,dy); c.translate(0,-150); c.rotate(lean); c.translate(0,150)
     S=[(-84,-318+so),(84,-318+so)]; T=[hl,hr]
     def bras(i):
-        s=-1 if i==0 else 1; e,h=ik(S[i],T[i],108,104,-s if T[i][1]>-420 else s); d=(e[0]+(h[0]-e[0])*.74,e[1]+(h[1]-e[1])*.74)
+        s=-1 if i==0 else 1; e,h=ik(S[i],T[i],108,104,-s if T[i][1]>-380 else s); d=(e[0]+(h[0]-e[0])*.74,e[1]+(h[1]-e[1])*.74)
         ln(c,[e,h],36,p['peau']); ln(c,[S[i],e,d],54,mix(p['haut'],(0,0,0),.1)); el(c,h[0],h[1],25,25,p['peau'])
         if obj and obj[0]==i: c.save(); c.translate(*h); obj[1](c); c.restore(); el(c,h[0]+4,h[1]+12,20,15,p['peau'])
     for i in(0,1):
@@ -57,11 +57,16 @@ def fig(c,x,y,k,p,hl=(-95,-150),hr=(95,-150),lean=0,tilt=0,eyes='o',brow=0,mouth
     sh(c,P,p['haut']); c.save(); sm(c,P); c.clip()
     if p.get('tab'):
         sh(c,[(-54,-310+so),(54,-310+so),(84,-220),(92,-120),(-92,-120),(-84,-220)],p['tab']); ln(c,[(-52,-306+so),(-66,-360)],13,p['tab']); ln(c,[(52,-306+so),(66,-360)],13,p['tab']); rr(c,-38,-222,76,52,12); src(c,mix(p['tab'],(.4,.3,.2),.25)); c.set_line_width(5); c.stroke()
-    if p.get('robe'):
+    if p.get('robe') and not p.get('manteau'):
         sh(c,[(-40,-366),(40,-366),(8,-262),(-8,-262)],hx("F4E4EE")); ln(c,[(-44,-368),(0,-250),(0,-40)],9,mix(p['haut'],(0,0,0),.22)); ln(c,[(44,-368),(0,-250)],9,mix(p['haut'],(0,0,0),.22)); box(c,-130,-214,260,28,mix(p['haut'],(0,0,0),.25))
+    if p.get('manteau'): ln(c,[(0,-366),(0,-40)],6,mix(p['haut'],(0,0,0),.35)); [el(c,20,Y,8,8,mix(p['haut'],(0,0,0),.45)) for Y in(-300,-240,-180)]
+    if p.get('farine'): [el(c,(rn(i,41)-.5)*170,-130-200*rn(i,42),7+12*rn(i,43),6+9*rn(i,44),(1,1,1),.75) for i in range(9)]
     el(c,120,-220,70,180,(.1,.05,.2),.13); c.restore()
+    if p.get('ech'): rr(c,-62,-392+so,124,44,22); src(c,p['ech']); c.fill(); ln(c,[(34,-366+so),(44,-268)],36,mix(p['ech'],(0,0,0),.08))
     # tête
     c.save(); c.translate(0,-352+so); c.rotate(tilt); ln(c,[(0,6),(0,-22)],46,mix(p['peau'],OMB,.7)); c.translate(0,-88); lx,ly=look[0]*20,look[1]*12; HC=p['chev']
+    if p.get('nattes'): [(ln(c,[(s*84,30),(s*112,84),(s*104,134)],34,HC),el(c,s*106,120,17,10,OR)) for s in(-1,1)]
+    if p.get('long'): sh(c,[(-104,-20),(-60,-108),(60,-108),(104,-20),(112,110),(60,130),(-60,130),(-112,110)],HC)
     if p.get('chignon'): el(c,-lx*.6,-112,44,40,HC); el(c,0,-14,100,98,HC)
     for s in(-1,1): el(c,s*88-lx*.5,6,18,24,mix(p['peau'],OMB,.35))
     sh(c,[(0,-92),(62,-74),(88,-10),(76,56),(38,92),(0,98),(-38,92),(-76,56),(-88,-10),(-62,-74)],p['peau'])
@@ -90,6 +95,10 @@ def fig(c,x,y,k,p,hl=(-95,-150),hr=(95,-150),lean=0,tilt=0,eyes='o',brow=0,mouth
     else: cu(c,[(mx-14,my+2),(mx+14,my+2)],7,ro)
     el(c,mx,20+ly,17,14,mix(p['peau'],OMB,.55))
     if p.get('moust'): [sh(c,[(mx,32+ly),(mx+s*24,30+ly),(mx+s*48,44+ly),(mx+s*26,51+ly),(mx+s*4,46+ly)],HC) for s in(-1,1)]
+    if p.get('farine'): el(c,60+lx,48+ly,15,10,(1,1,1),.75); el(c,-34+lx,-62+ly,13,8,(1,1,1),.65)
+    if p.get('barbe'): sh(c,[(-86,8),(-64,34),(-30,40+ly),(mx,36+ly),(30,40+ly),(64,34),(86,8),(78,82),(40,128),(0,140),(-40,128),(-78,82)],HC); cu(c,[(mx-16,my+4),(mx,my+(10 if mouth in 'sS' else 4)),(mx+16,my+4)],7,ro) if mouth!='p' else el(c,mx,my+4,14,5+9*abs(sin(t*9)*sin(t*3.7+1)),ro)
+    if p.get('casq'): sh(c,[(-96,-34),(-84,-92),(-20,-122),(60,-112),(98,-66),(98,-36),(0,-48)],p['casq']); sh(c,[(-100,-30),(-20,-54),(60,-50),(116,-30),(60,-32),(-30,-34)],mix(p['casq'],(0,0,0),.25))
+    if p.get('bonnet'): sh(c,[(-98,-26),(-90,-92),(-40,-136),(40,-136),(90,-92),(98,-26),(0,-46)],p['bonnet']); rr(c,-102,-64,204,42,20); src(c,mix(p['bonnet'],(0,0,0),.12)); c.fill(); el(c,0,-142,26,26,(1,.97,.92))
     if p.get('toque'):
         w=hx("FBF6EC"); [el(c,X-lx*.3,Y,R,R*.86,w) for X,Y,R in((-54,-146,50),(0,-166,60),(54,-146,50))]; box(c,-76,-128,152,58,w,12); [ln(c,[(X,-92),(X,-124)],4,hx("D9CFC0")) for X in(-40,0,40)]; box(c,-78,-88,156,20,hx("E9DFCF"),8)
     c.restore()
@@ -161,3 +170,59 @@ def ville(c,t,part=0):
                 on=ez((part-rn(k*3+int(q*10),7)*.8)/.2) if part else 0; c.rectangle(x+w*q,y-h+40,w*.24,48); src(c,mix(mix(hx("1C2348"),m2,.2),hx("FFD27A"),on)); c.fill(); on>.02 and L.append((x+w*q+w*.12,y-h+64,on))
     box(c,420,1130,250,600,hx("1F5A57")); c.move_to(400,1130); c.line_to(545,1000); c.line_to(690,1130); c.close_path(); src(c,hx("17302F")); c.fill(); ln(c,[(402,1126),(545,997),(688,1126)],14,hx("F2F5FF")); box(c,450,1180,190,130,hx("FFD27A"),6); ln(c,[(545,1180),(545,1310)],8,hx("1F5A57")); [pain(c,490+i*54,1310,.42,2) for i in range(3)]
     gv(c,1560,2300,[(0,hx("AFBCE4")),(1,hx("7582B4"))]); [glow(c,x,y,110,(1,.72,.32),.35*o) for x,y,o in L]; glow(c,545,1245,520,(1,.66,.25),.62)
+
+# ---------- saison 2 : personnages et décors
+GUSV={**GUS,'tab':None,'toque':0,'haut':hx("2F5573"),'bonnet':hx("E0602A"),'ech':hx("6FBFB0"),'manteau':1}
+GP={**GUS,'chev':hx("E9E6E2"),'haut':hx("6E8A6A"),'lun':1,'sock':0}
+VIEUX=dict(haut=hx("5B4C46"),bas=hx("5B4C46"),peau=hx("EDB792"),chev=hx("E6E3DF"),chau=hx("2A2226"),robe=1,manteau=1,barbe=1,casq=hx("7A6E66"),ech=hx("8E3B45"))
+LINA=dict(haut=hx("F2B93B"),bas=hx("4A6FA5"),peau=hx("C98A5E"),chev=hx("2E1F1C"),tab=hx("FBF3E4"),chau=hx("D2553F"),coupe=1,nattes=1,farine=1)
+FEMME=dict(haut=hx("4E8A72"),bas=hx("38405C"),peau=hx("A86B45"),chev=hx("2A1B1A"),chau=hx("2A2226"),coupe=1,long=1)
+GARS=dict(haut=hx("C9573F"),bas=hx("38405C"),peau=PEAU,chev=hx("D9A24A"),chau=hx("2A2226"),coupe=1)
+SOEUR={**FEMME,'peau':PEAU,'chev':hx("6B4A38"),'haut':hx("8E6BB0"),'lun':1}
+def papier(c,w,h,col=hx("F8EBCB"),lignes=1):
+    rr(c,-w/2+10,-h/2+14,w,h,12); src(c,(0,0,0),.25); c.fill(); rr(c,-w/2,-h/2,w,h,12); src(c,col); c.fill()
+    if lignes: [ln(c,[(-w/2+40,-h/2+110+i*74),(w/2-40,-h/2+110+i*74)],3,hx("C7B58E"),.6) for i in range(int((h-150)/74))]
+def ecrit(c,L,y0,size=60,col=hx("3B3150"),k=1,pas=74,x0=None):
+    """texte manuscrit qui s'écrit (k de 0 à 1)"""
+    tot=sum(len(s) for s in L); n=int(tot*cl(k)+.5)
+    for i,s in enumerate(L):
+        q=s[:max(0,n)]; n-=len(s)
+        if q: c.select_font_face("Comic Relief",0,0); c.set_font_size(size); e=c.text_extents(s)[4]; c.move_to(-e/2 if x0 is None else x0,y0+i*pas); src(c,col); c.show_text(q); c.new_path()
+def boite(c,k=1,ouv=0): c.save(); c.scale(k,k); box(c,-92,-104,184,104,hx("7F98A8"),12); box(c,-92,-104,184,22,hx("9DB4C2"),10); [box(c,x,-82,10,82,hx("6B8494")) for x in(-60,50)]; c.save(); c.translate(-92,-104); c.rotate(-1.9*ouv); box(c,-4,-40,192,42,hx("9DB4C2"),14); c.restore(); box(c,-16,-94,32,30,hx("E3AE3E"),6); c.restore()
+def lettre(c,k=1): c.save(); c.scale(k,k); box(c,-130,-86,260,172,hx("F6E8C8"),8); ln(c,[(-128,-84),(0,14),(128,-84)],5,hx("CDB88C")); box(c,68,-70,46,54,hx("C9573F"),3); c.restore()
+def guitare(c): c.save(); c.rotate(-.5); ln(c,[(0,0),(190,0)],20,hx("5E3A22")); box(c,180,-18,46,36,hx("3A2418"),6); el(c,-20,0,56,62,hx("C9803E")); el(c,-84,0,72,82,hx("C9803E")); el(c,-46,0,24,24,hx("3A2418")); [ln(c,[(-110,y),(190,y)],2,(1,1,1),.6) for y in(-6,0,6)]; c.restore()
+def tel(c): box(c,-20,-60,40,74,hx("20233C"),8); box(c,-15,-53,30,56,hx("BFE3FF"),4)
+def champs(c,t,v=0,jour=0):
+    ciel(c,jour)
+    for r,(y,co,p) in enumerate(((1010,"3C477E",.15),(1130,"59669F",.35),(1270,"8D9BCB",.7))):
+        o=t*v*p; P=[(-300,2300)]+[(x,y+46*sin((x+o)*.006+r*2)+22*sin((x+o)*.013+r)) for x in range(-300,1500,60)]+[(1500,2300)]; c.move_to(*P[0]); [c.line_to(*q) for q in P]; c.close_path(); src(c,mix(hx(co),hx("FFF2E2"),jour*.6)); c.fill()
+        for i in range(9):
+            X=(i*230+rn(i,r)*120-o)%2070-400; Y=y+46*sin((X+o)*.006+r*2)+22*sin((X+o)*.013+r)+6; z=.5+.35*r; [c.move_to(X-46*z*(1-.22*j),Y-34*z*j-14*z) or c.line_to(X,Y-34*z*j-96*z) or c.line_to(X+46*z*(1-.22*j),Y-34*z*j-14*z) or c.close_path() or src(c,mix(hx("22305A"),hx("7F96B8"),jour*.6)) or c.fill() for j in range(3)]; ln(c,[(X-26*z,Y-118*z),(X,Y-160*z),(X+26*z,Y-118*z)],10*z,(1,1,1),.85)
+def train(c,x,y,lum=1,k=1):
+    c.save(); c.translate(x,y); c.scale(k,k)
+    for w in range(3):
+        X=-w*640; box(c,X-600,-230,600,200,hx("A83E3A"),26); box(c,X-600,-120,600,24,hx("F0DDB6")); box(c,X-600,-246,600,26,hx("EEF2FF"),13); [box(c,X-566+i*112,-204,82,72,mix(hx("1A2145"),hx("FFD27A"),lum),10) for i in range(5)]; [el(c,X-520+i*110,-22,30,30,hx("20233C")) for i in range(5)]; box(c,X-8,-80,48,14,hx("20233C"))
+    c.restore()
+def wagon(c,t,lum=1,v=0):
+    gv(c,-300,1500,[(0,hx("7A3B3B")),(1,hx("9A5548"))]); box(c,-300,-300,1700,560,hx("E8D3AE")); box(c,-300,250,1700,18,hx("B98A4E"))
+    for x in(90,600):
+        rr(c,x-18,420,426,520,50); src(c,hx("5E2C2E")); c.fill(); c.save(); rr(c,x,438,390,484,38); c.clip(); c.translate(x-200,-250); champs(c,t,v); neige(c,t,46,130+v*.2,(4,9),.95,int(x),100,700,650,1200); c.restore()
+    [box(c,x,320,390,22,hx("B98A4E"),8) for x in(90,600)]; [(box(c,x,234,150,86,hx(q),16)) for x,q in((130,"4E6A8A"),(320,"8A6A4E"),(720,"6A4E7A"))]
+    gv(c,1480,2300,[(0,hx("5A3A3A")),(1,hx("38262E"))])
+def banc(c,x,y,w=430): box(c,x-w/2,y-330,w,340,hx("2F6B66"),44); box(c,x-w/2+24,y-306,w-48,220,hx("3A7F78"),30); box(c,x-w/2-10,y-70,w+20,110,hx("27585A"),34)
+def quai(c,t,txt_=" VALNEIGE "):
+    ciel(c); champs(c,0); box(c,-300,760,1700,40,hx("2C3152")); sh(c,[(-300,700),(540,560),(1400,700),(1400,780),(-300,780)],hx("39406B")); ln(c,[(-300,690),(540,550),(1400,690)],22,hx("EEF2FF")); [box(c,x,790,26,700,hx("2C3152")) for x in(60,1000)]
+    box(c,330,850,420,96,hx("24487A"),12); txt(c,txt_.strip(),540,918,58,(1,1,1)); [ln(c,[(x,790),(x,850)],8,hx("2C3152")) for x in(390,690)]
+    gv(c,1470,2300,[(0,hx("C3CDEC")),(1,hx("8792C2"))]); box(c,-300,1470,1700,14,hx("F0C64E"))
+def mer(c,t,k=1):
+    """k : 0 nuit, 1 lever du jour"""
+    gv(c,-300,1130,[(0,mix(hx("141A40"),hx("5F79B8"),k)),(.6,mix(hx("3A3F78"),hx("F0A98F"),k)),(1,mix(hx("5A5A92"),hx("FFDDA0"),k))]); el(c,540,1080,120,120,hx("FFF0C0"),k); [sh(c,[(x+t*8-110,y),(x+t*8-40,y-26),(x+t*8+40,y-20),(x+t*8+120,y),(x+t*8,y+12)],(1,.93,.9),.5*k) for x,y in((180,420),(760,560),(420,250))]
+    gv(c,1130,1500,[(0,mix(hx("3A4A86"),hx("E9A98C"),k)),(.35,mix(hx("2C3A72"),hx("5C86B4"),k)),(1,mix(hx("22305E"),hx("3C6C9A"),k))])
+    for r in range(7):
+        y=1150+r*r*8; [ln(c,[(x+60*sin(t*.7+r+i),y),(x+90+40*r*.4+60*sin(t*.7+r+i),y)],3+r*.8,(1,.95,.85),.5) for i,x in enumerate(range(-100,1200,170+r*20))]
+    a=22*sin(t*1.1); P=[(-300,2300),(-300,1480+a)]+[(x,1490+a+14*sin(x*.012+t)) for x in range(-200,1400,80)]+[(1400,2300)]; c.move_to(*P[0]); [c.line_to(*q) for q in P[1:]]; c.close_path(); src(c,mix(hx("8A84A8"),hx("EBD0A4"),k)); c.fill(); cu(c,[(x,1486+a+14*sin(x*.012+t)) for x in range(-200,1400,80)],16,(1,1,1),.85)
+def atelier(c,t):
+    gv(c,-300,1500,[(0,hx("4A3430")),(1,hx("6E4C3E"))]); [ln(c,[(x,-300),(x,1500)],6,hx("3A2824"),.6) for x in range(-100,1300,150)]
+    for r in range(3): box(c,90,430+r*200,900,20,hx("8A5F42"),5); [box(c,120+j*74+10*rn(j,r),430+r*200-(90+50*rn(j,r+5)),46+14*rn(j,r+9),90+50*rn(j,r+5),mix(hx(("8E4A3A","4E6A6A","A8824A","5A4A6E")[(j+r)%4]),(0,0,0),.1),5) for j in range(11) if rn(j,r+20)>.22]
+    gv(c,1480,2300,[(0,hx("5A3E34")),(1,hx("33231F"))]); box(c,120,1190,840,46,hx("A87448"),8); [box(c,x,1230,44,330,hx("7E5434")) for x in(160,880)]
+def lanterne(c,x,y): ln(c,[(x,-400),(x,y-80)],6,hx("20181C")); el(c,x,y,50,60,hx("FFD98A")); box(c,x-34,y-84,68,24,hx("2A2024"),8); box(c,x-34,y+52,68,18,hx("2A2024"),6)
