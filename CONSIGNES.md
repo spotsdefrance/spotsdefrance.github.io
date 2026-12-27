@@ -12,6 +12,7 @@
 - Astuces : 22 à 26 programmées du 30/12 au 03/01 à 17 h. La 21 est à refaire (essai en vraie 3D, texte réécrit, voix `fabien`). Le créneau du 29/12 est libre.
 - Découvertes Insolites : 9 films programmés du 27/12 au 03/01 (`drone.json`).
 - Eliott trouve le fond bon mais la forme mauvaise, et les phrases « pas du tout françaises ». NE PLUS FABRIQUER de vidéo dans l'ancien style : attendre qu'il valide l'essai.
+- Essai 3D : `astuce/videos/21b.mp4`, outils dans `astuce/3d/` (s3d.py = objets et rendus Blender/Cycles, film.py = montage, p.json = texte, fab.wav + fab.txt = voix de référence CC0 à transcription corrigée). Compter environ 2 min par image à K=.8 SPP=36. Ne l'envoyer que si Eliott dit oui.
 - Vues : espacer les sorties marche (chaque Gus isolé fait 700 à 1 250 vues, contre 3 à 6 en lot). Les astuces restent entre 0 et 4 : c'est le format qui ne prend pas.
 
 ## RYTHME ET PROGRAMMATION (validé par Eliott le 24/12) : lire en premier
