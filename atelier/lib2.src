@@ -1,0 +1,31 @@
+def pic(x,y,z0,z1,r0,seed,lean=(0,0),pw=1.25,m=None,n=260,M=300,det=1.0,st=.05,amp=1.,bout=.012):
+    P=[];Q=[]
+    for i in range(M):
+        t=i/(M-1);P.append(Vector((x+lean[0]*t**1.6+r0*.35*noise.noise(Vector((t*2.2,seed,0))),y+lean[1]*t**1.6+r0*.35*noise.noise(Vector((t*2.2,seed,7))),z0+(z1-z0)*t)));Q.append(r0*((1-t)**pw*.92+bout)*(1+.22*noise.noise(Vector((t*6,seed,3)))))
+    roche(P,Q,m,seed,det,st,n,amp);return P,Q
+def arche(a,b_,h,r0,seed,m=None,n=260,M=320,rm=.5,ex=3.,st=.05,amp=1.):
+    a,b_=Vector(a),Vector(b_);P=[];Q=[]
+    for i in range(M):
+        t=i/(M-1);p=a.lerp(b_,t);p.z+=h*(1-abs(2*t-1)**ex);p+=Vector((noise.noise(Vector((t*3,seed,1))),noise.noise(Vector((t*3,seed,5))),noise.noise(Vector((t*3,seed,9)))))*r0*.7;P.append(p);Q.append(r0*(rm+(1-rm)*abs(2*t-1)**1.6)*(1+.25*noise.noise(Vector((t*7,seed,2)))))
+    cu=[0.]
+    for i in range(1,M):cu.append(cu[-1]+(P[i]-P[i-1]).length)
+    u_=np.linspace(0,cu[-1],M);P=[Vector([float(np.interp(v,cu,[p[k] for p in P])) for k in range(3)]) for v in u_];Q=[float(v) for v in np.interp(u_,cu,Q)];roche(P,Q,m,seed,1.0,st,n,amp);return P,Q
+def sol(hf,m,y0=5,y1=1500,nx=420,ny=420,ouv=.95): # terrain en hauteur hf(x,y), plus fin pres de la camera
+    V=[];F=[]
+    for j in range(ny):
+        y=y0*(y1/y0)**(j/(ny-1))
+        for i in range(nx):x=(i/(nx-1)-.5)*2*(y*ouv+20);V.append((x,y,hf(x,y)))
+    for j in range(ny-1):F+=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for i in range(nx-1)]
+    return put(mk(V,F,m,True))
+def cristal(m,seed,n=9): # bouquet de prismes a six faces
+    random.seed(seed);V=[];F=[]
+    for i in range(n):
+        d=(Vector((random.gauss(0,.42),random.gauss(0,.42),1)) if i else Vector((.05,0,1))).normalized();l=random.uniform(.8,2.2) if i else 2.9;r=l*random.uniform(.10,.15);u=d.orthogonal().normalized();v=d.cross(u);b=len(V);p=Vector((random.gauss(0,.25),random.gauss(0,.25),-.2))
+        for q,rr in((p,r*.8),(p+d*l*.8,r)):V+=[tuple(q+(u*math.cos(k*1.0472)+v*math.sin(k*1.0472))*rr) for k in range(6)]
+        V.append(tuple(p+d*l+u*r*.2));F+=[(b+k,b+(k+1)%6,b+6+(k+1)%6,b+6+k) for k in range(6)]+[(b+6+k,b+6+(k+1)%6,b+12) for k in range(6)]
+    return mk(V,F,m)
+def rayon():
+    bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
+    def f(x,y,z=400):
+        ok,loc,nn,*_=sc.ray_cast(dg,Vector((x,y,z)),Vector((0,0,-1)));return (loc,nn) if ok else (None,None)
+    return f

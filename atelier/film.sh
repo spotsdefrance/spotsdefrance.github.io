@@ -1,0 +1,2 @@
+# film.sh dossier : rend la boucle de 4 min
+cd /home/claude/m5; rm -f $1/v.mp4; ./monde2 $1 7200 | ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1920x1080 -r 30 -i - -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -preset veryfast -crf 20 -maxrate 5000k -bufsize 10000k -bf 0 -g 60 -sc_threshold 0 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -video_track_timescale 30000 $1/tmp.mp4 && [ "$(ffprobe -v error -show_entries stream=nb_frames -of csv=p=0 $1/tmp.mp4)" = 7200 ] && mv $1/tmp.mp4 $1/v.mp4 && echo "FILM $1 ok"
