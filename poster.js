@@ -4,11 +4,11 @@
 // 3) valider('slug') : met l'heure, controle la date et programme. Un rechargement de la page efface tout ce code.
 window.S=ms=>new Promise(r=>setTimeout(r,ms));window.q=s=>document.querySelector(s);window.vis=s=>[...document.querySelectorAll(s)].find(b=>b.offsetParent);
 window.jusqua=async(f,ms,nom)=>{const t=Date.now();while(Date.now()-t<ms){const v=await f();if(v)return v;await S(400)}throw new Error('délai dépassé : '+nom)};
-window.RAW='https://raw.githubusercontent.com/spotsdefrance/spotsdefrance.github.io/';window.FIN='ytcp-video-share-dialog,ytcp-uploads-still-processing-dialog';window.MOIS=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];window.etat=window.etat||{};
+window.COM=window.COM||'slowcorner';/* mettre ici le hash du dernier commit : la branche peut rester en cache 5 min */window.RAW='https://raw.githubusercontent.com/spotsdefrance/spotsdefrance.github.io/';window.FIN='ytcp-video-share-dialog,ytcp-uploads-still-processing-dialog';window.MOIS=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];window.etat=window.etat||{};
 window.fermer=async()=>{const c=[...document.querySelectorAll(FIN)].flatMap(d=>[...d.querySelectorAll('#close-button,#close-icon-button')]).find(x=>x.offsetParent);if(c){c.click();await S(1800)}};
 window.preparer=async k=>{const e=etat[k]={etape:'début'};try{
  if(!location.pathname.includes('UCyceQuXbA7ahTiZ7mLeErIA'))throw new Error('mauvaise chaîne');
- const v=(await(await fetch(RAW+'slowcorner/file.json?'+Date.now())).json()).find(x=>x.slug===k);if(!v||v.statut!=='à publier')throw new Error('absente ou déjà envoyée');
+ const v=(await(await fetch(RAW+COM+'/file.json?'+Date.now())).json()).find(x=>x.slug===k);if(!v||v.statut!=='à publier')throw new Error('absente ou déjà envoyée');
  if(new Date(v.sortie.replace(' ','T'))<new Date(Date.now()+1800000))throw new Error('sortie passée ou trop proche');
  if(vis('ytcp-uploads-dialog #title-textarea #textbox'))throw new Error('une fiche est déjà ouverte');
  e.etape='lecture';const P=[];for(let i=0;i<v.parts;i++){const r=await fetch(RAW+'slowcorner-depot/'+k+'_'+String(i).padStart(2,'0')+'?'+v.sha);if(!r.ok)throw new Error('morceau '+i+' : '+r.status);P.push(await r.arrayBuffer())}
@@ -31,6 +31,8 @@ window.preparer=async k=>{const e=etat[k]={etape:'début'};try{
 window.valider=async k=>{const e=etat[k];try{if(!e||e.etape!=='CLIQUER LE JOUR')throw new Error('preparer() pas terminé');
  const i=vis('#time-of-day-container input');i.focus();i.select();document.execCommand('insertText',false,e.heure);await S(500);i.dispatchEvent(new Event('change',{bubbles:true}));i.blur();await S(1500);
  const D=vis('#datepicker-trigger').innerText.trim().toLowerCase(),H=vis('#time-of-day-container input').value;if(!D.startsWith(e.attendu)||!D.includes(String(e.annee))||H!==e.heure)throw new Error('date ou heure fausse : '+D+' '+H);
- const b=q('ytcp-uploads-dialog #done-button');if(!/programmer/i.test(b.innerText))throw new Error('bouton inattendu : '+b.innerText);b.click();e.etape='programmation';
+ const b=q('ytcp-uploads-dialog #done-button');if(!/programmer/i.test(b.innerText))throw new Error('bouton inattendu : '+b.innerText);b.click();e.etape='programmation';await S(3500);
+ // avis habituel, sans probleme signale : on l'accepte car la sortie est plus tard ; tout autre avis arrete tout
+ const w=vis('ytcp-prechecks-warning-dialog #primary-action-button');if(w){const x=[...document.querySelectorAll('tp-yt-paper-dialog')].filter(d=>d.offsetParent&&d.innerText.includes('cours de vérification'));if(!x.length)throw new Error('avis inconnu : le lire sur une capture');w.click();e.avis='vérification en cours'}
  await jusqua(()=>[...document.querySelectorAll(FIN)].some(d=>d.innerText.includes(e.titre.slice(0,20))),120000,'confirmation');e.etape='programmée';e.texte=[...document.querySelectorAll(FIN)].map(d=>d.innerText).join(' ').replace(/\s+/g,' ').slice(0,200);await S(1500);await fermer()}catch(x){e.erreur=String(x)}return e};
 'prêt'
