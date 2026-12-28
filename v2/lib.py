@@ -41,8 +41,10 @@ def fig(c,x,y,k,p,hl=(-95,-150),hr=(95,-150),lean=0,tilt=0,eyes='o',brow=0,mouth
         hip=(s*40,-150+dy); kn=(s*(44+26*assis)+f*.4,-82-up*.7-14*assis); an=(s*(42+14*assis)+f,-22-up)
         if not p.get('robe'):
             ln(c,[hip,kn,(an[0],an[1]-26)],56,p['bas'])
-            if s>0 and p.get('sock'): ln(c,[(an[0],an[1]-34),an],38,OR)
-        else: ln(c,[kn,an],34,p['peau'])
+            if s>0 and p.get('sock'): ln(c,[(an[0]+(kn[0]-an[0])*min(1,p.get('sockh',34)/90),an[1]-p.get('sockh',34)),an],38+(4 if p.get('sockh') else 0),OR); p.get('sockh') and ln(c,[(an[0]-24,an[1]-p['sockh']),(an[0]+24,an[1]-p['sockh'])],16,mix(OR,(0,0,0),.18))
+        else:
+            ln(c,[kn,an],34,p['peau'])
+            if s>0 and p.get('sock'): ln(c,[(kn[0]*.6+an[0]*.4,kn[1]*.6+an[1]*.4),an],38,OR)
         el(c,an[0]+s*8*(pas is None)+(12 if pas is not None else 0),an[1]+10,40,21,p['chau'])
     c.translate(0,dy); c.translate(0,-150); c.rotate(lean); c.translate(0,150)
     S=[(-84,-318+so),(84,-318+so)]; T=[hl,hr]

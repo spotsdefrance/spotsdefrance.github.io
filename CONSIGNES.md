@@ -8,6 +8,11 @@
 - Phrase de fin, mot pour mot : « La suite sur mon compte » (jamais « La suite est sur mon compte »).
 - Fabriquer : textes dans scen.json ; `voix3.py` à relancer pour CHAQUE épisode (un seul processus pour tout sature la mémoire et devient dix fois plus lent) ; `faux.py` + `EPS=faux.json film.py n p .16` pour voir les plans avant d'avoir la voix ; `film.py n v` pour la vidéo.
 
+## Ce qui marche (28/12, à appliquer)
+- Gus : 690 à 1 435 vues dès que les sorties sont espacées, à 12 h, 17 h et 20 h. 58 % des gens balaient, et ceux qui restent regardent environ 72 % (miroir) : c'est la première seconde qu'il faut gagner. Ouvrir sur une image étonnante et une phrase qui intrigue sans connaître l'histoire, changer de plan toutes les 2 à 3 s, rester sous 1 min.
+- Astuces : du 25 au 27/12, les trois sorties de 12 h ont fait 564, 1 253 et 1 207 vues (musique, lacets, banane), les cinq sorties de 17 h et 20 h entre 1 et 6. Le sujet compte moins que la place dans la journée : préférer une seule astuce par jour, à 12 h (à confirmer avec les sorties uniques de 17 h du 30/12 au 03/01).
+- Limite YouTube du 28/12 à 4 h : « Limite quotidienne de mises en ligne atteinte » après 9 envois le 27/12 à 15 h 48. Compter 9 envois par 24 h, pas 10, et ne pas cliquer sur « Valider ».
+
 # Atelier de « Gus et sa chaussette »
 
 ## ÉTAT AU 27/12, 16 h : lire en premier
