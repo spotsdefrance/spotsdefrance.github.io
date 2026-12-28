@@ -41,7 +41,7 @@ Prix en euros, TTC. Paiement unique, sans abonnement. Accès à vie, mises à jo
 
 ## Pack, les neuf cartes
 - Prix : 39,90 €
-- Contenu : plus de 8600 lieux, les neuf cartes pour toute la France avec un seul code (112,10 € si on les achète une par une)
+- Contenu : plus de 8700 lieux, les neuf cartes pour toute la France avec un seul code (112,10 € si on les achète une par une)
 
 ## Réduction
 - −20 % sur la première carte avec le code BIENVENUE
