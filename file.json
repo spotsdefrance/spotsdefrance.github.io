@@ -76,18 +76,22 @@
   "dossier": "s8",
   "titre": "Treetop Village at Night | Giant Trees, Lanterns & Rope Bridges | 3 Hours Fantasy Ambience",
   "sortie": "2026-12-29 12:00",
-  "statut": "à publier",
+  "statut": "programmée",
   "description": "High between colossal trees, a small village lights its lanterns. Rope bridges sway above the mist, windows glow under thatched roofs and fireflies drift through the blue night.\n\nThree hours to sleep, study, read or dream.\nSound: soft crickets, a distant owl, creaking wood and bamboo chimes. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#fantasyambience #forestambience #sleepsounds",
   "parts": 2,
-  "sha": "5a9b5c7b941f451c"
+  "sha": "5a9b5c7b941f451c",
+  "lien": "https://youtu.be/AaLx-mMFjHE",
+  "envoi": "2026-12-28 23:28"
  },
  {
   "slug": "glace",
   "dossier": "s6",
   "titre": "Frozen Canyon Under the Aurora | Ice Arches & Glowing Crystals | 3 Hours Winter Ambience",
   "sortie": "2026-12-29 21:00",
-  "statut": "en fabrication",
-  "description": "A silent canyon of blue ice, a frozen lake like a mirror and northern lights above the arches. Snow falls slowly and crystals glow along the shore.\n\nThree hours to relax, focus, read or fall asleep.\nSound: cold soft wind, deep ice cracks and delicate crystal chimes. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#winterambience #northernlights #sleepsounds"
+  "statut": "à publier",
+  "description": "A silent canyon of blue ice, a frozen lake like a mirror and northern lights above the arches. Snow falls slowly and crystals glow along the shore.\n\nThree hours to relax, focus, read or fall asleep.\nSound: cold soft wind, deep ice cracks and delicate crystal chimes. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#winterambience #northernlights #sleepsounds",
+  "parts": 2,
+  "sha": "83a85b690c54dc51"
  },
  {
   "slug": "desert",
