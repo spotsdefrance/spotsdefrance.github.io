@@ -23,7 +23,7 @@ Sauver chaque nouveau sN.py, pN.py, nN.py, scene.txt dans atelier/, commit et pu
 Scènes 1 à 5 : p2, s1, s3, s5 utilisent des sprites (pose.py, meduse.py, phenix.py, tortue.py) à recalculer si besoin.
 
 ## Envoyer : poster.js (mode d'emploi en tête du fichier)
-`clic` est dans le repère de la page (`fenetre`) : multiplier par largeur de capture / largeur de fenetre (1032/826 le 28/12), et vérifier sur la capture. Après un push, laisser environ 1 minute à raw.githubusercontent.com.
+`clic` est dans le repère de la page (`fenetre`) : multiplier par largeur de capture / largeur de fenetre (1032/826 le 28/12), et vérifier sur la capture. Après un push, laisser jusqu'à 5 minutes à raw.githubusercontent.com.
 Après un `sh livre.sh`, `python3 pret.py journal.log` reporte parts et sha dans file.json.
 Limite YouTube : environ 9 envois par 24 h glissantes. « Limite quotidienne atteinte » : attendre, ne jamais cliquer sur « Valider », ne pas contourner.
 Avertissement, validation d'identité, réclamation ou blocage : tout arrêter et le dire.
