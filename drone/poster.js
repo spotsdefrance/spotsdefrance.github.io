@@ -31,7 +31,8 @@ window.preparer = async n => {
     e.lien = (await jusqua(() => [...document.querySelectorAll('ytcp-uploads-dialog a')].map(a => a.href).find(h => /\/shorts\/|youtu\.be\//.test(h)), 120000, 'lien'));
     if (T.innerText.trim() !== v.titre || !De.innerText.startsWith(v.description.slice(0, 20)) || k.getAttribute('aria-checked') !== 'true') throw new Error('fiche mal remplie : ' + T.innerText);
     document.activeElement.blur(); document.body.click(); await S(600);
-    await jusqua(() => /termin|Traitement|Vérification|HD/i.test(q('ytcp-uploads-dialog .progress-label')?.innerText || ''), 240000, 'fin envoi');
+    // attendre la fin des vérifications (10 min) : avant, YouTube affiche un avertissement au moment de programmer
+    await jusqua(() => /Vérifications terminées/i.test(q('ytcp-uploads-dialog .progress-label')?.innerText || ''), 1500000, 'fin des vérifications'); e.controle = q('ytcp-uploads-dialog .progress-label').innerText.trim(); if (!/Aucun problème/i.test(e.controle)) throw new Error('vérification : ' + e.controle);
     for (let j = 0; j < 3; j++) { q('ytcp-uploads-dialog #next-button').click(); await S(1500); }
     if (!v.sortie) throw new Error('pas de date de sortie dans drone.json');
     const [jour, heure] = v.sortie.split(' '), [A, M, J] = jour.split('-').map(Number);
