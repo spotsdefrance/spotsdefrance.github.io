@@ -1,0 +1,122 @@
+{
+ "aiguilhe": {
+  "nom": "Rocher d'Aiguilhe",
+  "dep": "Haute-Loire",
+  "mus": "sombre",
+  "nuit": 0.3,
+  "cam": {
+   "T0": 3.5,
+   "d1": 300,
+   "d2": 135,
+   "az0": -20,
+   "az1": 165,
+   "el": 20,
+   "h": 12,
+   "dx": -7,
+   "dy": 5
+  },
+  "dit": [
+   [
+    "On l'a jetée du haut de ce rocher. Et elle a survécu.",
+    [
+     "On l'a jetée",
+     "du haut de ce rocher.",
+     "Et elle a survécu."
+    ],
+    0.25
+   ],
+   [
+    "Deux fois, dit la légende. La troisième, par orgueil, elle a sauté. Et elle en est morte.",
+    [
+     "Deux fois,",
+     "dit la légende.",
+     "La troisième,",
+     "par orgueil, elle a sauté.",
+     "Et elle en est morte."
+    ],
+    0.25
+   ],
+   [
+    "Quelle légende se cache près de chez toi ?",
+    [
+     "Quelle légende se cache",
+     "près de chez toi ?"
+    ],
+    0.12
+   ],
+   [
+    "Lien sur ma chaîne.",
+    [
+     "Lien sur ma chaîne."
+    ],
+    0
+   ]
+  ],
+  "env": {
+   "ROCHE": 75,
+   "FEN": 0
+  }
+ },
+ "cordouan": {
+  "nom": "Phare de Cordouan",
+  "dep": "Gironde",
+  "mus": "mystere",
+  "nuit": 0.25,
+  "cam": {
+   "T0": 3.5,
+   "d1": 230,
+   "d2": 112,
+   "az0": -60,
+   "az1": 92,
+   "el": 13,
+   "h": 24,
+   "dx": -3,
+   "dy": -6
+  },
+  "dit": [
+   [
+    "En pleine mer, un appartement attend le roi depuis trois cent cinquante ans.",
+    [
+     "En pleine mer,",
+     "un appartement",
+     "attend le roi",
+     "depuis 350 ans."
+    ],
+    0.25
+   ],
+   [
+    "Il y a du marbre, et une cheminée. Mais aucun roi n'est jamais venu.",
+    [
+     "Il y a du marbre,",
+     "et une cheminée.",
+     "Mais aucun roi",
+     "n'est jamais venu."
+    ],
+    0.25
+   ],
+   [
+    "Des phares à découvrir, j'en ai placé deux cent soixante-dix sur une carte.",
+    [
+     "Des phares à découvrir,",
+     "j'en ai placé 270",
+     "sur une carte."
+    ],
+    0.12
+   ],
+   [
+    "Lien sur ma chaîne.",
+    [
+     "Lien sur ma chaîne."
+    ],
+    0
+   ]
+  ],
+  "env": {
+   "FEN": 0,
+   "MER": 3.2,
+   "COR": 11
+  },
+  "bin": "t_new",
+  "credit": "Images : IGN, NASA. Mer recréée à marée haute."
+ }
+}
