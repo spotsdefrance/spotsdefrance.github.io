@@ -57,7 +57,7 @@ def pose(F,I,a=1.):
     if a<1:A=(A*a).astype(np.uint16)
     F[y0:y1]=((I[y0:y1,:,:3]*A+F[y0:y1]*(255-A))//255).astype(np.uint8)
 def film(n,seul=None):
-    P=json.load(open('lieux.json'))[n];I=json.load(open(f'd/{n}/info.json'));z=I['z']+P.get('dz',0);v,sub,tv=voix(n,P);TT=round(tv+P.get('fin',1.5),2);tc=sub[-1][0]-.1;K=dict(P.get('cam',{}));K['TT']=TT;T0=K.get('T0',4.0);N=cam(f'd/{n}/cam.bin',I['la'],I['lo'],z,**K)-1;mix(n,P,v,N/30,T0)
+    P=json.load(open('lieux.json'))[n];I=json.load(open(f'd/{n}/info.json'));z=P.get('z',I['z'])+P.get('dz',0);v,sub,tv=voix(n,P);TT=round(tv+P.get('fin',1.5),2);tc=sub[-1][0]-.1;K=dict(P.get('cam',{}));K['TT']=TT;T0=K.get('T0',4.0);N=cam(f'd/{n}/cam.bin',I['la'],I['lo'],z,**K)-1;mix(n,P,v,N/30,T0)
     json.dump([sub,TT],open(f'd/{n}/sub.json','w'));print(n,'durée',TT,'images',N)
     if seul=='son':return
     C=[(a,b,cadre(x)) for a,b,x in sub];NM=nom(P);CA=carte();ENV={**os.environ,**{k:str(x) for k,x in P.get('env',{}).items()}};W,H=1080,1920

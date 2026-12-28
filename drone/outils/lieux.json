@@ -64,14 +64,14 @@
   "nuit": 0.25,
   "cam": {
    "T0": 3.5,
-   "d1": 230,
-   "d2": 112,
-   "az0": -60,
-   "az1": 92,
-   "el": 13,
-   "h": 24,
-   "dx": -3,
-   "dy": -6
+   "d1": 165,
+   "d2": 98,
+   "az0": -85,
+   "az1": 40,
+   "el": 12,
+   "h": 29,
+   "dx": -3.07,
+   "dy": -8.49
   },
   "dit": [
    [
@@ -113,10 +113,9 @@
   ],
   "env": {
    "FEN": 0,
-   "MER": 3.2,
-   "COR": 11
+   "MER": 3.2
   },
-  "bin": "t_new",
-  "credit": "Images : IGN, NASA. Mer recréée à marée haute."
+  "bin": "t",
+  "credit": "Images : IGN, NASA. Mer et tour recréées, d’après le relief laser."
  }
 }
