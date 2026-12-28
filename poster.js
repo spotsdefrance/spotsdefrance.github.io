@@ -33,6 +33,6 @@ window.valider=async k=>{const e=etat[k];try{if(!e||e.etape!=='CLIQUER LE JOUR')
  const D=vis('#datepicker-trigger').innerText.trim().toLowerCase(),H=vis('#time-of-day-container input').value;if(!D.startsWith(e.attendu)||!D.includes(String(e.annee))||H!==e.heure)throw new Error('date ou heure fausse : '+D+' '+H);
  const b=q('ytcp-uploads-dialog #done-button');if(!/programmer/i.test(b.innerText))throw new Error('bouton inattendu : '+b.innerText);b.click();e.etape='programmation';await S(3500);
  // avis habituel, sans probleme signale : on l'accepte car la sortie est plus tard ; tout autre avis arrete tout
- const w=vis('ytcp-prechecks-warning-dialog #primary-action-button');if(w){const x=[...document.querySelectorAll('tp-yt-paper-dialog')].filter(d=>d.offsetParent&&d.innerText.includes('cours de vérification'));if(!x.length)throw new Error('avis inconnu : le lire sur une capture');w.click();e.avis='vérification en cours'}
+ const w=vis('ytcp-prechecks-warning-dialog #primary-action-button');if(w){if(!q('ytcp-prechecks-warning-dialog').innerText.includes('toujours en cours de vérification'))throw new Error('avis inconnu : le lire sur une capture');w.click();e.avis='vérification en cours'}
  await jusqua(()=>[...document.querySelectorAll(FIN)].some(d=>d.innerText.includes(e.titre.slice(0,20))),120000,'confirmation');e.etape='programmée';e.texte=[...document.querySelectorAll(FIN)].map(d=>d.innerText).join(' ').replace(/\s+/g,' ').slice(0,200);await S(1500);await fermer()}catch(x){e.erreur=String(x)}return e};
 'prêt'
