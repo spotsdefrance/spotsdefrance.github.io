@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartes de France : urbex légal, grottes, baignades, phares | Spots de France</title>
-<meta name="description" content="Neuf cartes de lieux à voir en France, région par région : urbex légal, grottes, cascades, phares, menhirs, sauts, via ferrata, épaves et lieux de légende.">
+<meta name="description" content="Douze cartes de lieux à voir en France, région par région : urbex légal, châteaux forts, points de vue, grottes, cascades, phares, menhirs, arbres, via ferrata, épaves et légendes.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Spots de France">
-<meta property="og:title" content="Spots de France · Neuf cartes de lieux à voir, région par région">
+<meta property="og:title" content="Spots de France · Douze cartes de lieux à voir, région par région">
 <meta property="og:description" content="Urbex légal, grottes, baignades et cascades, phares, menhirs, sauts, via ferrata, épaves et légendes : positions GPS et fiches, partout en France.">
 <meta property="og:url" content="https://spots-de-france.fr/">
 <meta property="og:image" content="https://spots-de-france.fr/og-urbex.jpg">
@@ -76,7 +76,7 @@ html{scroll-behavior:smooth}#choisir{scroll-margin-top:20px}
 .label .n small{font:500 15px/1 Archivo,sans-serif;color:var(--brun);margin-left:6px}
 .label p{grid-column:1/-1;margin:0;color:var(--brun);max-width:32em}
 .go{justify-self:start;margin-top:12px;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--rouge);color:#fff8ee;font-weight:650}
-.g .go{background:#7b4a27}.e .go{background:#2b6470}.p .go{background:#23466e}.m .go{background:#4f6128}.j .go{background:#a8480f}.v .go{background:#5b4470}.n .go{background:#8a2f5c}.l .go{background:#4a3a63}
+.g .go{background:#7b4a27}.e .go{background:#2b6470}.p .go{background:#23466e}.m .go{background:#4f6128}.j .go{background:#a8480f}.v .go{background:#5b4470}.n .go{background:#8a2f5c}.l .go{background:#4a3a63}.mapcard.c .go{background:#8c2f1c}.mapcard.b .go{background:#1f5f78}.mapcard.a .go{background:#3f6325}
 .label .pr{color:var(--encre);font-weight:600}
 .go{transition:transform .12s,box-shadow .12s,filter .12s;box-shadow:0 2px 0 rgba(30,16,8,.45)}.mapcard:hover .go,a.go:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 4px 0 rgba(30,16,8,.45)}.mapcard:active .go,a.go:active{transform:translateY(2px);box-shadow:none}.mapcard .n small{display:inline}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -131,7 +131,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
 <section class="open">
   <div class="wrap">
     <h1 class="wide">Sors de la carte postale.</h1>
-    <p>Forts oubliés, gouffres, cascades, épaves, châteaux hantés. Spots de France réunit près de <span id="tot">9 000</span> lieux à voir en vrai, placés sur la carte.</p>
+    <p>Forts oubliés, gouffres, cascades, épaves, châteaux hantés. Spots de France réunit plus de <span id="tot">16 300</span> lieux à voir en vrai, placés sur la carte.</p>
     <a class="go" href="#choisir">Choisir ma carte</a>
     <p class="sur">Un seul paiement, sans abonnement. <a href="/carte/?t=urbex&amp;lieu=b41">Voir un lieu offert</a></p>
   </div>
@@ -149,7 +149,7 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
 
   <section class="intro" id="choisir">
     <h2 class="wide">Choisis ta carte.</h2>
-    <p>Neuf façons de parcourir la France. Touche une maquette pour ouvrir sa carte.</p>
+    <p>Douze façons de parcourir la France. Touche une maquette pour ouvrir sa carte.</p>
   </section>
 
   <section class="maps" id="cartes" aria-label="Les cartes">
@@ -234,13 +234,40 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
         <span class="go">Entrer dans la légende</span>
       </div>
     </a>
+    <a class="mapcard c" href="/carte/?t=chateaux" aria-label="Ouvrir la carte des châteaux forts">
+      <div class="scene" data-k="chateaux"><picture><source type="image/avif" srcset="/img/maq-chateaux.avif"><img src="/img/m-chateaux-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="label">
+        <h2 class="wide">Châteaux forts</h2><div class="n"><span data-total="chateaux">1 316</span><small>lieux</small></div>
+        <p>Forteresses, donjons, citadelles et ruines perchées du Moyen Âge.</p>
+        <p class="pr">9,90 € toute la France</p>
+        <span class="go">Trouver un château</span>
+      </div>
+    </a>
+    <a class="mapcard b" href="/carte/?t=vues" aria-label="Ouvrir la carte des points de vue">
+      <div class="scene" data-k="vues"><picture><source type="image/avif" srcset="/img/maq-vues.avif"><img src="/img/m-vues-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="label">
+        <h2 class="wide">Points de vue</h2><div class="n"><span data-total="vues">4 327</span><small>lieux</small></div>
+        <p>Belvédères et tables d’orientation, avec la distance à la route.</p>
+        <p class="pr">9,90 € toute la France</p>
+        <span class="go">Trouver une vue</span>
+      </div>
+    </a>
+    <a class="mapcard a" href="/carte/?t=arbres" aria-label="Ouvrir la carte des arbres remarquables">
+      <div class="scene" data-k="arbres"><picture><source type="image/avif" srcset="/img/maq-arbres.avif"><img src="/img/m-arbres-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="label">
+        <h2 class="wide">Arbres remarquables</h2><div class="n"><span data-total="arbres">1 911</span><small>arbres</small></div>
+        <p>Chênes creux, tilleuls de Sully, arbres de la Liberté et géants.</p>
+        <p class="pr">4,90 € toute la France</p>
+        <span class="go">Trouver un arbre</span>
+      </div>
+    </a>
   </section>
 
   <!--PACK--><section class="pack" id="pack">
-    <div><h2 class="wide">Les neuf cartes, un seul code</h2>
-    <p>Près de 9 000 lieux dans toute la France. Tu paies une fois, et les lieux ajoutés plus tard sont compris.</p>
-    <p class="px"><b class="wide">39,90 €</b><span>Achetées une par une, elles coûtent 112,10 €.</span></p>
-    <a class="go" href="https://payhip.com/b/Z5drz" rel="noopener">Débloquer les neuf cartes</a><p class="pt">Carte bancaire ou PayPal. Ton code s'affiche juste après le paiement.</p></div>
+    <div><h2 class="wide">Les douze cartes, un seul code</h2>
+    <p>Plus de 16 300 lieux dans toute la France. Tu paies une fois, et les lieux ajoutés plus tard sont compris.</p>
+    <p class="px"><b class="wide">39,90 €</b><span>Achetées une par une, elles coûtent 136,80 €.</span></p>
+    <a class="go" href="https://payhip.com/b/Z5drz" rel="noopener">Débloquer les douze cartes</a><p class="pt">Carte bancaire ou PayPal. Ton code s'affiche juste après le paiement.</p></div>
     <div class="pile" aria-hidden="true"><picture><source type="image/avif" srcset="/img/maq-grottes.avif"><img src="/img/m-grottes-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-eau.avif"><img src="/img/m-eau-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-legendes.avif"><img src="/img/m-legendes-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-epaves.avif"><img src="/img/m-epaves-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-urbex.avif"><img src="/img/m-urbex-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-phares.avif"><img src="/img/m-phares-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-grimpe.avif"><img src="/img/m-grimpe-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-megalithes.avif"><img src="/img/m-megalithes-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="/img/maq-sauts.avif"><img src="/img/m-sauts-12.webp" width="860" height="654" alt="" loading="lazy" decoding="async"></picture></div>
   </section><!--/PACK-->
 
@@ -284,6 +311,9 @@ footer{background:var(--table);padding:28px 0 44px;color:var(--brun);font-size:1
     <h3><a href="/grimpe/">Via ferrata et escalade</a></h3><div class="deplinks reglinks"><!--REGS-grimpe--><a href="/grimpe/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>1185</small></a><a href="/grimpe/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>181</small></a><a href="/grimpe/bretagne/">Bretagne <small>61</small></a><a href="/grimpe/centre-val-de-loire/">Centre-Val de Loire <small>26</small></a><a href="/grimpe/corse/">Corse <small>141</small></a><a href="/grimpe/grand-est/">Grand Est <small>134</small></a><a href="/grimpe/hauts-de-france/">Hauts-de-France <small>20</small></a><a href="/grimpe/normandie/">Normandie <small>56</small></a><a href="/grimpe/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>228</small></a><a href="/grimpe/occitanie/">Occitanie <small>716</small></a><a href="/grimpe/pays-de-la-loire/">Pays de la Loire <small>56</small></a><a href="/grimpe/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>1002</small></a><a href="/grimpe/ile-de-france/">Île-de-France <small>165</small></a><!--/REGS-grimpe--></div>
     <h3><a href="/epaves/">Épaves</a></h3><div class="deplinks reglinks"><!--REGS-epaves--><a href="/epaves/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>17</small></a><a href="/epaves/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>6</small></a><a href="/epaves/bretagne/">Bretagne <small>57</small></a><a href="/epaves/centre-val-de-loire/">Centre-Val de Loire <small>4</small></a><a href="/epaves/corse/">Corse <small>4</small></a><a href="/epaves/grand-est/">Grand Est <small>24</small></a><a href="/epaves/hauts-de-france/">Hauts-de-France <small>13</small></a><a href="/epaves/normandie/">Normandie <small>29</small></a><a href="/epaves/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>14</small></a><a href="/epaves/occitanie/">Occitanie <small>19</small></a><a href="/epaves/pays-de-la-loire/">Pays de la Loire <small>6</small></a><a href="/epaves/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>9</small></a><a href="/epaves/ile-de-france/">Île-de-France <small>6</small></a><!--/REGS-epaves--></div>
     <h3><a href="/legendes/">Lieux de légende</a></h3><div class="deplinks reglinks"><!--REGS-legendes--><a href="/legendes/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>77</small></a><a href="/legendes/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>35</small></a><a href="/legendes/bretagne/">Bretagne <small>81</small></a><a href="/legendes/centre-val-de-loire/">Centre-Val de Loire <small>14</small></a><a href="/legendes/corse/">Corse <small>3</small></a><a href="/legendes/grand-est/">Grand Est <small>51</small></a><a href="/legendes/hauts-de-france/">Hauts-de-France <small>23</small></a><a href="/legendes/normandie/">Normandie <small>32</small></a><a href="/legendes/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>44</small></a><a href="/legendes/occitanie/">Occitanie <small>56</small></a><a href="/legendes/pays-de-la-loire/">Pays de la Loire <small>48</small></a><a href="/legendes/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>32</small></a><a href="/legendes/ile-de-france/">Île-de-France <small>20</small></a><!--/REGS-legendes--></div>
+    <h3><a href="/chateaux/">Châteaux forts</a></h3><div class="deplinks reglinks"><!--REGS-chateaux--><a href="/chateaux/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>359</small></a><a href="/chateaux/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>136</small></a><a href="/chateaux/bretagne/">Bretagne <small>34</small></a><a href="/chateaux/centre-val-de-loire/">Centre-Val de Loire <small>62</small></a><a href="/chateaux/corse/">Corse <small>3</small></a><a href="/chateaux/grand-est/">Grand Est <small>119</small></a><a href="/chateaux/hauts-de-france/">Hauts-de-France <small>52</small></a><a href="/chateaux/normandie/">Normandie <small>67</small></a><a href="/chateaux/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>163</small></a><a href="/chateaux/occitanie/">Occitanie <small>190</small></a><a href="/chateaux/pays-de-la-loire/">Pays de la Loire <small>62</small></a><a href="/chateaux/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>37</small></a><a href="/chateaux/ile-de-france/">Île-de-France <small>32</small></a><!--/REGS-chateaux--></div>
+    <h3><a href="/vues/">Points de vue</a></h3><div class="deplinks reglinks"><!--REGS-vues--><a href="/vues/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>1093</small></a><a href="/vues/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>539</small></a><a href="/vues/bretagne/">Bretagne <small>137</small></a><a href="/vues/centre-val-de-loire/">Centre-Val de Loire <small>55</small></a><a href="/vues/corse/">Corse <small>95</small></a><a href="/vues/grand-est/">Grand Est <small>385</small></a><a href="/vues/hauts-de-france/">Hauts-de-France <small>138</small></a><a href="/vues/normandie/">Normandie <small>158</small></a><a href="/vues/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>295</small></a><a href="/vues/occitanie/">Occitanie <small>673</small></a><a href="/vues/pays-de-la-loire/">Pays de la Loire <small>106</small></a><a href="/vues/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>537</small></a><a href="/vues/ile-de-france/">Île-de-France <small>116</small></a><!--/REGS-vues--></div>
+    <h3><a href="/arbres/">Arbres remarquables</a></h3><div class="deplinks reglinks"><!--REGS-arbres--><a href="/arbres/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes <small>70</small></a><a href="/arbres/bourgogne-franche-comte/">Bourgogne-Franche-Comté <small>156</small></a><a href="/arbres/bretagne/">Bretagne <small>36</small></a><a href="/arbres/centre-val-de-loire/">Centre-Val de Loire <small>67</small></a><a href="/arbres/corse/">Corse <small>7</small></a><a href="/arbres/grand-est/">Grand Est <small>288</small></a><a href="/arbres/hauts-de-france/">Hauts-de-France <small>116</small></a><a href="/arbres/normandie/">Normandie <small>124</small></a><a href="/arbres/nouvelle-aquitaine/">Nouvelle-Aquitaine <small>41</small></a><a href="/arbres/occitanie/">Occitanie <small>44</small></a><a href="/arbres/pays-de-la-loire/">Pays de la Loire <small>33</small></a><a href="/arbres/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d&#x27;Azur <small>447</small></a><a href="/arbres/ile-de-france/">Île-de-France <small>482</small></a><!--/REGS-arbres--></div>
   </section>
 </div>
 </main>

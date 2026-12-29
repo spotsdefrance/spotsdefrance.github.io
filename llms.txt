@@ -1,6 +1,6 @@
 # Spots de France
 
-> Neuf cartes en ligne de lieux à voir en France : urbex légal (748 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés), grottes et cavités (556 lieux), baignades en eau douce et cascades (1438 lieux), phares (270 lieux), mégalithes (1132 lieux), via ferrata, escalade, canyons et accrobranches (3971 lieux), épaves de bateaux, d'avions et chars (208 lieux), lieux de légende (516 lieux : châteaux hantés, trésors, ponts du Diable, fées, géants, Templiers) et sauts et plongeons (164 lieux : falaises, canyons avec guide, plongeoirs publics, water jumps). Chaque lieu est placé sur la carte avec une fiche qui indique d'où vient sa position.
+> Douze cartes en ligne de lieux à voir en France : châteaux forts et ruines (1316 lieux), points de vue, belvédères et tables d'orientation (4327 lieux), arbres remarquables (1911 lieux), urbex légal (748 lieux : forts, bunkers, ruines, friches industrielles, villages abandonnés), grottes et cavités (556 lieux), baignades en eau douce et cascades (1438 lieux), phares (270 lieux), mégalithes (1132 lieux), via ferrata, escalade, canyons et accrobranches (3971 lieux), épaves de bateaux, d'avions et chars (208 lieux), lieux de légende (516 lieux : châteaux hantés, trésors, ponts du Diable, fées, géants, Templiers) et sauts et plongeons (164 lieux : falaises, canyons avec guide, plongeoirs publics, water jumps). Chaque lieu est placé sur la carte avec une fiche qui indique d'où vient sa position.
 
 Les cartes urbex et grottes ne référencent que des lieux visitables légalement : accès libre, visite organisée ou visite sur autorisation du propriétaire. Aucun lieu privé ou interdit.
 
@@ -19,6 +19,9 @@ Le nombre de lieux par région et par département est visible gratuitement. Pai
 - [Carte via ferrata et escalade](https://spots-de-france.fr/grimpe/)
 - [Carte des épaves](https://spots-de-france.fr/epaves/)
 - [Carte des légendes](https://spots-de-france.fr/legendes/)
+- [Carte des châteaux forts](https://spots-de-france.fr/chateaux/)
+- [Carte des points de vue](https://spots-de-france.fr/vues/)
+- [Carte des arbres remarquables](https://spots-de-france.fr/arbres/)
 - [Tarifs](https://spots-de-france.fr/pricing.md)
 
 ## Urbex légal par région
@@ -150,6 +153,51 @@ Le nombre de lieux par région et par département est visible gratuitement. Pai
 - [Lieux de légende dans les Pays de la Loire](https://spots-de-france.fr/legendes/pays-de-la-loire/)
 - [Lieux de légende en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/legendes/provence-alpes-cote-d-azur/)
 - [Lieux de légende en Île-de-France](https://spots-de-france.fr/legendes/ile-de-france/)
+
+## Châteaux forts par région
+- [Châteaux forts en Auvergne-Rhône-Alpes](https://spots-de-france.fr/chateaux/auvergne-rhone-alpes/)
+- [Châteaux forts en Bourgogne-Franche-Comté](https://spots-de-france.fr/chateaux/bourgogne-franche-comte/)
+- [Châteaux forts en Bretagne](https://spots-de-france.fr/chateaux/bretagne/)
+- [Châteaux forts en Centre-Val de Loire](https://spots-de-france.fr/chateaux/centre-val-de-loire/)
+- [Châteaux forts en Corse](https://spots-de-france.fr/chateaux/corse/)
+- [Châteaux forts dans le Grand Est](https://spots-de-france.fr/chateaux/grand-est/)
+- [Châteaux forts dans les Hauts-de-France](https://spots-de-france.fr/chateaux/hauts-de-france/)
+- [Châteaux forts en Normandie](https://spots-de-france.fr/chateaux/normandie/)
+- [Châteaux forts en Nouvelle-Aquitaine](https://spots-de-france.fr/chateaux/nouvelle-aquitaine/)
+- [Châteaux forts en Occitanie](https://spots-de-france.fr/chateaux/occitanie/)
+- [Châteaux forts dans les Pays de la Loire](https://spots-de-france.fr/chateaux/pays-de-la-loire/)
+- [Châteaux forts en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/chateaux/provence-alpes-cote-d-azur/)
+- [Châteaux forts en Île-de-France](https://spots-de-france.fr/chateaux/ile-de-france/)
+
+## Points de vue par région
+- [Points de vue en Auvergne-Rhône-Alpes](https://spots-de-france.fr/vues/auvergne-rhone-alpes/)
+- [Points de vue en Bourgogne-Franche-Comté](https://spots-de-france.fr/vues/bourgogne-franche-comte/)
+- [Points de vue en Bretagne](https://spots-de-france.fr/vues/bretagne/)
+- [Points de vue en Centre-Val de Loire](https://spots-de-france.fr/vues/centre-val-de-loire/)
+- [Points de vue en Corse](https://spots-de-france.fr/vues/corse/)
+- [Points de vue dans le Grand Est](https://spots-de-france.fr/vues/grand-est/)
+- [Points de vue dans les Hauts-de-France](https://spots-de-france.fr/vues/hauts-de-france/)
+- [Points de vue en Normandie](https://spots-de-france.fr/vues/normandie/)
+- [Points de vue en Nouvelle-Aquitaine](https://spots-de-france.fr/vues/nouvelle-aquitaine/)
+- [Points de vue en Occitanie](https://spots-de-france.fr/vues/occitanie/)
+- [Points de vue dans les Pays de la Loire](https://spots-de-france.fr/vues/pays-de-la-loire/)
+- [Points de vue en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/vues/provence-alpes-cote-d-azur/)
+- [Points de vue en Île-de-France](https://spots-de-france.fr/vues/ile-de-france/)
+
+## Arbres remarquables par région
+- [Arbres remarquables en Auvergne-Rhône-Alpes](https://spots-de-france.fr/arbres/auvergne-rhone-alpes/)
+- [Arbres remarquables en Bourgogne-Franche-Comté](https://spots-de-france.fr/arbres/bourgogne-franche-comte/)
+- [Arbres remarquables en Bretagne](https://spots-de-france.fr/arbres/bretagne/)
+- [Arbres remarquables en Centre-Val de Loire](https://spots-de-france.fr/arbres/centre-val-de-loire/)
+- [Arbres remarquables en Corse](https://spots-de-france.fr/arbres/corse/)
+- [Arbres remarquables dans le Grand Est](https://spots-de-france.fr/arbres/grand-est/)
+- [Arbres remarquables dans les Hauts-de-France](https://spots-de-france.fr/arbres/hauts-de-france/)
+- [Arbres remarquables en Normandie](https://spots-de-france.fr/arbres/normandie/)
+- [Arbres remarquables en Nouvelle-Aquitaine](https://spots-de-france.fr/arbres/nouvelle-aquitaine/)
+- [Arbres remarquables en Occitanie](https://spots-de-france.fr/arbres/occitanie/)
+- [Arbres remarquables dans les Pays de la Loire](https://spots-de-france.fr/arbres/pays-de-la-loire/)
+- [Arbres remarquables en Provence-Alpes-Côte d'Azur](https://spots-de-france.fr/arbres/provence-alpes-cote-d-azur/)
+- [Arbres remarquables en Île-de-France](https://spots-de-france.fr/arbres/ile-de-france/)
 
 ## Informations
 - [Conditions générales de vente](https://spots-de-france.fr/cgv/)

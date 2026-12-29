@@ -39,9 +39,21 @@ Prix en euros, TTC. Paiement unique, sans abonnement. Accès à vie, mises à jo
 - Prix : 6,90 €
 - Contenu : 516 lieux : châteaux hantés, trésors, ponts du Diable, grottes aux fées, villes englouties, Templiers
 
-## Pack, les neuf cartes
+## Châteaux forts, France entière
+- Prix : 9,90 €
+- Contenu : 1316 châteaux du Moyen Âge, donjons, citadelles et ruines
+
+## Points de vue, France entière
+- Prix : 9,90 €
+- Contenu : 4327 belvédères, tables d'orientation et observatoires à oiseaux, avec l'altitude et la distance à la route
+
+## Arbres remarquables, France entière
+- Prix : 4,90 €
+- Contenu : 1911 arbres remarquables
+
+## Pack, les douze cartes
 - Prix : 39,90 €
-- Contenu : près de 9000 lieux, les neuf cartes pour toute la France avec un seul code (112,10 € si on les achète une par une)
+- Contenu : plus de 16300 lieux, les douze cartes pour toute la France avec un seul code (136,80 € si on les achète une par une)
 
 ## Réduction
 - −20 % sur la première carte avec le code BIENVENUE
