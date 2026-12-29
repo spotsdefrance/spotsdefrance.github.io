@@ -8,7 +8,7 @@ def deg(P):return np.stack([np.interp(y[:,0],[p[0] for p in P],[p[1][k] for p in
 def tache(cx,cy,rx,ry,col):return np.exp(-((x-cx)/rx)**2-((y-cy)/ry)**2)[...,None]*np.array(col,'f4')
 def ss(a,b,v):v=np.clip((v-a)/(b-a),0,1);return v*v*(3-2*v)
 def prep(d,sky,hc,k,pw=1.,z0=0.,gain=1.,seuil=.8,halo=(.2,8),sat=1.05,nuit='nuit',lueur=None):
-    a=r(f'{d}/b/{nuit}.exr');z=r(f'{d}/b/prof.exr')[...,:1];z=np.where(a[...,3:]>.5,z,20.);kk=k if not callable(k) else k(y)[...,None]
+    a=r(f'{d}/b/{nuit}.exr');z=r(f'{d}/b/prof.exr')[...,:1];z=np.where(a[...,3:]>.5,z/np.maximum(a[...,3:],.5),20.);kk=k if not callable(k) else k(y)[...,None]
     h=1-np.exp(-(np.maximum(z-z0,0)/kk)**pw);A=a[...,3:];c=a[...,:3]*gain*(1-h)+hc*h*A+sky*(1-A)
     L=c.mean(-1,keepdims=True);c=np.maximum(L+(c-L)*sat,0);g=np.clip(c-seuil,0,None);c+=halo[0]*cv2.GaussianBlur(g,(0,0),halo[1])
     os.makedirs(d+'/p',exist_ok=True);c.astype('f4').tofile(d+'/p/fond.raw');z[...,0].astype('f4').tofile(d+'/p/prof.raw');(1-A[...,0]).astype('f4').tofile(d+'/p/cielm.raw')
@@ -27,3 +27,7 @@ def etoiles(n,g,mx=1.,bas=700):
     for _ in range(n):
         i,j=R.integers(2,bas),R.integers(2,W-2);v=mx*min(6,.10*(1/R.random())**.8);c=np.array([1,1,1])+R.uniform(-.22,.22)*np.array([1,0,-1]);o[i,j]+=c*v
     return cv2.GaussianBlur(o,(0,0),.75)*2.6
+def monde_(d,camz,fov,shift,camy=0.): # position monde de chaque pixel (camera droite vers +y)
+    z=r(f'{d}/b/prof.exr')[...,0]*1000;A=r(f'{d}/b/nuit.exr')[...,3];z=np.where(A>.5,z/np.maximum(A,.5),1e6);f=960/np.tan(np.radians(fov)/2);yh=540+shift*1920
+    return (x-960)*z/f,z+camy,camz-z*(y-yh)/f,yh
+def ecrit(d,nom,m):os.makedirs(d+'/p',exist_ok=True);np.ascontiguousarray(m).astype('f4').tofile(f'{d}/p/{nom}.raw')

@@ -1,0 +1,27 @@
+# lib3 : batiments, arbres, montagnes, nuages, projection
+def boite(c_,d,m,rz=0,sm=False):
+    x,y,z=d[0]/2,d[1]/2,d[2];me=mk([(-x,-y,0),(x,-y,0),(x,y,0),(-x,y,0),(-x,-y,z),(x,-y,z),(x,y,z),(-x,y,z)],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],m,sm);return put(me,c_,(0,0,rz))
+def tourne(prof,m,p=(0,0,0),n=64,s=1,sm=True,rz=0,ph=0): # solide de revolution
+    V=[(r*math.cos(2*math.pi*k/n+ph),r*math.sin(2*math.pi*k/n+ph),z) for r,z in prof for k in range(n)];F=[(i*n+k,i*n+(k+1)%n,(i+1)*n+(k+1)%n,(i+1)*n+k) for i in range(len(prof)-1) for k in range(n)];return put(mk(V,F,m,sm),p,(0,0,rz),s)
+def barre(a,b_,r,m,n=6):
+    a,b_=Vector(a),Vector(b_);d=(b_-a).normalized();u=d.orthogonal().normalized();v=d.cross(u);return put(mk([tuple(q+(u*math.cos(k*2*math.pi/n)+v*math.sin(k*2*math.pi/n))*r) for q in(a,b_) for k in range(n)],[(k,(k+1)%n,n+(k+1)%n,n+k) for k in range(n)]+[tuple(range(n))[::-1],tuple(range(n,2*n))],m))
+def groupe(f): # fusionne ce que f() cree en un seul maillage a instancier
+    av=set(sc.collection.objects);f();ob=[o for o in sc.collection.objects if o not in av and o.type=='MESH'];V=[];F=[];M=[];mi=[];sm=[]
+    for o in ob:
+        me=o.data;b0=len(V);mw=o.matrix_basis;V+=[tuple(mw@v.co) for v in me.vertices]
+        ix=[]
+        for m in me.materials:
+            if m not in M:M.append(m)
+            ix.append(M.index(m))
+        for p in me.polygons:F.append(tuple(b0+i for i in p.vertices));mi.append(ix[p.material_index] if ix else 0);sm.append(p.use_smooth)
+        bpy.data.objects.remove(o)
+    me=bpy.data.meshes.new('g');me.from_pydata(V,[],F)
+    for m in M:me.materials.append(m)
+    me.polygons.foreach_set('material_index',mi);me.polygons.foreach_set('use_smooth',sm);return me
+def crete(x,y,oc=6,sd=0): # relief ride
+    s=0;a=1;f_=1;p=1
+    for i in range(oc):n_=1-abs(noise.noise(Vector((x*f_+sd,y*f_,sd+i*3.3))))*2;n_=max(0,n_)**1.6;s+=a*n_*p;p=min(1,n_*1.4);a*=.5;f_*=2.03
+    return s
+def grille(hf,m,x0,x1,y0,y1,nx,ny):
+    V=[(x0+(x1-x0)*i/(nx-1),y0+(y1-y0)*j/(ny-1),0) for j in range(ny) for i in range(nx)];V=[(x,y,hf(x,y)) for x,y,_ in V]
+    return put(mk(V,[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)],m,True))
