@@ -112,8 +112,10 @@
   "dossier": "s10",
   "titre": "The Endless Library | Golden Orrery, Stained Glass & Warm Lamps | 3 Hours Cozy Ambience",
   "sortie": "2026-12-30 21:00",
-  "statut": "en fabrication",
-  "description": "Seven rings of bookshelves climb out of sight around a great round hall. Lamps glow on every balcony, tiny planets circle a golden orrery and blue light falls through a stained glass window.\n\nThree hours to study, read, write or fall asleep.\nSound: very soft rain, a quiet fire, turning pages, a distant clock and long low brass notes. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#libraryambience #studyambience #cozyambience"
+  "statut": "à publier",
+  "description": "Ring after ring of bookshelves climbs out of sight around a great round hall. Lamps glow on every balcony, tiny planets circle a golden orrery and blue light falls through a stained glass window.\n\nThree hours to study, read, write or fall asleep.\nSound: very soft rain, a quiet fire, turning pages, a distant clock and long low brass notes. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#libraryambience #studyambience #cozyambience",
+  "parts": 3,
+  "sha": "5147d333e43606cc"
  },
  {
   "slug": "moulins",
