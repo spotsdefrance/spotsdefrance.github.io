@@ -192,14 +192,14 @@ FEU=("4A3038","A8684A")
 def ouv_b(c,t=3.0,g=0):
     """la même photo, boulangerie ouverte et tout le quartier devant, une place vide au milieu"""
     c.save(); c.scale(.80,.80); c.translate(-550,-1150); rue(c,t,1,.8)
-    if g>0: c.push_group(); fig(c,622,1640,1.0,GUS,(-70,-190),(70,-190),t=1.0); m_=c.pop_group(); c.push_group(); c.set_source_rgb(1,.97,.90); c.mask(m_); c.pop_group_to_source(); c.paint_with_alpha(.62*g)
+    if g>0: c.push_group(); fig(c,622,1640,1.0,GUS,(-70,-190),(70,-190),t=1.0); m_=c.pop_group(); c.push_group(); c.set_source_rgb(1,.97,.90); c.mask(m_); c.pop_group_to_source(); c.paint_with_alpha(.88*g)
     for i,(x,p,k) in enumerate(((175,GP2,.92),(320,DAME,.92),(430,FEMME,.98),(810,GARS,1.0),(950,SOEUR,.94))): fig(c,x,1640,k,p,(-70,-190),(70,-190) if i!=3 else (90,-430),eyes='^',brow=.3,mouth='S',look=(0,0),t=1.0+i)
     fig(c,330,1700,.70,LINA,(-70,-240),(90,-330),eyes='^',brow=.3,mouth='S',t=1.0,obj=(1,lambda c:crois(c,0,.55))); c.restore(); neige(c,3.0,24,100,(3,7),.9,3,-380,380,-420,340)
 GP2={**GARS,'chev':hx("4A3A30"),'haut':hx("6A5A86"),'peau':hx("A86B45")}
 def s51():
-    def dev(c,u,d,t):
-        cam(c,1.16-.12*ez(u/d),540,900); table_(c); k=ez(u/1.2); c.save(); c.translate(540,860); c.rotate(-.05+.02*sin(t)); photo_(c,lambda c:(ferm_b(c),box(c,-400,-460,800,900,hx("F3E9D6"),0,1-k)),1.10); c.rotate(.0); q=ez((t-mt(1,"demain")+.12)/.18); c.translate(0,-250); c.rotate(-.10); c.scale(1.8-.8*q,1.8-.8*q); rr(c,-240,-70,480,140,16); src(c,hx("C9302A"),q); c.set_line_width(12); c.stroke(); txt(c,"DEMAIN",0,38,104,hx("C9302A"),a=q); c.restore(); teinte(c,(.94,.86,.84)); glow(c,820,420,800,(1,.72,.38),.3)
-    def det(c,u,d,t): k=ez(u/d); q=ez((t-mt(2,"pancarte")+.3)/.7); cam(c,1.0+.75*q+.12*k,540-20*q,860+140*q); c.save(); c.translate(540,860); photo_(c,ferm_b,1.5); c.restore(); teinte(c,(.90,.86,.94)); glow(c,540,960,700,(1,.72,.4),.18)
+    def dev(c,u,d,t): 
+        cam(c,1.16-.12*ez(u/d),540,900); table_(c); k=ez(.42+u/1.1); c.save(); c.translate(540,860); c.rotate(-.05+.02*sin(t)); photo_(c,lambda c:(ferm_b(c),box(c,-400,-460,800,900,hx("F3E9D6"),0,1-k)),1.10); c.rotate(.0); q=ez((t-mt(1,"demain")+.12)/.18); c.translate(0,-250); c.rotate(-.10); c.scale(1.8-.8*q,1.8-.8*q); rr(c,-240,-70,480,140,16); src(c,hx("C9302A"),q); c.set_line_width(12); c.stroke(); txt(c,"DEMAIN",0,38,104,hx("C9302A"),a=q); c.restore(); teinte(c,(.94,.86,.84)); glow(c,820,420,800,(1,.72,.38),.3)
+    def det(c,u,d,t): k=ez(u/d); q=ez((t-mt(2,"pancarte")+.3)/.7); cam(c,1.0+.75*q+.12*k,540-20*q,860+140*q); table_(c); c.save(); c.translate(540,860); photo_(c,ferm_b,1.5); c.restore(); teinte(c,(.90,.86,.94)); glow(c,540,960,700,(1,.72,.4),.18)
     def part(c,u,d,t): q=u/d; cam(c,1.05,540,1150); ancien(c,t,.6); train(c,1250+1500*q*q,1470,1,1); fig(c,560-560*q*q,1690,1.14,{**GUSV,'sockh':52},(-100,-230+30*sin(t*10)),(100,-230-30*sin(t*10)),eyes='O',brow=.9,mouth='o',look=(-.8,0),lean=-.12,t=t,pas=t*12); neige(c,t,120,200); teinte(c,(.60,.62,.92)); glow(c,900,1250,700,(1,.72,.35),.5)
     def court(c,u,d,t): cam(c,1.12,540,1200); marcheur(c,t,u*620); fig(c,540,1680,1.20,{**GUSV,'sockh':52},(-100,-230+34*sin(t*11)),(100,-230-34*sin(t*11)),eyes='O',brow=1,mouth='o',look=(.8,0),lean=.14,t=t,pas=t*13); neige(c,t,150,480,(4,11)); teinte(c,(.58,.62,.94)); glow(c,540,1200,680,(1,.72,.38),.45)
     L2={**LINA,'farine':0,'ech':hx("6FBFB0")}
@@ -220,9 +220,9 @@ def s51():
         k=ez((t-mt(10,"autrement")+.3)/.5); cam(c,1.20-.14*ez(u/d),540,1200); interieur(c,t,1); fig(c,740,1670,1.20,G2,(-130,-300-30*k),(80,-180),eyes='o' if k<.5 else '^',brow=.6,mouth='m' if k<.5 else 's',look=(-.8,.2),t=t,obj=(0,lambda c:pain(c,0,30,1.0,2))); fig(c,310,1690,.90,LINA,(-70,-190),(185,-300-20*k),eyes='^',brow=.2,mouth='S',look=(.8,-.4),t=t,obj=(1,lambda c:crois(c,0,.85))); teinte(c,(1,.88,.82)); glow(c,520,1300,620,(1,.66,.3),.3+.35*k); poudre(c,t,40,.8)
     def main_(c,u,d,t):
         k=ez((u-.55)/.8); cam(c,1.0+.06*u/d,540,900); flou(c,t,hx("4A3038"),hx("A8684A")); c.save(); c.translate(540,880); c.rotate(-.03); photo_(c,lambda c:(ferm_b(c),c.push_group(),ouv_b(c),c.pop_group_to_source(),c.paint_with_alpha(k)),1.05); c.restore(); [(ln(c,[(540+s*760,1900),(540+s*430,1330)],170,GUS['haut']),el(c,540+s*408,1250,92,84,PEAU),ln(c,[(540+s*400,1220),(540+s*330,1170)],54,PEAU)) for s in(-1,1)]; glow(c,540,860,700,(1,.85,.55),.9*sin(pi*k))
-    def ph(c,u,d,t): cam(c,1.0+.10*ez(u/d),540,900); c.save(); c.translate(540,860); photo_(c,ouv_b,1.42); c.restore(); teinte(c,(1,.94,.88))
+    def ph(c,u,d,t): cam(c,1.0+.10*ez(u/d),540,900); table_(c); c.save(); c.translate(540,860); photo_(c,ouv_b,1.42); c.restore(); teinte(c,(1,.94,.88))
     def cher(c,u,d,t):
-        q=u/max(d,.1); a=cl(q*1.0); X=[-330,330,-140,60][min(3,int(a*4))]; Xn=[330,-140,60,60][min(3,int(a*4))]; f=ez((a*4%1)); xx=(X+(Xn-X)*f)*1.0 if a<1 else 60; c.save(); cam(c,1.55+.25*ez(q),540+xx,1080); c.translate(540,860); photo_(c,lambda c:ouv_b(c,3.0,ez((q-.5)/.3)),1.42)
+        q=u/max(d,.1); a=cl(q*1.0); X=[-330,330,-140,60][min(3,int(a*4))]; Xn=[330,-140,60,60][min(3,int(a*4))]; f=ez((a*4%1)); xx=(X+(Xn-X)*f)*1.0 if a<1 else 60; c.save(); cam(c,1.55+.25*ez(q),540+xx,1080); table_(c); c.translate(540,860); photo_(c,lambda c:ouv_b(c,3.0,ez((q-.5)/.3)),1.42)
         teinte(c,(.92,.86,.88)); c.restore()
     def trou(c,u,d,t): c.save(); c.translate(0,-120); cher(c,99,100,t); c.restore()
     AMB[:]=[('vent',0,T(3),.7),('train',T(3),mt(3,"couru"),.8),('vent',mt(3,"couru"),mt(8,"assis"),1),('feu',mt(8,"assis"),T(9),.9),('feu',T(10),T(11),.7),('vent',T(12),DUR,.6)]; FX.extend([(.05,'page'),(mt(1,"demain")-.05,'clac'),(mt(2,"pancarte")-.2,'myst'),(mt(5,"pourquoi")-.2,'clac'),(T(7)+.3,'clo'),(mt(8,"clé")-.2,'clo'),(T(9)-.1,'porte'),(mt(10,"autrement"),'clo'),(T(11)+.5,'myst')]); MUS.update(style='tendre',creux=[(T(2),T(3),.05),(T(6),T(8),.06)]); creux(T(13)-.2)
