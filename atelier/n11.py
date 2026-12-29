@@ -21,4 +21,4 @@ for t0 in(52,232): # cloche de la grande tour, assourdie
         t_,u=T(7);b=164.8;s.pose(sum(a*np.sin(2*np.pi*b*q*t_)*np.exp(-t_*g) for q,a,g in((.5,.6,.35),(1,1,.55),(1.19,.5,.8),(1.5,.3,1.),(2,.45,1.2),(2.75,.15,2.)))*np.minimum(1,t_/.02)*np.minimum(1,(7-t_)/1),t0+j*3.6,.0042,.85)
 for k in range(12): # barques qui grincent sur leurs amarres
     d=R.uniform(.7,1.4);t_,u=T(d);b=R.uniform(110,180);s.pose(np.sign(np.sin(2*np.pi*np.cumsum(b*(1+.25*np.sin(np.pi*u)))/sr))*np.sin(np.pi*u)**2*(.6+.4*np.sin(2*np.pi*20*t_)),R.uniform(0,D),.0011,R.uniform(.4,1.2))
-s.fin('s11/son.wav',2.2,2000,.35,.7,.05)
+s.fin('s11/son.wav',2.2,2000,.35,.7,.0388)
