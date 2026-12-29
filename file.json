@@ -124,10 +124,12 @@
   "dossier": "s9",
   "titre": "Valley of Giant Windmills | Spring Flowers, Blossom Trees & Birdsong | 3 Hours Peaceful Ambience",
   "sortie": "2026-12-31 12:00",
-  "statut": "à publier",
+  "statut": "programmée",
   "description": "A clear spring morning in a valley where the windmills are as tall as towers. Their sails turn slowly above the blossom trees, white clouds drift past snowy peaks and a field of flowers sways in the breeze.\n\nThree hours to relax, focus, read or start the day gently.\nSound: light breeze, birdsong, a faraway stream and the slow breath of the sails. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#springambience #birdsong #relaxing",
   "parts": 4,
-  "sha": "74c3e5728822f966"
+  "sha": "74c3e5728822f966",
+  "lien": "https://youtu.be/D5fnJSMteQI",
+  "envoi": "2026-12-29 08:50"
  },
  {
   "slug": "pluie",
