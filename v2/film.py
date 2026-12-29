@@ -1,6 +1,6 @@
 """film.py n : v (vidéo) | p échelle [temps…] (planche)"""
 import sys,json,os,subprocess
-KIT="/home/claude/gusrepo/kit"; sys.path.insert(0,KIT if os.path.isdir(KIT) else "../kit"); from lib import *
+KIT="/root/w/gus/kit"; sys.path.insert(0,KIT if os.path.isdir(KIT) else "../kit"); from lib import *
 import soundfile as sf
 N_=sys.argv[1]; E=json.load(open(os.environ.get("EPS","eps.json")))[N_]; PH=E["phrases"]; MO=E["mots"]; FIN=E["fin"]; DUR=round(FIN+1.2,2)
 for (p,_,_),L in zip(PH,MO):      # remet ? ! : seuls sur le mot d'avant
@@ -19,7 +19,7 @@ def fin(q):
     def f(c,u,d,t): flou(c,t,hx("120E22"),hx("2C1E38")); poudre(c,t); txt(c,q,540,900,70,(1,1,1),a=ez(u/.3))
     return f
 AMB=[]; FX=[]; MUS=dict(style='tendre',g=.15,creux=[],lecon=max(2,len(PH)-1)); TITRE=None
-exec(open("scenes2.py").read()); exec(open("scenes3.py").read()); PL=globals()["s"+N_]()+[(DUR,None)]
+exec(open("scenes2.py").read()); exec(open("scenes3.py").read()); exec(open("scenes4.py").read()); PL=globals()["s"+N_]()+[(DUR,None)]
 assert all(a[0]<b[0] for a,b in zip(PL,PL[1:])),[p[0] for p in PL]
 G=[]
 for L in MO:
