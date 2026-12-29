@@ -20,6 +20,7 @@ window.dater = async (e, v) => { // de « Détails » jusqu'au choix du jour
     d.scrollIntoView({ block: 'center' }); await S(700); const r = d.getBoundingClientRect();
     Object.assign(e, { etape: 'CLIQUER LE JOUR', sortie: v.sortie, heure, attendu: J + ' ' + MOIS[M - 1], annee: A, titre: v.titre, clic: [Math.round((r.x + r.width / 2) * 1211 / innerWidth), Math.round((r.y + r.height / 2) * 1211 / innerWidth)], fenetre: [innerWidth, innerHeight] });
 };
+// « jour introuvable » : onglet en arrière-plan, le calendrier s'affiche seulement après une capture d'écran. Faire la capture, cliquer le jour, remplir etat[n] à la main (etape, sortie, heure, attendu, annee, titre), puis valider(n).
 // brouillon déjà envoyé (statut « brouillon » + youtube_id) : ouvrir sa fiche (« Modifier le brouillon »), reprendre(n), clic sur le jour, valider(n)
 window.reprendre = async n => {
   const e = etat[n] = { etape: 'reprise' };
