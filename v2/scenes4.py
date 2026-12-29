@@ -110,7 +110,7 @@ def ballon(c,x,y,r,rot=0):
     [ln(c,[(r*.34*cos(a*2*pi/5-pi/2),r*.34*sin(a*2*pi/5-pi/2)),(r*.8*cos(a*2*pi/5-pi/2),r*.8*sin(a*2*pi/5-pi/2))],r*.05,hx("2A2A3E")) for a in range(5)]; el(c,r*.5,r*.5,r*.8,r*.8,(.1,.05,.2),.12); c.restore()
 def gradins(c,t,vide=0,sauf=()):
     """tribune vue de face : 4 rangées de sièges, spectateurs assis"""
-    gv(c,-300,700,[(0,hx("0C1130")),(1,hx("27305F"))]); [projo(c,x,200,.8) for x in(150,930)]
+    gv(c,-300,760,[(0,hx("0C1130")),(1,hx("27305F"))]); [projo(c,x,200,.8) for x in(150,930)]
     for r in range(4):
         y=720+r*250; k=.62+.10*r; box(c,-300,y,1700,260,mix(hx("2A3260"),hx("4A5490"),r/3)); box(c,-300,y,1700,14,hx("6A74AE")); n=5
         for i in range(n):
@@ -164,6 +164,10 @@ def s50():
         teinte(c,(.86,.86,1)); glow(c,560,1300,760,(1,.8,.5),.25+.25*k)
     def haut(c,u,d,t):
         k=ez(u/d); cam(c,1.0+.9*k,540+80*k,960-190*k); gradins(c,t,1); fig(c,640,790,.62,VGUS,(-54,-190),(54,-190),assis=1,eyes='o',brow=.3,mouth='s',look=(0,.2),t=t); teinte(c,(.46,.48,.78)); glow(c,640,620,360,(1,.80,.45),.75); neige(c,t,60,110,a=.7)
+    def pied(c,u,d,t):
+        cam(c,1.0+.10*ez(u/d),540,1000); gv(c,-300,2300,[(0,hx("141A40")),(1,hx("2A3260"))]); box(c,40,-200,1000,900,hx("9A3A2E"),60); box(c,-300,1230,1700,1200,hx("39427E")); box(c,-300,1230,1700,22,hx("6A74AE"))
+        for s in(-1,1): X=540+s*170; ln(c,[(X,200),(X,760 if s>0 else 1100)],190,GUS['bas']); s>0 and (ln(c,[(X,830),(X,1090)],150,OR),box(c,X-92,770,184,72,mix(OR,(0,0,0),.18),26),[ln(c,[(X-60+30*i,784),(X-60+30*i,828)],7,mix(OR,(0,0,0),.38)) for i in range(5)]); el(c,X+22,1180,168,86,GUS['chau'])
+        neige(c,t,40,110,a=.7); teinte(c,(.60,.60,.86)); glow(c,710,960,480,(1,.60,.24),.65)
     def pose(c,u,d,t):
         s=mt(11,"disparu")-T(11)-.15; g=ez((u-s)/.35); cam(c,1.02+.10*ez(u/d),540,1200); gv(c,-300,2300,[(0,hx("1C2348")),(1,hx("3A4478"))]); box(c,-300,1560,1700,900,hx("4A5490")); box(c,-300,1560,1700,18,hx("6A74AE")); [box(c,X-150,980,300,470,hx("C04A38"),40) or box(c,X-160,1390,320,90,hx("9A3A2E"),20) for X in(130,540,950)]
         if g<1: c.push_group(); fig(c,250,1720,1.5,VGUS,(-60,-190),(150,-226),eyes='^',brow=.4,mouth='s',look=(.6,.3),t=t); c.pop_group_to_source(); c.paint_with_alpha(1-g)
@@ -173,7 +177,7 @@ def s50():
         cam(c,1.0+.12*ez(u/d),540,880); table_(c); q=ez(u/.35); c.save(); c.translate(540,820); c.rotate(.03); c.scale(max(.02,q),1); box(c,-448,-515,896,1075,hx("E9DFC8"),12); ecrit(c,["12 janvier"],-90,150,hx("A83E3A"),(t-mt(12,"date")+.35)/.8); c.restore()
         c.save(); c.translate(790,1130); c.rotate(.12); box(c,-150,-150,300,300,(1,1,1),16); box(c,-150,-150,300,84,hx("D2553F"),16); txt(c,"aujourd'hui",0,-94,44,(1,1,1)); txt(c,"11",0,104,170,hx("20233C")); c.restore(); f_=.8+.2*sin(t*9)*sin(t*5.3); teinte(c,(.80,.70,.72)); glow(c,540,760,700,(1,.66,.3),.3*f_)
     AMB[:]=[('vent',T(2),T(4),.7),('train',T(3),mt(3,"cachait"),.8),('vent',T(5),T(6),.8),('vent',T(10),DUR,1),('tic',T(7),T(8),1.1)]; FX.extend([(mt(1,"quarante")-.3,'myst'),(T(2)-.1,'page'),(mt(4,"raté")-.25,'clac'),(mt(6,"stade")-.4,'clo'),(T(8)+.6,'page'),(mt(9,"oubliée"),'clo'),(T(10)-.1,'myst'),(mt(11,"photo")-.2,'page'),(mt(12,"dos")-.2,'page')]); MUS.update(style='tendre',creux=[(mt(4,"tir")+.2,T(6),.07)]); creux(T(10)-.1)
-    return [(0,moit),(T(2)-.1,gp(GUSV,'O',.9,'o',(0,.7),1,obj=(1,lambda c:(c.translate(-50,0),lettre(c,.62))),hr=(70,-215))),(mt(2,"reste")-.6,mess),(T(3)-.1,arr),(mt(3,"cachait")-.2,capw),(T(4)-.1,tir),(mt(4,"stade")-.35,aie),(T(5)-.1,gp(CAPU,'L',1.6,'p',(.2,.5),1,VI,0)),(mt(5,"n'ose")-.4,cache),(T(6)-.1,lambda c,u,d,t:(cam(c,1.0+.10*ez(u/d),540,1100),stade(c,t),but_(c),train(c,-300+1500*ez(u/d),880,1,.62),teinte(c,(.74,.76,1)),glow(c,540,820,700,(1,.75,.4),.5))),(mt(6,"assis")-.5,assis),(T(7)-.1,cles),(mt(7,"cinq")-.75,cinq),(T(8)-.1,enl),(mt(8,"pendant")-.15,lambda c,u,d,t:assis(c,u,d,t,1,1.12)),(T(9)-.1,lec),(T(10)-.1,sus(1,1.04,haut,.1)),(T(11)-.1,pose),(T(12)-.1,ph),(mt(12,"dos")-.35,sus(1,1.08,dos,.2)),(T(13)-.1,suite(ph))]
+    return [(0,moit),(T(2)-.1,gp(GUSV,'O',.9,'o',(0,.7),1,obj=(1,lambda c:(c.translate(-50,0),lettre(c,.62))),hr=(70,-215))),(mt(2,"reste")-.6,mess),(T(3)-.1,arr),(mt(3,"cachait")-.2,capw),(T(4)-.1,tir),(mt(4,"stade")-.35,aie),(T(5)-.1,gp(CAPU,'L',1.6,'p',(.2,.5),1,VI,0)),(mt(5,"n'ose")-.4,cache),(T(6)-.1,lambda c,u,d,t:(cam(c,1.0+.10*ez(u/d),540,1100),stade(c,t),but_(c),train(c,-300+1500*ez(u/d),880,1,.62),teinte(c,(.74,.76,1)),glow(c,540,820,700,(1,.75,.4),.5))),(mt(6,"assis")-.5,assis),(T(7)-.1,cles),(mt(7,"cinq")-.75,cinq),(T(8)-.1,enl),(mt(8,"pendant")-.15,lambda c,u,d,t:assis(c,u,d,t,1,1.12)),(T(9)-.1,lec),(T(10)-.1,sus(1,1.04,haut,.1)),(mt(10,"seule")-.1,pied),(T(11)-.1,pose),(T(12)-.1,ph),(mt(12,"dos")-.35,sus(1,1.08,dos,.2)),(T(13)-.1,suite(ph))]
 # ---------- 51 : la photo de demain
 def crois(c,j,k=1):
     """croissants aux drôles de formes"""
