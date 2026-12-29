@@ -106,10 +106,10 @@
   "statut": "publiée",
   "youtube_id": "9TV0Cn11af8",
   "date": null,
-  "vues": 1250,
+  "vues": 1251,
   "sortie": "2026-12-25 12:00",
   "envoi": "2026-12-25 04:00",
-  "vues_le": "2026-12-28"
+  "vues_le": "2026-12-29"
  },
  {
   "n": 12,
@@ -122,7 +122,7 @@
   "age": 6,
   "sortie": "2026-12-25 17:00",
   "envoi": "2026-12-25 04:00",
-  "vues_le": "2026-12-28"
+  "vues_le": "2026-12-29"
  },
  {
   "n": 18,
@@ -131,11 +131,11 @@
   "statut": "publiée",
   "youtube_id": "4cqZ43ozLg8",
   "date": null,
-  "vues": 1152,
+  "vues": 1165,
   "age": 7,
   "sortie": "2026-12-25 20:00",
   "envoi": "2026-12-25 04:00",
-  "vues_le": "2026-12-28"
+  "vues_le": "2026-12-29"
  },
  {
   "n": 17,
@@ -144,11 +144,11 @@
   "statut": "publiée",
   "youtube_id": "elOMYpE7_Uo",
   "date": null,
-  "vues": 900,
+  "vues": 1292,
   "age": 8,
   "sortie": "2026-12-26 12:00",
   "envoi": "2026-12-25 04:00",
-  "vues_le": "2026-12-28"
+  "vues_le": "2026-12-29"
  },
  {
   "n": 16,
@@ -157,11 +157,11 @@
   "statut": "publiée",
   "youtube_id": "wmrHkAqkAmE",
   "date": null,
-  "vues": 884,
+  "vues": 967,
   "age": 9,
   "sortie": "2026-12-26 17:00",
   "envoi": "2026-12-25 04:00",
-  "vues_le": "2026-12-28"
+  "vues_le": "2026-12-29"
  },
  {
   "n": 28,
@@ -170,11 +170,11 @@
   "statut": "publiée",
   "youtube_id": "HPboqC3Zig0",
   "date": null,
-  "vues": 1051,
+  "vues": 1231,
   "age": 10,
   "sortie": "2026-12-26 20:00",
   "envoi": "2026-12-25 04:00",
-  "vues_le": "2026-12-28"
+  "vues_le": "2026-12-29"
  },
  {
   "n": 19,
@@ -183,11 +183,11 @@
   "statut": "publiée",
   "youtube_id": "ubZk9_sRkO0",
   "date": null,
-  "vues": 887,
+  "vues": 897,
   "age": 11,
   "sortie": "2026-12-27 12:00",
   "envoi": "2026-12-25 04:00",
-  "vues_le": "2026-12-28"
+  "vues_le": "2026-12-29"
  },
  {
   "n": 13,
@@ -196,11 +196,11 @@
   "statut": "publiée",
   "youtube_id": "cqtr3iJrsyo",
   "date": null,
-  "vues": 1078,
+  "vues": 1081,
   "age": 12,
   "sortie": "2026-12-27 17:00",
   "envoi": "2026-12-25 04:00",
-  "vues_le": "2026-12-28"
+  "vues_le": "2026-12-29"
  },
  {
   "n": 29,
@@ -213,7 +213,7 @@
   "age": 13,
   "sortie": "2026-12-27 20:00",
   "envoi": "2026-12-25 04:00",
-  "vues_le": "2026-12-28"
+  "vues_le": "2026-12-29"
  },
  {
   "n": 25,
@@ -222,10 +222,11 @@
   "statut": "publiée",
   "youtube_id": "3NfRe5i_tNY",
   "date": null,
-  "vues": 770,
+  "vues": 927,
   "age": 14,
   "sortie": "2026-12-28 12:00",
-  "envoi": "2026-12-25 04:00"
+  "envoi": "2026-12-25 04:00",
+  "vues_le": "2026-12-29"
  },
  {
   "n": 24,
@@ -405,23 +406,25 @@
   "n": 36,
   "titre": "Une nuit, il n'a pas allumé la lumière 🥐",
   "description": "Gus pensait que personne ne remarquait son travail. Jusqu'à ce qu'on frappe à la vitre, à quatre heures du matin.\n\nLa suite sur mon compte : à quoi sert la clé trouvée dans le sac de farine ?\n\n#shorts #gus #animation #histoire #leçondevie #boulangerie #hiver",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "Jdj0Z9ZVaOk",
   "date": null,
-  "vues": null,
+  "vues": 939,
   "sortie": "2026-12-28 17:00",
-  "envoi": "2026-12-28 16:15"
+  "envoi": "2026-12-28 16:15",
+  "vues_le": "2026-12-29"
  },
  {
   "n": 37,
   "titre": "Il a caché 312 échecs derrière cette porte 🗝️",
   "description": "En vingt ans, Gus n'avait jamais remarqué cette porte. Derrière, un carnet rempli de ratés, et un billet de train à son nom.\n\nLa suite sur mon compte !\n\n#shorts #gus #animation #histoire #leçondevie #dessinanime",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "bCI2NEMA76U",
   "date": null,
-  "vues": null,
+  "vues": 292,
   "sortie": "2026-12-28 20:00",
-  "envoi": "2026-12-28 16:15"
+  "envoi": "2026-12-28 16:15",
+  "vues_le": "2026-12-29"
  },
  {
   "n": 38,
