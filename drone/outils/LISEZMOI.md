@@ -11,4 +11,5 @@
 - `une.py nom image [VAR=val]` = une image nette en 10 s : à regarder avant tout rendu final.
 - `env` : FET = nombre d'étages de fenêtres au plus, DENS = part de murs sans fenêtre (0,55 à 0,6 pour les vieilles pierres).
 - Compter environ 5 s par image, soit 35 min par film. Pour enchaîner deux films, attendre le fichier `film.mp4` (un `pgrep` sur le nom se trouve lui-même).
+- `carcassonne` et `rocamadour` utilisent le même `t.cpp` (le binaire `t2` de lieux.json = le même programme compilé).
 - Lieux déjà faits : voir `drone.json`. Idées : Minerve, Sisteron, Peyrepertuse, Aigues-Mortes, Crussol (histoires à vérifier).
