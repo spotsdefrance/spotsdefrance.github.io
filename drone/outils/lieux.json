@@ -117,5 +117,111 @@
   },
   "bin": "t",
   "credit": "Images : IGN, NASA. Mer et tour recréées, d’après le relief laser."
+ },
+ "rocamadour": {
+  "nom": "Rocamadour",
+  "dep": "Lot",
+  "mus": "mystere",
+  "nuit": 0.22,
+  "cam": {
+   "T0": 3.5,
+   "d1": 400,
+   "d2": 215,
+   "az0": -75,
+   "az1": -8,
+   "el": 25,
+   "h": 5,
+   "dx": -40,
+   "dy": 5
+  },
+  "dit": [
+   [
+    "Une épée légendaire était plantée dans cette falaise. En deux mille vingt-quatre, elle a disparu.",
+    [
+     "Une épée légendaire",
+     "était plantée",
+     "dans cette falaise.",
+     "En 2024, elle a disparu."
+    ],
+    0.25
+   ],
+   [
+    "C'était celle de Roland, dit la légende. À près de dix mètres du sol, tenue par une chaîne. Alors, qui l'a prise ?",
+    [
+     "C'était celle de Roland,",
+     "dit la légende.",
+     "À près de 10 mètres du sol,",
+     "tenue par une chaîne.",
+     "Alors, qui l'a prise ?"
+    ],
+    0.25
+   ],
+   [
+    "Lien sur ma chaîne.",
+    [
+     "Lien sur ma chaîne."
+    ],
+    0
+   ]
+  ],
+  "env": {
+   "FET": 5,
+   "DENS": 0.55
+  }
+ },
+ "carcassonne": {
+  "nom": "Cité de Carcassonne",
+  "dep": "Aude",
+  "mus": "sombre",
+  "nuit": 0.2,
+  "cam": {
+   "T0": 3.5,
+   "d1": 480,
+   "d2": 260,
+   "az0": 20,
+   "az1": 140,
+   "el": 22,
+   "h": 12,
+   "dx": 0,
+   "dy": 0
+  },
+  "dit": [
+   [
+    "Un cochon a sauvé cette ville, dit la légende.",
+    [
+     "Un cochon",
+     "a sauvé cette ville,",
+     "dit la légende."
+    ],
+    0.2
+   ],
+   [
+    "Après cinq ans de siège, il ne reste presque rien. Dame Carcas gave un cochon de blé, et le jette du haut des remparts. Charlemagne les croit pleins de vivres. Et il s'en va.",
+    [
+     "Après cinq ans de siège,",
+     "il ne reste presque rien.",
+     "Dame Carcas gave",
+     "un cochon de blé,",
+     "et le jette du haut",
+     "des remparts.",
+     "Charlemagne les croit",
+     "pleins de vivres.",
+     "Et il s'en va."
+    ],
+    0.2
+   ],
+   [
+    "Lien sur ma chaîne.",
+    [
+     "Lien sur ma chaîne."
+    ],
+    0
+   ]
+  ],
+  "env": {
+   "FET": 5,
+   "DENS": 0.6
+  },
+  "bin": "t2"
  }
 }

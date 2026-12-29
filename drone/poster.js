@@ -16,7 +16,7 @@ window.dater = async (e, v) => { // de « Détails » jusqu'au choix du jour
     (await jusqua(() => vis('#second-container-expand-button'), 15000, 'bloc Programmer')).click(); await S(1500);
     (await jusqua(() => vis('#datepicker-trigger'), 10000, 'choix de la date')).click(); await S(1500);
     const jr = () => { const mo = [...document.querySelectorAll('ytcp-date-picker .calendar-month')].find(x => { const l = x.textContent.trim().toLowerCase(); return l.startsWith(MOIS[M - 1]) && l.slice(0, 14).includes(String(A)); }); return mo && [...mo.querySelectorAll('.calendar-day')].find(x => x.textContent.trim() === String(J)); };
-    const d = await jusqua(jr, 15000, 'jour introuvable');
+    const d = await jusqua(jr, 60000, 'jour introuvable');
     d.scrollIntoView({ block: 'center' }); await S(700); const r = d.getBoundingClientRect();
     Object.assign(e, { etape: 'CLIQUER LE JOUR', sortie: v.sortie, heure, attendu: J + ' ' + MOIS[M - 1], annee: A, titre: v.titre, clic: [Math.round((r.x + r.width / 2) * 1211 / innerWidth), Math.round((r.y + r.height / 2) * 1211 / innerWidth)], fenetre: [innerWidth, innerHeight] });
 };

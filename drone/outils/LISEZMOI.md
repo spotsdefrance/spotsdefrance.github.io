@@ -5,3 +5,10 @@
 - `env` dans lieux.json : ROCHE = rayon (m) où les parois sont de la roche, FEN=0 = pas de fenêtres, MER = niveau de la mer recréée.
 - Fin intégrée à l'image qui tourne : « Lien sur ma chaîne ». Envoi : `drone/poster.js`.
 - Phare ou tour ronde : le relief laser seul donne une forme « fondue ». Mettre un profil `tour.txt` (centre, puis rayon, altitude, matière) dans `d/nom/`, relevé sur le laser, et aplatir le relief dessous (modèle : `tour-cordouan.txt`).
+
+## Ajouts du 29/12/2026
+- Ordre conseillé : `prep.py`, `bat.py`, puis selon le lieu `falaise.py nom 7 [26]` (vraie roche ; le dernier chiffre marque comme rocher ce qui dépasse le sol de plus de 26 m, pour les surplombs) et `murs.py nom` (remparts de la BD TOPO). Relancer `bat.py` efface ces marques. Lancer `prep.py` en arrière-plan : il peut bloquer plusieurs minutes.
+- `une.py nom image [VAR=val]` = une image nette en 10 s : à regarder avant tout rendu final.
+- `env` : FET = nombre d'étages de fenêtres au plus, DENS = part de murs sans fenêtre (0,55 à 0,6 pour les vieilles pierres).
+- Compter environ 5 s par image, soit 35 min par film. Pour enchaîner deux films, attendre le fichier `film.mp4` (un `pgrep` sur le nom se trouve lui-même).
+- Lieux déjà faits : voir `drone.json`. Idées : Minerve, Sisteron, Peyrepertuse, Aigues-Mortes, Crussol (histoires à vérifier).
