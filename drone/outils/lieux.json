@@ -223,5 +223,126 @@
    "DENS": 0.6
   },
   "bin": "t2"
+ },
+ "if": {
+  "nom": "L'île d'If",
+  "dep": "Marseille, Bouches-du-Rhône",
+  "mus": "mystere",
+  "nuit": 0.22,
+  "cam": {
+   "T0": 3.5,
+   "d1": 330,
+   "d2": 200,
+   "az0": -65,
+   "az1": 55,
+   "el": 20,
+   "h": 14,
+   "dx": 25,
+   "dy": -8
+  },
+  "dit": [
+   [
+    "En mille cinq cent seize, un rhinocéros a débarqué sur cette île.",
+    [
+     "En 1516,",
+     "un rhinocéros",
+     "a débarqué",
+     "sur cette île."
+    ],
+    0.25
+   ],
+   [
+    "C'était un cadeau du roi du Portugal, pour le pape. François premier est venu l'admirer. Mais le pape l'attend toujours : le bateau a coulé avant Rome.",
+    [
+     "C'était un cadeau",
+     "du roi du Portugal,",
+     "pour le pape.",
+     "François Ier",
+     "est venu l'admirer.",
+     "Mais le pape",
+     "l'attend toujours :",
+     "le bateau a coulé",
+     "avant Rome."
+    ],
+    0.2
+   ],
+   [
+    "Lien sur ma chaîne.",
+    [
+     "Lien sur ma chaîne."
+    ],
+    0
+   ]
+  ],
+  "env": {
+   "FET": 3,
+   "DENS": 0.8,
+   "MER": 0.5
+  },
+  "bin": "t",
+  "credit": "Images : IGN, NASA. Mer recréée.",
+  "mur": [
+   0.56,
+   0.51,
+   0.42
+  ]
+ },
+ "constance": {
+  "nom": "Tour de Constance",
+  "dep": "Aigues-Mortes, Gard",
+  "mus": "sombre",
+  "nuit": 0.3,
+  "cam": {
+   "T0": 3.5,
+   "d1": 200,
+   "d2": 105,
+   "az0": 15,
+   "az1": 150,
+   "el": 17,
+   "h": 14,
+   "dx": 20.8,
+   "dy": 48
+  },
+  "dit": [
+   [
+    "Elle a passé trente-huit ans enfermée dans cette tour.",
+    [
+     "Elle a passé 38 ans",
+     "enfermée",
+     "dans cette tour."
+    ],
+    0.25
+   ],
+   [
+    "Pour sortir, il lui suffisait de renier sa foi. Marie Durand a toujours refusé. Et dans la pierre, un mot est resté gravé. Résister.",
+    [
+     "Pour sortir,",
+     "il lui suffisait",
+     "de renier sa foi.",
+     "Marie Durand",
+     "a toujours refusé.",
+     "Et dans la pierre,",
+     "un mot est resté gravé :",
+     "« Résister »"
+    ],
+    0.25
+   ],
+   [
+    "Lien sur ma chaîne.",
+    [
+     "Lien sur ma chaîne."
+    ],
+    0
+   ]
+  ],
+  "env": {
+   "FEN": 0
+  },
+  "bin": "t",
+  "mur": [
+   0.56,
+   0.5,
+   0.4
+  ]
  }
 }

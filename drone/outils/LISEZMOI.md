@@ -13,3 +13,9 @@
 - Compter environ 5 s par image, soit 35 min par film. Pour enchaîner deux films, attendre le fichier `film.mp4` (un `pgrep` sur le nom se trouve lui-même).
 - `carcassonne` et `rocamadour` utilisent le même `t.cpp` (le binaire `t2` de lieux.json = le même programme compilé).
 - Lieux déjà faits : voir `drone.json`. Idées : Minerve, Sisteron, Peyrepertuse, Aigues-Mortes, Crussol (histoires à vérifier).
+
+## Ajouts du 30/12/2026
+- Île ou côte : après `prep.py nom lat lon mer` et `bat.py`, lancer `mer.py nom 1.9` puis `falaise.py nom 5`, avec MER=0.5 dans `env`. Sans `mer.py`, l'eau mesurée par le laser perce la mer recréée en éclats sombres. Garder une copie de `alt.bin` avant.
+- Tour ronde en pierre dorée : matière 8 dans `tour.txt` (assises et meurtrières), et `tour2.txt` (matière 7) pour une tourelle posée à côté de l'axe. Modèles : `tour-constance.txt`, `tour2-constance.txt`. Aplatir le relief laser sous la tour.
+- `mur` dans lieux.json = couleur des murs (0,56 0,50 0,40 = pierre du Midi).
+- Faits : l'île d'If (rhinocéros de 1516), tour de Constance (Marie Durand).
