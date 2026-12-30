@@ -28,7 +28,7 @@
   "dossier": "s2",
   "titre": "Sunken City Underwater",
   "sortie": "2026-12-29 18:00",
-  "statut": "programmée",
+  "statut": "publiée",
   "lien": "https://youtu.be/-erk-RN-J3Q"
  },
  {
@@ -76,7 +76,7 @@
   "dossier": "s8",
   "titre": "Treetop Village at Night | Giant Trees, Lanterns & Rope Bridges | 3 Hours Fantasy Ambience",
   "sortie": "2026-12-29 12:00",
-  "statut": "programmée",
+  "statut": "publiée",
   "description": "High between colossal trees, a small village lights its lanterns. Rope bridges sway above the mist, windows glow under thatched roofs and fireflies drift through the blue night.\n\nThree hours to sleep, study, read or dream.\nSound: soft crickets, a distant owl, creaking wood and bamboo chimes. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#fantasyambience #forestambience #sleepsounds",
   "parts": 2,
   "sha": "5a9b5c7b941f451c",
@@ -88,7 +88,7 @@
   "dossier": "s6",
   "titre": "Frozen Canyon Under the Aurora | Ice Arches & Glowing Crystals | 3 Hours Winter Ambience",
   "sortie": "2026-12-29 21:00",
-  "statut": "programmée",
+  "statut": "publiée",
   "description": "A silent canyon of blue ice, a frozen lake like a mirror and northern lights above the arches. Snow falls slowly and crystals glow along the shore.\n\nThree hours to relax, focus, read or fall asleep.\nSound: cold soft wind, deep ice cracks and delicate crystal chimes. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#winterambience #northernlights #sleepsounds",
   "parts": 2,
   "sha": "83a85b690c54dc51",
@@ -160,9 +160,11 @@
   "dossier": "s13",
   "titre": "Attic Window Over a Snowy Village | Full Moon, Little Train & Cable Cars | 3 Hours Winter Ambience",
   "sortie": "2027-01-02 12:00",
-  "statut": "à publier",
+  "statut": "programmée",
   "description": "From the attic of a wooden chalet, snowy roofs step down to a frozen lake. Smoke rises from the chimneys, a little lit train crosses the viaduct, cable cars climb to an observatory on its rock and a huge moon sits behind the peaks.\n\nThree hours to sleep, read, study or stay warm.\nSound: soft winter wind, a distant train, an owl in the forest, snow sliding off a roof and the village bell from time to time. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#winterambience #snowambience #sleepsounds",
   "parts": 3,
-  "sha": "79bff4c9532b10eb"
+  "sha": "79bff4c9532b10eb",
+  "lien": "https://youtu.be/RyrDkBqj_G4",
+  "envoi": "2026-12-30 08:51"
  }
 ]
