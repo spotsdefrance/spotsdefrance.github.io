@@ -99,6 +99,7 @@ def fig(c,x,y,k,p,hl=(-95,-150),hr=(95,-150),lean=0,tilt=0,eyes='o',brow=0,mouth
     if p.get('moust'): [sh(c,[(mx,32+ly),(mx+s*24,30+ly),(mx+s*48,44+ly),(mx+s*26,51+ly),(mx+s*4,46+ly)],HC) for s in(-1,1)]
     if p.get('farine'): el(c,60+lx,48+ly,15,10,(1,1,1),.75); el(c,-34+lx,-62+ly,13,8,(1,1,1),.65)
     if p.get('barbe'): sh(c,[(-86,8),(-64,34),(-30,40+ly),(mx,36+ly),(30,40+ly),(64,34),(86,8),(78,82),(40,128),(0,140),(-40,128),(-78,82)],HC); cu(c,[(mx-16,my+4),(mx,my+(10 if mouth in 'sS' else 4)),(mx+16,my+4)],7,ro) if mouth!='p' else el(c,mx,my+4,14,5+9*abs(sin(t*9)*sin(t*3.7+1)),ro)
+    if p.get('barbe') and mouth=='S': sh(c,[(mx-28,my-4),(mx,my),(mx+28,my-4),(mx+16,my+20),(mx-16,my+20)],ro); el(c,mx,my+17,13,6,hx("E8807A"))
     if p.get('casq'): sh(c,[(-96,-34),(-84,-92),(-20,-122),(60,-112),(98,-66),(98,-36),(0,-48)],p['casq']); sh(c,[(-100,-30),(-20,-54),(60,-50),(116,-30),(60,-32),(-30,-34)],mix(p['casq'],(0,0,0),.25))
     if p.get('bonnet'): sh(c,[(-98,-26),(-90,-92),(-40,-136),(40,-136),(90,-92),(98,-26),(0,-46)],p['bonnet']); rr(c,-102,-64,204,42,20); src(c,mix(p['bonnet'],(0,0,0),.12)); c.fill(); el(c,0,-142,26,26,(1,.97,.92))
     if p.get('toque'):
