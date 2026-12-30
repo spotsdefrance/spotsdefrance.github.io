@@ -16,6 +16,7 @@
 - Nouveau moteur de l'histoire : une lampe = une personne = un épisode qu'on comprend sans avoir vu les autres. Personnages prêts : Marcel (`MARC`, barbe rousse), Mme Petit, Nora.
 - Outils ajoutés : `prend.py n 1.05` cale la voix et l'accélère un peu si l'épisode dépasse 1 min ; `verif.py n` retranscrit la vidéo finie. Un texte de 200 à 210 « mots » (compte de split) fait environ 58 s. Avant `fluidsynth`, lancer `apt-get update`.
 - Réserve : pas plus de 10 épisodes fabriqués et pas encore envoyés. Compter les « à publier » avant de fabriquer.
+- Après chaque chargement de page, faire une capture d'écran AVANT le premier clic à coordonnées (sinon il est refusé). 9 envois Gus le 30/12 entre 4 h et 4 h 45 : le prochain envoi Gus est possible le 31/12 après 4 h 45.
 - Envoi : `preview_start` réutilise l'onglet ouvert et ferme la fiche en cours. Vérifier dans Contenus seulement après `valider`, sans avoir lancé la préparation de la suivante. Une fiche quittée reste en brouillon : la reprendre par « Modifier le brouillon », ne pas renvoyer.
 - Phrase de fin, mot pour mot : « La suite sur mon compte » (jamais « La suite est sur mon compte »).
 - Fabriquer : textes dans scen.json ; `voix3.py` à relancer pour CHAQUE épisode (un seul processus pour tout sature la mémoire et devient dix fois plus lent) ; `faux.py` + `EPS=faux.json film.py n p .16` pour voir les plans avant d'avoir la voix ; `film.py n v` pour la vidéo.
