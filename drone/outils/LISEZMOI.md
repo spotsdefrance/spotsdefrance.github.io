@@ -19,3 +19,4 @@
 - Tour ronde en pierre dorée : matière 8 dans `tour.txt` (assises et meurtrières), et `tour2.txt` (matière 7) pour une tourelle posée à côté de l'axe. Modèles : `tour-constance.txt`, `tour2-constance.txt`. Aplatir le relief laser sous la tour.
 - `mur` dans lieux.json = couleur des murs (0,56 0,50 0,40 = pierre du Midi).
 - Faits : l'île d'If (rhinocéros de 1516), tour de Constance (Marie Durand).
+- Idées restantes : Minerve (siège de 1210), Sisteron, Peyrepertuse, Crussol, fort Boyard. Prochaine sortie libre : 10/01 à 18 h.
