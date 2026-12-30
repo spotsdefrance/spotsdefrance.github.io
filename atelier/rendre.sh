@@ -5,7 +5,7 @@ mkdir -p atelier/$1; cp ../m5/$1/*.txt ../m5/$1/*.json atelier/$1/ 2>/dev/null; 
 git commit -qm "Slow Corner : $4
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_018mKE4yaoPvqZnon3i1m7CT"; git push -q origin slowcorner; git ls-remote origin slowcorner | cut -c1-12; git rev-parse HEAD | cut -c1-12
+Claude-Session: https://claude.ai/code/session_018mKE4uVjwUZbMTmKcUsFuV"; git push -q origin slowcorner; git ls-remote origin slowcorner | cut -c1-12; git rev-parse HEAD | cut -c1-12
 python3 -c "
 import json,glob,os
 for x in json.load(open('file.json')):
