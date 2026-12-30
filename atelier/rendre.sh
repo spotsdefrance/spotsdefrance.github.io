@@ -1,5 +1,5 @@
 # rendre.sh sN Nom slug "message" : livre, reporte, commit, push des deux branches
-cd /home/claude/m5; i=${1#s}; sh livre.sh $1 "$2" $3 60 > l$i.log 2>&1; cat l$i.log
+cd /home/claude/m5; i=${1#s}; sh livre.sh $1 "$2" $3 ${5:-60} > l$i.log 2>&1; cat l$i.log
 cd /home/claude/envoi; git add -A; git commit -qm wip; git pull -q --rebase origin slowcorner || exit 1; git reset -q --soft origin/slowcorner; python3 ../m5/pret.py ../m5/l$i.log
 mkdir -p atelier/$1; cp ../m5/$1/*.txt ../m5/$1/*.json atelier/$1/ 2>/dev/null; cp ../m5/$1.py ../m5/p$i.py ../m5/n$i.py ../m5/rendre.sh atelier/; git add -A
 git commit -qm "Slow Corner : $4
