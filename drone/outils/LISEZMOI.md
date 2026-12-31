@@ -20,3 +20,9 @@
 - `mur` dans lieux.json = couleur des murs (0,56 0,50 0,40 = pierre du Midi).
 - Faits : l'île d'If (rhinocéros de 1516), tour de Constance (Marie Durand).
 - Idées restantes : Minerve (siège de 1210), Sisteron, Peyrepertuse, Crussol, fort Boyard. Prochaine sortie libre : 10/01 à 18 h.
+
+## Ajouts du 31/12/2026
+- Lac : après `prep.py` et `bat.py`, lancer `lac.py nom 6`, puis mettre dans `env` MER = niveau affiché (+0,7 environ) et LAC = rayon affiché : l'eau animée n'est recréée que dans ce rayon. Sans cela, le laser laisse des facettes et des lignes noires sur l'eau.
+- Dézoom utile sur un grand lac : d1 = 1150, d2 = 700. Compter 6 à 8 s par image à deux cœurs.
+- Studio : le bouton « Changer de compte » n'ouvre plus rien dans le navigateur intégré. Ouvrir directement youtube.com/channel_switcher?next=(adresse Studio encodée), puis choisir la chaîne.
+- Faits : lac Pavin (16), Mont-Saint-Michel (17). Prochaine sortie libre : 12/01 à 18 h.

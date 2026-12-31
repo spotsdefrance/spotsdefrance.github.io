@@ -344,5 +344,124 @@
    0.5,
    0.4
   ]
+ },
+ "pavin": {
+  "nom": "Lac Pavin",
+  "dep": "Puy-de-Dôme",
+  "mus": "sombre",
+  "nuit": 0.3,
+  "bin": "t",
+  "cam": {
+   "T0": 3.5,
+   "d1": 1150,
+   "d2": 700,
+   "az0": -60,
+   "az1": 60,
+   "el": 27,
+   "h": 5,
+   "dx": 0,
+   "dy": 0
+  },
+  "env": {
+   "FEN": 0,
+   "MER": 1197.3,
+   "LAC": 476
+  },
+  "credit": "Images : IGN, NASA. Eau du lac recréée.",
+  "dit": [
+   [
+    "Ne jette jamais une pierre dans ce lac.",
+    [
+     "Ne jette jamais",
+     "une pierre",
+     "dans ce lac."
+    ],
+    0.25
+   ],
+   [
+    "La légende dit qu'elle réveille l'orage. Et que tout au fond, il y a une ville engloutie.",
+    [
+     "La légende dit",
+     "qu'elle réveille l'orage.",
+     "Et que tout au fond,",
+     "il y a",
+     "une ville engloutie."
+    ],
+    0.25
+   ],
+   [
+    "Alors, tu la jettes, toi ?",
+    [
+     "Alors,",
+     "tu la jettes, toi ?"
+    ],
+    0.15
+   ],
+   [
+    "Lien sur ma chaîne.",
+    [
+     "Lien sur ma chaîne."
+    ],
+    0
+   ]
+  ]
+ },
+ "mont": {
+  "nom": "Mont-Saint-Michel",
+  "dep": "Manche",
+  "mus": "mystere",
+  "nuit": 0.22,
+  "bin": "t",
+  "cam": {
+   "T0": 3.5,
+   "d1": 480,
+   "d2": 280,
+   "az0": -70,
+   "az1": 60,
+   "el": 17,
+   "h": 45,
+   "dx": 0,
+   "dy": 0
+  },
+  "mur": [
+   0.47,
+   0.44,
+   0.38
+  ],
+  "env": {
+   "FET": 4,
+   "DENS": 0.74
+  },
+  "dit": [
+   [
+    "Pour faire construire ça, un ange a percé le crâne d'un évêque.",
+    [
+     "Pour faire construire ça,",
+     "un ange",
+     "a percé le crâne",
+     "d'un évêque."
+    ],
+    0.25
+   ],
+   [
+    "L'évêque n'y croyait pas, dit la légende. Alors l'archange lui a mis le doigt dans la tête. Et le crâne troué existe toujours.",
+    [
+     "L'évêque n'y croyait pas,",
+     "dit la légende.",
+     "Alors l'archange lui a mis",
+     "le doigt dans la tête.",
+     "Et le crâne troué",
+     "existe toujours."
+    ],
+    0.25
+   ],
+   [
+    "Lien sur ma chaîne.",
+    [
+     "Lien sur ma chaîne."
+    ],
+    0
+   ]
+  ]
  }
 }
