@@ -19,7 +19,7 @@ window.preparer = async n => {
       if (q('ytcp-uploads-dialog #title-textarea #textbox')?.offsetParent) throw new Error('une autre fiche est ouverte');
       const r = await fetch(base + 'videos/' + String(n).padStart(2, '0') + '.mp4'); if (!r.ok) throw new Error('fichier ' + r.status);
       const b = await r.blob(); await fermer();
-      q('#upload-icon').click(); e.etape = 'envoi';
+      (await jusqua(() => q('#upload-icon'), 20000, 'bouton importer')).click(); e.etape = 'envoi';
       const i = await jusqua(() => q('ytcp-uploads-file-picker input[type=file]'), 40000, 'fenêtre import'); await S(1200);
       const dt = new DataTransfer(); dt.items.add(new File([b], 'gus-' + n + '.mp4', { type: 'video/mp4' })); i.files = dt.files; i.dispatchEvent(new Event('change', { bubbles: true }));
     }
