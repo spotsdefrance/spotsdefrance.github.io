@@ -31,7 +31,10 @@ def cadre(txt,W=1080,H=1920,y=1240,s=84):
         q=(c+' '+m).strip()
         if f.getlength(q)>880 and c:L.append(c);c=m
         else:c=q
-    L.append(c);a=Image.new('L',(W,H),0);d=ImageDraw.Draw(a);P=[((W-f.getlength(l))/2,y+i*int(s*1.18),l) for i,l in enumerate(L)]
+    L.append(c)
+    if len(L)==2: # deux lignes équilibrées, jamais un mot seul
+        w=txt.split();L=min(([' '.join(w[:i]),' '.join(w[i:])] for i in range(1,len(w))),key=lambda l:max(f.getlength(l[0]),f.getlength(l[1])))
+    a=Image.new('L',(W,H),0);d=ImageDraw.Draw(a);P=[((W-f.getlength(l))/2,y+i*int(s*1.18),l) for i,l in enumerate(L)]
     for x,yy,l in P:d.text((x,yy),l,font=f,fill=255,stroke_width=9,stroke_fill=255)
     sh=a.resize((W//4,H//4)).filter(ImageFilter.GaussianBlur(3)).resize((W,H)).point(lambda v:int(v*.75));o=Image.new('RGBA',(W,H),(8,10,16,0));o.putalpha(sh);d=ImageDraw.Draw(o)
     for x,yy,l in P:d.text((x,yy),l,font=f,fill=(255,250,240,255),stroke_width=5,stroke_fill=(12,14,20,255))

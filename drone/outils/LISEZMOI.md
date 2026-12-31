@@ -26,3 +26,4 @@
 - Dézoom utile sur un grand lac : d1 = 1150, d2 = 700. Compter 6 à 8 s par image à deux cœurs.
 - Studio : le bouton « Changer de compte » n'ouvre plus rien dans le navigateur intégré. Ouvrir directement youtube.com/channel_switcher?next=(adresse Studio encodée), puis choisir la chaîne.
 - Faits : lac Pavin (16), Mont-Saint-Michel (17). Prochaine sortie libre : 12/01 à 18 h.
+- Sous-titres sur deux lignes : `film.py` les équilibre (plus de mot seul). `retouche.py nom` recalcule seulement ces passages dans un film déjà rendu (`film2.mp4`).
