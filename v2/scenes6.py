@@ -38,7 +38,7 @@ def ecole_n(c,t,on=1,omb=0):
             x=120+j*230; y=890+r*290; l=on if (r,j)==(0,2) else 0
             if r==1 and j in(1,2): continue
             fen(c,x,y,150,190,l)
-            if l and omb: c.save(); c.rectangle(x,y,150,190); c.clip(); X=x-40+230*((omb)%1); fig(c,X,y+440,.62,dict(haut=hx("3A2438"),bas=hx("3A2438"),peau=hx("3A2438"),chev=hx("3A2438"),chau=hx("3A2438"),casq=hx("3A2438")),(-70,-250),(90,-260),eyes='-',brow=0,mouth='m',t=t); c.restore(); ln(c,[(x+75,y),(x+75,y+190)],5,hx("39335A"))
+            if l and omb: c.save(); c.rectangle(x,y,150,190); c.clip(); X=x-40+230*((omb)%1); c.push_group(); fig(c,X,y+385,.58,BAS,(-70,-190),(90,-200),t=t); m_=c.pop_group(); c.set_source_rgb(*hx("3A2438")); c.mask(m_); c.restore(); ln(c,[(x+75,y),(x+75,y+190)],5,hx("39335A"))
     box(c,420,1190,240,290,hx("33405E"),10); box(c,436,1206,100,274,hx("24304C"),4); box(c,544,1206,100,274,hx("24304C"),4); gv(c,1480,2300,[(0,hx("C9D3F0")),(1,hx("8E9BC8"))]); [ln(c,[(x,1500),(x,1380)],14,hx("2C3152")) for x in(-20,60,140,220,300,780,860,940,1020,1100)]; [ln(c,[(a,1410),(b,1410)],12,hx("2C3152")) for a,b in((-60,320),(760,1140))]
     on and glow(c,655,985,430,(1,.74,.34),.75*on)
 def s55():
