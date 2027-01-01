@@ -27,3 +27,11 @@
 - Studio : le bouton « Changer de compte » n'ouvre plus rien dans le navigateur intégré. Ouvrir directement youtube.com/channel_switcher?next=(adresse Studio encodée), puis choisir la chaîne.
 - Faits : lac Pavin (16), Mont-Saint-Michel (17). Prochaine sortie libre : 12/01 à 18 h.
 - Sous-titres sur deux lignes : `film.py` les équilibre (plus de mot seul). `retouche.py nom` recalcule seulement ces passages dans un film déjà rendu (`film2.mp4`).
+
+## Ajouts du 01/01/2027
+- Faits : Château-Gaillard (18, 12/01), pic de Bugarach (19, 13/01). Prochaine sortie libre : 14/01 à 18 h.
+- Château en ruine : `falaise.py nom 7`, FEN=0, `mur` clair, d1 = 300, d2 = 165, et `z` pris au pied du donjon.
+- Montagne : `falaise.py nom 9`, d1 = 1500, d2 = 950, el = 20. Centrer les données sur la face filmée, pas sur le milieu du massif : hors du carré de 900 m, le relief est flou.
+- Ne pas lancer de planche pendant un rendu final : il passe de 30 à 38 min.
+- poster.js marche aussi depuis la page Contenus (les titres y sont visibles, donc le contrôle des doublons est plus sûr).
+- Idées restantes : Minerve (siège de 1210), Sisteron, Peyrepertuse, Crussol, fort Boyard.
