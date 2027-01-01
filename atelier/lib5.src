@@ -1,0 +1,95 @@
+# lib5 : bardeaux poses un a un (toit), vaisseaux volants (coque, chateau arriere, ballon a fuseaux, filets, nageoires)
+def toit(w,y0,y1,z,h,BA,BO,BC,e=.75,ey=.8,sd=0,cr=1.35,mo=None,pas=.36):
+    R_=random.Random(sd);L_=w/2+e;nr=int(math.hypot(L_,h)/pas);prof=lambda u:(L_*u,z-.02+h*((1-u)**cr));fa=lambda y:-.16*(1-(2*(y-y0)/(y1-y0)-1)**2)
+    for s in(-1,1):
+        V=[];F=[];mi=[]
+        for r in range(nr+1):
+            ua=max(0,(r-.25)/nr);ub=min(1.03,(r+1.15)/nr);xa,za=prof(min(1,ua));xb,zb=prof(min(1,ub))
+            if ub>1:xb+=(ub-1)*L_;zb-=(ub-1)*h*.3
+            dx,dz=xb-xa,zb-za;l=math.hypot(dx,dz);nx,nn=-dz/l,dx/l;y=y0-ey+R_.uniform(-.2,0)
+            while y<y1+ey:
+                bw=R_.uniform(.22,.36);g=.012;jl=R_.uniform(-.04,.04);up=R_.uniform(.045,.085);b=len(V);ya,yb=y+g,y+bw-g;f_=fa(y);x2,z2=xb+dx/l*jl,zb+dz/l*jl
+                for yy in(ya,yb):V+=[(s*xa,yy,za+f_+.015),(s*(xa+nx*.03),yy,za+nn*.03+f_+.015),(s*(x2+nx*up),yy,z2+nn*up+f_),(s*(x2+nx*(up-.05)),yy,z2+nn*(up-.05)+f_)]
+                F+=[(b+1,b+2,b+6,b+5),(b+2,b+3,b+7,b+6),(b,b+1,b+2,b+3),(b+4,b+5,b+6,b+7)];mi+=[R_.randrange(len(BA))]*4;y+=bw
+        me=mk(V,F,BA[0]);[me.materials.append(q) for q in BA[1:]];me.polygons.foreach_set('material_index',mi);put(me)
+        Q=[prof(u) for u in np.linspace(0,1,9)];V=[(s*x,y,zz-.10+fa(y)) for y in np.linspace(y0-ey,y1+ey,9) for x,zz in Q];put(mk(V,[(j*9+i,j*9+i+1,(j+1)*9+i+1,(j+1)*9+i) for j in range(8) for i in range(8)],BO))
+        for y in(y0-ey-.03,y1+ey+.03):
+            V=[]
+            for x,zz in Q:V+=[(s*x,y-.05,zz-.26),(s*x,y-.05,zz+.06),(s*x,y+.05,zz+.06),(s*x,y+.05,zz-.26)]
+            put(mk(V,[(i*4+j,i*4+(j+1)%4,(i+1)*4+(j+1)%4,(i+1)*4+j) for i in range(8) for j in range(4)],BC))
+    tube([Vector((0,y,z+h+.08+fa(y))) for y in np.linspace(y0-ey,y1+ey,12)],[.12]*12,BC,8);return prof
+def coque(L,m,mo,pont,nx=40,ns=12): # bordage ; proue vers -x ; pont au plus bas en z=0
+    lar=lambda u:.118*L*(max(0,1-abs(u)**(2.3 if u<0 else 5.))**.75*(1 if u<0 else 1-.25*u*u))+.05;li=lambda u:L*(.085*max(0,-u)**2.2+.045*max(0,u)**2);qu=lambda u:-L*.125*(1-abs(u)**(2.6 if u<0 else 4))**.8-.02*L+li(u)*.5
+    V=[];F=[]
+    for i in range(nx+1):
+        u=-1+2*i/nx;w=lar(u);z1=li(u)+.9;z0=qu(u)
+        for k in range(2*ns+1):t=k/ns-1;a=abs(t)*math.pi/2;V.append((u*L/2-(.05*L*(max(0,-u)**6)*(1-abs(t)*0)*max(0,(z0+(z1-z0)*(1-math.cos(a))**.8-z0)/(z1-z0))),math.copysign(w*math.sin(a)**.75*(1+.06*math.sin(a*2)),t) if t else 0,z0+(z1-z0)*(1-math.cos(a))**.8))
+    n=2*ns+1;F=[(i*n+k,i*n+k+1,(i+1)*n+k+1,(i+1)*n+k) for i in range(nx) for k in range(n-1)]+[tuple((nx)*n+k for k in range(n))];put(mk(V,F,m,True))
+    bord=lambda i,s,k=0:Vector(V[i*n+(0 if s<0 else n-1)])+Vector((0,0,k))
+    for s in(-1,1):
+        for k,r in((0,.13),(-.85,.09)):tube([bord(i,s,k)+Vector((0,s*.03,0)) for i in range(0,nx+1)],[r]*(nx+1),mo,6)
+        for j in(4,7):tube([Vector(V[i*n+(j if s<0 else n-1-j)])*1.0+Vector((0,s*.05,0)) for i in range(1,nx)],[.06]*(nx-1),mo,5)
+        tube([bord(i,s,.95) for i in range(4,nx-9)],[.05]*(nx-13),mo,6)
+        for i in range(4,nx-9):barre(bord(i,s),bord(i,s,.95),.035,mo,5)
+    put(mk([(V[i*n][0],V[i*n+(0 if s<0 else n-1)][1]*.97,li(-1+2*i/nx)+.05) for i in range(nx+1) for s in(-1,1)],[(i*2,i*2+1,i*2+3,i*2+2) for i in range(nx)],pont));return bord,li,lar
+def vaisseau(i,L,M): # M : bois, dore, pont, toiles (a,b), nageoire, lumiere, lanterne, corde
+    BOI,ORV,PON,TA,TB,NAG,LUV,LAV,COR=M;random.seed(900+i);fl=[]
+    def f():
+        bord,li,lar=coque(L,BOI,ORV,PON);R_=.185*L;ze=.165*L+R_+1.
+        # chateau arriere
+        x0=L*.285;x1=L*.47;w=lar(.72)*1.92;h=.085*L
+        for k,(a,b_,zz,hh,ww) in enumerate(((x0,x1,.6,h,1.),(x0+.05*L,x1+.012*L,.6+h,h*.72,.92))):
+            zb=li(.75)*.6;boite(((a+b_)/2,0,zz+zb),(b_-a,w*ww,hh),BOI);boite(((a+b_)/2,0,zz+zb+hh),(b_-a+.5,w*ww+.5,.16),ORV);n=max(3,int((b_-a)/1.25))
+            for s in(-1,1):
+                for q in range(n):xx=a+(q+.5)*(b_-a)/n;boite((xx,s*w*ww/2,zz+zb+hh*.28),((b_-a)/n*.62,.10,hh*.5),LUV);boite((xx,s*(w*ww/2+.04),zz+zb+hh*.28+hh*.24),((b_-a)/n*.66,.05,.05),ORV);boite((xx,s*(w*ww/2+.04),zz+zb+hh*.28),(.05,.05,hh*.5),ORV)
+            for q in range(3):boite((b_+.02,(q-1)*w*ww*.29,zz+zb+hh*.28),(.10,w*ww*.20,hh*.5),LUV);boite((a-.02,(q-1)*w*ww*.29,zz+zb+hh*.2),(.10,w*ww*.17,hh*.55),LUV)
+        zt=.6+li(.75)*.6+h*1.72+.16;tourne([(.05,0),(.05,1.2)],ORV,(x1,0,zt),6)
+        for y_ in(-w*.33,w*.33):tourne([(.05,0),(.26,.1),(.30,.62),(.05,.85)],LAV,(x1+.1,y_,zt+.5),8);barre((x1+.1,y_,zt),(x1+.1,y_,zt+.5),.05,ORV,5);fl.append((x1+.6,y_,zt+1))
+        for sg in(-1,1): # hublots eclaires dans la coque
+            for q in range(9):
+                u=-.52+q*.155;xx=u*L/2;yy=lar(u)*.985;zz=li(u)-.55;o=tourne([(.01,0),(.24,0)],LUV,(0,0,0),12);o.rotation_euler=(math.pi/2,0,0 if sg<0 else math.pi);o.location=(xx,sg*(yy+.10),zz);o=tourne([(.24,-.05),(.24,.06),(.34,.06),(.36,-.3)],ORV,(0,0,0),12);o.rotation_euler=(math.pi/2,0,0 if sg<0 else math.pi);o.location=(xx,sg*(yy+.10),zz)
+        # pont : caisses, tonneaux, ecoutille
+        boite((-.05*L,0,.05),(.09*L,.09*L,.45),PON)
+        for q in range(9):xx=random.uniform(-.30,.22)*L;yy=random.choice((-1,1))*lar(2*xx/L)*random.uniform(.45,.72);s=random.uniform(.6,1.1);(boite((xx,yy,li(2*xx/L)+.05),(s,s,s*.85),PON,random.uniform(0,1)) if q%3 else tourne([(.33,0),(.42,.5),(.33,1)],BOI,(xx,yy,.05),12))
+        # beaupre et voile de proue
+        b0=Vector((-L*.49,0,L*.085+.8));b1=Vector((-L*.66,0,L*.14));barre(b0+Vector((.06*L,0,-.03*L)),b1,.11,BOI,8)
+        # ballon a fuseaux
+        nf=18;nx=44;C_=Vector((.0,0,ze));V=[];F=[];mi=[];E=1.10*L/2
+        pr=lambda t:R_*max(0,1-abs(t)**2.35)**.62*(1-.10*t)
+        for a in range(nx+1):
+            t=-1+2*a/nx;t=math.copysign(1-(1-abs(t))**1.35,t);r=pr(t)+.02
+            for k in range(nf*4):g=2*math.pi*k/(nf*4);b=1-.055*abs(math.cos(g*nf/2))**3.;V.append((C_.x+t*E,C_.y+r*b*math.cos(g),C_.z+r*b*math.sin(g)*.94))
+        n=nf*4
+        for a in range(nx):
+            for k in range(n):F.append((a*n+k,a*n+(k+1)%n,(a+1)*n+(k+1)%n,(a+1)*n+k));mi.append(1 if (((k+2)//4)%nf)%3==0 or a in(5,6,nx-7,nx-6) else 0)
+        me=mk(V,F,TA,True);me.materials.append(TB);me.polygons.foreach_set('material_index',mi);put(me)
+        P=lambda a,g,o=.05:Vector((V[a*n][0],C_.y+(pr(V[a*n][0]/E)+o)*math.cos(g),C_.z+(pr(V[a*n][0]/E)+o)*math.sin(g)*.94))
+        for k in range(nf):g=2*math.pi*(k+.5)/nf;tube([P(a,g,-.03) for a in range(0,nx+1)],[.045]*(nx+1),COR,4)
+        for a in(6,13,19,25,31,38):tube([P(a,g) for g in np.linspace(0,2*math.pi,49)],[.07]*49,COR,5)
+        tourne([(.02,0),(.5,.1),(.8,.9),(.9,1.3)],ORV,(0,0,0),16);o=sc.collection.objects[-1];o.rotation_euler=(0,math.pi/2,0);o.location=(-E-.35,0,ze)
+        for s in(-1,1): # suspentes et poutre ventrale
+            for j,a in enumerate((8,13,16,19,22,25,28,31,36)):
+                q=P(a,-math.pi/2+s*.95);i_=min(37,max(2,int((q.x/(L/2)*.93+1)*20)));barre(q,bord(min(39,i_),s,.9),.035,COR,4);barre(q,bord(min(39,i_+2),s,.9),.025,COR,4)
+        # nageoires de queue et ailes laterales : toile sur lattes
+        def nag(p,d,u,l,ht,nb=6,cour=.25):
+            p,d,u=Vector(p),Vector(d),Vector(u);T=[];nn=d.cross(u).normalized()
+            for b in range(nb):t=b/(nb-1);a=(-.15+1.25*t);q=p+d*l*.18*t;e=q+(d*math.sin(a)+u*math.cos(a))*ht*(1-.38*t);T.append((q,q.lerp(e,.5)+nn*cour*.5,e+nn*cour));tube([q,T[-1][1],e],[.07,.055,.03],ORV,5)
+            V=[];F=[]
+            for b in range(nb-1):
+                for s_ in range(5):
+                    v=s_/4
+                    for w_ in range(5):
+                        c0=T[b][0].lerp(T[b][1],w_/2) if w_<3 else T[b][1].lerp(T[b][2],(w_-2)/2);c1=T[b+1][0].lerp(T[b+1][1],w_/2) if w_<3 else T[b+1][1].lerp(T[b+1][2],(w_-2)/2);k=4*v*(1-v);V.append(c0.lerp(c1,v)-(c0.lerp(c1,v)-p)*.10*k*(w_/4)+nn*.12*k)
+                b0=b*25;F+=[(b0+s_*5+w_,b0+s_*5+w_+1,b0+(s_+1)*5+w_+1,b0+(s_+1)*5+w_) for s_ in range(4) for w_ in range(4)]
+            put(mk(V,F,NAG,True))
+        xq=E*.70;rq=pr(.70)*.88
+        nag((xq,0,ze+rq),(1,0,0),(0,0,1),.16*L,.17*L);nag((xq,0,ze-rq),(1,0,0),(0,0,-1),.13*L,.10*L)
+        for s in(-1,1):nag((xq,s*rq,ze),(1,0,0),(0,s,.18),.16*L,.16*L);nag((-.06*L,s*lar(0)*1.02,.4),(1,0,0),(0,s,.10),.18*L,.17*L,7)
+        # helice
+        xh=L*.5+.5;barre((xh-1.,0,-.035*L),(xh+.5,0,-.035*L),.16,ORV,8);tube([Vector((xh+.3,math.cos(a)*.085*L,-.035*L+math.sin(a)*.085*L)) for a in np.linspace(0,2*math.pi,33)],[.07]*33,ORV,6)
+        for k in range(5):a=k*2*math.pi/5+.3;u=Vector((0,math.cos(a),math.sin(a)));t=Vector((.5,-u.z*.8,u.y*.8));c_=Vector((xh+.3,0,-.035*L));put(mk([tuple(c_+u*.3-t*.12),tuple(c_+u*.3+t*.12),tuple(c_+u*.080*L+t*.35),tuple(c_+u*.080*L-t*.35)],[(0,1,2,3)],BOI))
+        # guirlande de lanternes sous le ballon
+        for s in(-1,1):
+            for j in range(7):xx=-.36*L+j*.10*L;q=bord(int((xx/L*2+1)/2*40),s,.95);tourne([(.03,0),(.15,.05),(.17,.30),(.03,.42)],LAV,q+Vector((0,0,.06)),8)
+        for k in range(3):toile((-.1*L+k*2.2,lar(0)*1.01,-.3),(.9-.1*L+k*2.2,lar(0)*1.01,-.3),(.9-.1*L+k*2.2,lar(0)*1.02,-1.9),(-.1*L+k*2.2,lar(0)*1.02,-1.9),NAG,0,5,0,.03) if 0 else None
+    return groupe(f),fl
