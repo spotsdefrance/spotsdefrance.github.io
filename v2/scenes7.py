@@ -193,13 +193,13 @@ def s60():
         return f
     NM=("Zoé","Tom","Inès","Ali","Jeanne","Léo","Emma","Issa","Paul","Nina","Hugo","Lola","Sami")
     def noms(c,u,d,t):
-        cam(c,1.28-.24*ez(u/d),540,900); L=[(n,250+(i%3)*290+20*sin(i*5),420+(i//3)*210+24*sin(i*3),1) for i,n in enumerate(NM)]; gravee(c,L,t,1,(380+300*ez(u/d),700+260*ez(u/d)),88)
+        cam(c,1.28-.24*ez(u/d),540,900); L=[(n,250+(i%3)*290+20*sin(i*5),330+(i//3)*200+24*sin(i*3),1) for i,n in enumerate(NM)]; gravee(c,L,t,1,(380+300*ez(u/d),700+260*ez(u/d)),88)
     def voit(c,u,d,t):
         cam(c,1.0+.10*ez(u/d),540,1110); meca(c,t,8.3,1); fig(c,430,1660,1.16,GB,(-90,-190),(150,-400),eyes='O',brow=1,mouth='o',look=(.6,-.7),tilt=.06,t=t,obj=(1,lambda c:(box(c,-4,0,8,40,hx("20181C")),el(c,0,76,30,38,hx("FFD98A"))))); teinte(c,(.84,.76,.86)); glow(c,605,1270,520,(1,.72,.34),.6)
     def sien(c,u,d,t): cam(c,1.0+.14*ez(u/d),540,880); gravee(c,[("Gus",540,930,ez((u-.1)/.5))],t,1,(540,880),270)
     def frere(c,u,d,t):
-        c.save(); k=1 if u>90 else ez((t-mt(10,"petit")+.45)/.8); cam(c,1.10+.06*ez(u/d if u<90 else 1),540,960); gravee(c,[("Gus",540,850,1)],t,1,(540,900),250)
-        for dx,dy,col in((3,4,hx("E0AE80")),(0,0,hx("22121A"))): c.select_font_face("Comic Relief",0,1); c.set_font_size(86); s="et son petit frère"; e=c.text_extents(s)[4]; c.move_to(540-e/2+dx,1060+dy); src(c,col,k); c.show_text(s); c.new_path()
+        c.save(); k=1 if u>90 else ez((t-mt(10,"petit")+.45)/.8); cam(c,1.10+.06*ez(u/d if u<90 else 1),540,960); gravee(c,[("Gus",540,760,1)],t,1,(540,840),250)
+        for dx,dy,col in((3,4,hx("E0AE80")),(0,0,hx("22121A"))): c.select_font_face("Comic Relief",0,1); c.set_font_size(86); s="et son petit frère"; e=c.text_extents(s)[4]; c.move_to(540-e/2+dx,945+dy); src(c,col,k); c.show_text(s); c.new_path()
         c.restore()
     def jamais(c,u,d,t): k=ez(u/.6); gp({**GB,'peau':mix(PEAU,hx("E6EAF6"),.6*k)},'O',1.4,'o' if u<d*.55 else 'm',(-.2,-.1),1,("2E2440","6A4A4A"),0)(c,u,d,t)
     AMB[:]=[('tic',0,T(2),1.2),('tic',T(3),T(5),1.2),('vent',T(3),mt(3,"trouvé"),.8),('tic',T(8),DUR,.9)]; FX.extend([(mt(1,"cinq")-.15,'clac'),(mt(3,"trouvé")-.2,'porte'),(mt(4,"retarde")-.1,'clac'),(mt(5,"sonne")-.1,'clo'),(mt(5,"huit")-.05,'clo'),(mt(6,"donne")-.2,'clo'),(mt(6,"donne")+.35,'clac'),(mt(7,"chacun")-.1,'clo'),(mt(8,"gravés"),'page'),(mt(9,"sien")-.2,'clo'),(mt(10,"petit")-.3,'myst')]); MUS.update(style='malin',creux=[(mt(6,"maman")-.2,mt(6,"prépare")-.2,.05)]); creux(T(10)-.1)
