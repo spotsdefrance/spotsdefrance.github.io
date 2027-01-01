@@ -235,11 +235,11 @@
   "statut": "publiée",
   "youtube_id": "R9uJ72wLwSA",
   "date": null,
-  "vues": 825,
+  "vues": 986,
   "age": 15,
   "sortie": "2026-12-29 12:00",
   "envoi": "2026-12-27 15:48",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 26,
@@ -248,11 +248,11 @@
   "statut": "publiée",
   "youtube_id": "qbnAegX-0pc",
   "date": null,
-  "vues": 845,
+  "vues": 885,
   "age": 16,
   "sortie": "2026-12-29 20:00",
   "envoi": "2026-12-27 15:48",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 23,
@@ -261,11 +261,11 @@
   "statut": "publiée",
   "youtube_id": "MmsnT4XpRnQ",
   "date": null,
-  "vues": 59,
+  "vues": 64,
   "age": 18,
   "sortie": "2026-12-30 12:00",
   "envoi": "2026-12-27 15:48",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 14,
@@ -274,35 +274,37 @@
   "statut": "publiée",
   "youtube_id": "ftP3SewpyNU",
   "date": null,
-  "vues": 846,
+  "vues": 841,
   "age": 19,
   "sortie": "2026-12-30 20:00",
   "envoi": "2026-12-27 15:48",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 22,
   "titre": "Gus, 22 ans : il a gagné 40 jours ⏰",
   "description": "À force de vouloir gagner du temps, on oublie de s'en servir.\n\nGus grandit à chaque épisode : toute sa vie, une leçon à la fois.\n🧦 Une chaussette orange est cachée dans le décor : dis en commentaire où tu l'as vue !\n\n#shorts #gus #animation #leçondevie #dessinanime #histoire #humour",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "XbP1ApXCKuE",
   "date": null,
-  "vues": null,
+  "vues": 293,
   "age": 22,
   "sortie": "2026-12-31 12:00",
-  "envoi": "2026-12-27 15:48"
+  "envoi": "2026-12-27 15:48",
+  "vues_le": "2027-01-01"
  },
  {
   "n": 20,
   "titre": "Gus, 25 ans : la voiture que personne n'a regardée 🚗",
   "description": "Acheter pour impressionner coûte cher et impressionne peu.\n\nGus grandit à chaque épisode : toute sa vie, une leçon à la fois.\n🧦 Une chaussette orange est cachée dans le décor : dis en commentaire où tu l'as vue !\n\n#shorts #gus #animation #leçondevie #dessinanime #histoire #humour",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "Jtv2cEJUnFs",
   "date": null,
-  "vues": null,
+  "vues": 137,
   "age": 25,
   "sortie": "2026-12-31 20:00",
-  "envoi": "2026-12-27 15:48"
+  "envoi": "2026-12-27 15:48",
+  "vues_le": "2027-01-01"
  },
  {
   "n": 21,
@@ -425,10 +427,10 @@
   "statut": "publiée",
   "youtube_id": "bCI2NEMA76U",
   "date": null,
-  "vues": 400,
+  "vues": 402,
   "sortie": "2026-12-28 20:00",
   "envoi": "2026-12-28 16:15",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 38,
@@ -437,10 +439,10 @@
   "statut": "publiée",
   "youtube_id": "UrlGQ_JvZLc",
   "date": null,
-  "vues": 295,
+  "vues": 296,
   "sortie": "2026-12-29 17:00",
   "envoi": "2026-12-28 16:15",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 39,
@@ -452,18 +454,19 @@
   "vues": 97,
   "sortie": "2026-12-30 17:00",
   "envoi": "2026-12-28 16:15",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 40,
   "titre": "La lettre qu'il n'a jamais envoyée ✉️",
   "description": "Une dispute, quarante ans de silence, et une lettre restée dans une boîte. Et toi, qui devrais-tu appeler ?\n\nLa suite sur mon compte !\n\n#shorts #gus #animation #histoire #leçondevie #dessinanime",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "9ZKVDNYFQ_c",
   "date": null,
-  "vues": null,
+  "vues": 215,
   "sortie": "2026-12-31 17:00",
-  "envoi": "2026-12-28 16:15"
+  "envoi": "2026-12-28 16:15",
+  "vues_le": "2027-01-01"
  },
  {
   "n": 41,

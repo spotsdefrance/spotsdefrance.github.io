@@ -106,10 +106,10 @@
   "statut": "publiée",
   "youtube_id": "ug9BmpB1Z_c",
   "date": null,
-  "vues": 567,
+  "vues": 579,
   "sortie": "2026-12-25 12:00",
   "envoi": "2026-12-25 04:05",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 12,
@@ -130,10 +130,10 @@
   "statut": "publiée",
   "youtube_id": "iSKRvxTJD3c",
   "date": null,
-  "vues": 1250,
+  "vues": 1260,
   "sortie": "2026-12-26 12:00",
   "envoi": "2026-12-25 16:30",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 14,
@@ -166,10 +166,10 @@
   "statut": "publiée",
   "youtube_id": "lybA5CdqTew",
   "date": null,
-  "vues": 1205,
+  "vues": 1213,
   "sortie": "2026-12-27 12:00",
   "envoi": "2026-12-25 16:30",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 17,
@@ -202,10 +202,10 @@
   "statut": "publiée",
   "youtube_id": "FEP0rRDTa_k",
   "date": null,
-  "vues": 1200,
+  "vues": 1202,
   "sortie": "2026-12-28 12:00",
   "envoi": "2026-12-25 16:30",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 20,
@@ -214,10 +214,10 @@
   "statut": "publiée",
   "youtube_id": "skWTw_KfvtA",
   "date": null,
-  "vues": 272,
+  "vues": 277,
   "sortie": "2026-12-28 20:00",
   "envoi": "2026-12-25 16:30",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 21,
@@ -226,10 +226,10 @@
   "statut": "publiée",
   "youtube_id": "SQ5VMaqYVCw",
   "date": null,
-  "vues": 976,
+  "vues": 1203,
   "sortie": "2026-12-29 12:00",
   "envoi": "2026-12-29 04:00",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 22,
@@ -238,21 +238,22 @@
   "statut": "publiée",
   "youtube_id": "mj7v8fANt_c",
   "date": null,
-  "vues": 28,
+  "vues": 42,
   "sortie": "2026-12-30 17:00",
   "envoi": "2026-12-27 15:55",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-01"
  },
  {
   "n": 23,
   "titre": "L'orage est à combien de kilomètres ? ⚡",
   "description": "Compte les secondes entre l'éclair et le tonnerre, puis divise par trois : ce sont les kilomètres. Dès que tu l'entends, mets-toi à l'abri.\n\nUne astuce toute bête par vidéo, abonne-toi pour la suivante 💡\n\n#shorts #astuce #astuces #lesaviezvous #lifehack #orage #meteo #science",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "W-qPJIUCEHs",
   "date": null,
-  "vues": null,
+  "vues": 662,
   "sortie": "2026-12-31 17:00",
-  "envoi": "2026-12-27 15:55"
+  "envoi": "2026-12-27 15:55",
+  "vues_le": "2027-01-01"
  },
  {
   "n": 24,
@@ -313,10 +314,11 @@
   "n": 29,
   "titre": "Pourquoi garder une pince à linge avec ton marteau 🔨",
   "description": "Pince le clou près de la pointe et tiens la pince par l'autre bout : tes doigts restent à environ 5 cm du marteau. Dès que le clou tient tout seul, enlève la pince et finis de l'enfoncer. Pratique surtout pour les petits clous, et vas-y doucement au début.\n\nUne astuce toute bête par vidéo, abonne-toi pour la suivante 💡\n\n#shorts #astuce #astuces #lesaviezvous #lifehack #bricolage #marteau #outils",
-  "statut": "à publier",
-  "youtube_id": null,
+  "statut": "programmée",
+  "youtube_id": "bcI1_2X2sLA",
   "date": null,
   "vues": null,
-  "sortie": "2027-01-06 12:00"
+  "sortie": "2027-01-06 12:00",
+  "envoi": "2027-01-01 03:53"
  }
 ]
