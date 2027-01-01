@@ -463,5 +463,115 @@
     0
    ]
   ]
+ },
+ "gaillard": {
+  "nom": "Château-Gaillard",
+  "dep": "Les Andelys, Eure",
+  "mus": "mystere",
+  "nuit": 0.22,
+  "bin": "t",
+  "cam": {
+   "T0": 3.5,
+   "d1": 300,
+   "d2": 165,
+   "az0": -60,
+   "az1": 70,
+   "el": 23,
+   "h": 4,
+   "dx": 45,
+   "dy": -5
+  },
+  "mur": [
+   0.58,
+   0.55,
+   0.47
+  ],
+  "env": {
+   "FEN": 0
+  },
+  "dit": [
+   [
+    "Ce château imprenable serait tombé à cause de ses toilettes.",
+    [
+     "Ce château imprenable",
+     "serait tombé",
+     "à cause",
+     "de ses toilettes."
+    ],
+    0.25
+   ],
+   [
+    "En mille deux cent quatre, des soldats seraient entrés par les latrines. Une légende : c'était sans doute par une fenêtre de la chapelle.",
+    [
+     "En 1204,",
+     "des soldats seraient entrés",
+     "par les latrines.",
+     "Une légende :",
+     "c'était sans doute",
+     "par une fenêtre",
+     "de la chapelle."
+    ],
+    0.25
+   ],
+   [
+    "Lien sur ma chaîne.",
+    [
+     "Lien sur ma chaîne."
+    ],
+    0
+   ]
+  ],
+  "z": 89.77579498291016
+ },
+ "bugarach": {
+  "nom": "Pic de Bugarach",
+  "dep": "Aude",
+  "mus": "sombre",
+  "nuit": 0.3,
+  "bin": "t",
+  "cam": {
+   "T0": 3.5,
+   "d1": 1500,
+   "d2": 950,
+   "az0": -50,
+   "az1": 42,
+   "el": 20,
+   "h": 0,
+   "dx": -170,
+   "dy": 0
+  },
+  "env": {
+   "FEN": 0
+  },
+  "dit": [
+   [
+    "Cette montagne devait survivre à la fin du monde.",
+    [
+     "Cette montagne",
+     "devait survivre",
+     "à la fin du monde."
+    ],
+    0.25
+   ],
+   [
+    "Le vingt et un décembre deux mille douze, un vaisseau caché dessous devait sauver les croyants. Le préfet a bloqué l'accès. Et qui est venu ? Surtout des journalistes.",
+    [
+     "Le 21 décembre 2012,",
+     "un vaisseau caché dessous",
+     "devait sauver les croyants.",
+     "Le préfet a bloqué l'accès.",
+     "Et qui est venu ?",
+     "Surtout des journalistes."
+    ],
+    0.25
+   ],
+   [
+    "Lien sur ma chaîne.",
+    [
+     "Lien sur ma chaîne."
+    ],
+    0
+   ]
+  ]
  }
 }
