@@ -44,7 +44,7 @@
   "dossier": "s1",
   "titre": "Dragon Peaks Above the Clouds",
   "sortie": "2026-12-31 18:00",
-  "statut": "programmée",
+  "statut": "publiée",
   "lien": "https://youtu.be/f7sNbf_v3H0"
  },
  {
@@ -124,7 +124,7 @@
   "dossier": "s9",
   "titre": "Valley of Giant Windmills | Spring Flowers, Blossom Trees & Birdsong | 3 Hours Peaceful Ambience",
   "sortie": "2026-12-31 12:00",
-  "statut": "programmée",
+  "statut": "publiée",
   "description": "A clear spring morning in a valley where the windmills are as tall as towers. Their sails turn slowly above the blossom trees, white clouds drift past snowy peaks and a field of flowers sways in the breeze.\n\nThree hours to relax, focus, read or start the day gently.\nSound: light breeze, birdsong, a faraway stream and the slow breath of the sails. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#springambience #birdsong #relaxing",
   "parts": 4,
   "sha": "74c3e5728822f966",
@@ -136,7 +136,7 @@
   "dossier": "s11",
   "titre": "Rainy City of Bridges | Lamplit Canal, Old Rooftops & Distant Thunder | 3 Hours Rain Ambience",
   "sortie": "2026-12-31 21:00",
-  "statut": "programmée",
+  "statut": "publiée",
   "description": "Rain falls on a town built in steps above a dark canal. Hundreds of windows are lit, houses stand in a row on top of the great stone bridge and a tall clock tower fades into the evening mist.\n\nThree hours to sleep, study, read or simply listen.\nSound: steady rain on roofs and water, dripping gutters, very distant thunder and a muffled bell now and then. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#rainsounds #rainambience #sleepsounds",
   "parts": 4,
   "sha": "b9a8b4516680406c",
@@ -196,10 +196,12 @@
   "dossier": "s16",
   "titre": "Cabin Window Facing a Sleeping Giant | Autumn Village, Misty Lake & Leaves | 3 Hours Ambience",
   "sortie": "2027-01-04 18:00",
-  "statut": "à publier",
+  "statut": "programmée",
   "description": "From the upper floor of a log cabin, you look over an autumn yard: pumpkins, a stone well, lanterns, a ginger cat on a stump. Across the misty lake, a stone giant sleeps with his head on his arms, trees in his hair and two tiny cottages on his shoulder. Watch closely: he is breathing, very slowly.\n\nThree hours to sleep, read, work or do nothing at all.\nSound: dry leaves in the breeze, the lake on the shore, a few birds, wild geese passing, someone chopping wood far away and the giant's deep, slow breath. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#autumnambience #cozyambience #sleepsounds",
   "parts": 4,
-  "sha": "7d8cf907f6d97c8c"
+  "sha": "7d8cf907f6d97c8c",
+  "lien": "https://youtu.be/N5s5btrkLOU",
+  "envoi": "2027-01-01 08:50"
  },
  {
   "slug": "port",
