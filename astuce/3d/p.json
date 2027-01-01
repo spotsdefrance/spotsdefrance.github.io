@@ -1,1 +1,64 @@
-{"1": {"titre": "Le trou du cadenas", "style": "malin", "phrases": ["Retourne ton cadenas : juste à côté de la serrure, il y a un tout petit trou.", "Et non, ce n'est pas un défaut de fabrication.", "Quand il pleut, l'eau finit toujours par s'infiltrer dans le mécanisme.", "Sans ce trou, elle resterait coincée à l'intérieur, et ton cadenas rouillerait jusqu'à se bloquer.", "Et si ta clé commence à forcer, c'est aussi par là qu'on met une goutte d'huile.", "Tu fais deux ou trois tours de clé, et ça tourne à nouveau tout seul.", "Et ta table qui bouge au restaurant ? Range cette serviette, il y a beaucoup plus malin.", "La suite est sur mon compte."]}, "21": {"titre": "Le trou du cadenas", "style": "malin", "phrases": ["Regarde sous ton cadenas : juste à côté de la serrure, il y a un trou minuscule.", "Il sert à laisser sortir l'eau de pluie.", "Sans lui, elle resterait enfermée, et ton cadenas finirait par rouiller de l'intérieur.", "Et si ta clé commence à forcer, c'est aussi par là qu'on met une goutte d'huile.", "Et la table qui bouge au restaurant ? On peut la stabiliser sans rien glisser dessous.", "La suite sur mon compte."]}, "27": {"titre": "Le trou de la casserole", "style": "malin", "phrases": ["Cette cuillère tient toute seule au-dessus de la casserole, et personne ne la touche.", "Son secret, c'est le trou au bout du manche.", "On croit qu'il sert seulement à accrocher la casserole au mur.", "Mais tu peux aussi y glisser ta cuillère, et la sauce retombe dans la casserole au lieu de salir ta cuisine.", "Et la petite fente au bout de ton mètre ruban ? Elle remplace quelqu'un.", "La suite sur mon compte."]}, "28": {"titre": "La fente du mètre ruban", "style": "malin", "phrases": ["Ce mètre ruban trace un cercle, et personne ne tient l'autre bout.", "Regarde le crochet : il y a une petite fente, et elle est là exprès.", "Elle s'accroche à la tête d'une vis, et tu peux mesurer une grande planche tout seul.", "Et si tu tournes autour de la vis avec un crayon, ton mètre devient un compas géant.", "Et la pince à linge, à côté du marteau ? Tes doigts vont lui dire merci.", "La suite sur mon compte."]}}
+{
+"1": {
+"titre": "Le trou du cadenas",
+"style": "malin",
+"phrases": [
+"Retourne ton cadenas : juste à côté de la serrure, il y a un tout petit trou.",
+"Et non, ce n'est pas un défaut de fabrication.",
+"Quand il pleut, l'eau finit toujours par s'infiltrer dans le mécanisme.",
+"Sans ce trou, elle resterait coincée à l'intérieur, et ton cadenas rouillerait jusqu'à se bloquer.",
+"Et si ta clé commence à forcer, c'est aussi par là qu'on met une goutte d'huile.",
+"Tu fais deux ou trois tours de clé, et ça tourne à nouveau tout seul.",
+"Et ta table qui bouge au restaurant ? Range cette serviette, il y a beaucoup plus malin.",
+"La suite est sur mon compte."
+]
+},
+"21": {
+"titre": "Le trou du cadenas",
+"style": "malin",
+"phrases": [
+"Regarde sous ton cadenas : juste à côté de la serrure, il y a un trou minuscule.",
+"Il sert à laisser sortir l'eau de pluie.",
+"Sans lui, elle resterait enfermée, et ton cadenas finirait par rouiller de l'intérieur.",
+"Et si ta clé commence à forcer, c'est aussi par là qu'on met une goutte d'huile.",
+"Et la table qui bouge au restaurant ? On peut la stabiliser sans rien glisser dessous.",
+"La suite sur mon compte."
+]
+},
+"27": {
+"titre": "Le trou de la casserole",
+"style": "malin",
+"phrases": [
+"Cette cuillère tient toute seule au-dessus de la casserole, et personne ne la touche.",
+"Son secret, c'est le trou au bout du manche.",
+"On croit qu'il sert seulement à accrocher la casserole au mur.",
+"Mais tu peux aussi y glisser ta cuillère, et la sauce retombe dans la casserole au lieu de salir ta cuisine.",
+"Et la petite fente au bout de ton mètre ruban ? Elle remplace quelqu'un.",
+"La suite sur mon compte."
+]
+},
+"28": {
+"titre": "La fente du mètre ruban",
+"style": "malin",
+"phrases": [
+"Ce mètre ruban trace un cercle, et personne ne tient l'autre bout.",
+"Regarde le crochet : il y a une petite fente, et elle est là exprès.",
+"Elle s'accroche à la tête d'une vis, et tu peux mesurer une grande planche tout seul.",
+"Et si tu tournes autour de la vis avec un crayon, ton mètre devient un compas géant.",
+"Et la pince à linge, à côté du marteau ? Tes doigts vont lui dire merci.",
+"La suite sur mon compte."
+]
+},
+"30": {
+"titre": "La pointe du clou",
+"style": "malin",
+"phrases": [
+"Si ta planche se fend, c'est que ton clou est trop pointu.",
+"Sa pointe écarte les fibres du bois, et tout finit par s'ouvrir.",
+"Alors pose ton clou à l'envers sur une surface dure, et donne deux petits coups de marteau sur la pointe.",
+"Une fois aplatie, elle coupe les fibres au lieu de les écarter, et le bois risque beaucoup moins de s'ouvrir.",
+"Et ta vis qui tourne dans le vide ? Il te manque un cure-dent.",
+"La suite sur mon compte."
+]
+}
+}
