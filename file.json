@@ -235,11 +235,11 @@
   "statut": "publiée",
   "youtube_id": "R9uJ72wLwSA",
   "date": null,
-  "vues": 986,
+  "vues": 978,
   "age": 15,
   "sortie": "2026-12-29 12:00",
   "envoi": "2026-12-27 15:48",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 26,
@@ -252,7 +252,7 @@
   "age": 16,
   "sortie": "2026-12-29 20:00",
   "envoi": "2026-12-27 15:48",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 23,
@@ -265,7 +265,7 @@
   "age": 18,
   "sortie": "2026-12-30 12:00",
   "envoi": "2026-12-27 15:48",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 14,
@@ -287,11 +287,11 @@
   "statut": "publiée",
   "youtube_id": "XbP1ApXCKuE",
   "date": null,
-  "vues": 293,
+  "vues": 302,
   "age": 22,
   "sortie": "2026-12-31 12:00",
   "envoi": "2026-12-27 15:48",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 20,
@@ -300,35 +300,37 @@
   "statut": "publiée",
   "youtube_id": "Jtv2cEJUnFs",
   "date": null,
-  "vues": 137,
+  "vues": 136,
   "age": 25,
   "sortie": "2026-12-31 20:00",
   "envoi": "2026-12-27 15:48",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 21,
   "titre": "Gus, 27 ans : le petit trou qui ruine tout 🪣",
   "description": "Gagner plus ne sert à rien si tout fuit.\n\nGus grandit à chaque épisode : toute sa vie, une leçon à la fois.\n🧦 Une chaussette orange est cachée dans le décor : dis en commentaire où tu l'as vue !\n\n#shorts #gus #animation #leçondevie #dessinanime #histoire #humour",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "SXgOMJk4Ncc",
   "date": null,
-  "vues": null,
+  "vues": 802,
   "age": 27,
   "sortie": "2027-01-01 12:00",
-  "envoi": "2026-12-27 15:48"
+  "envoi": "2026-12-27 15:48",
+  "vues_le": "2027-01-02"
  },
  {
   "n": 27,
   "titre": "Gus, 30 ans : 0 % de batterie 🪫",
   "description": "Se reposer fait partie du travail.\n\nGus grandit à chaque épisode : toute sa vie, une leçon à la fois.\n🧦 Une chaussette orange est cachée dans le décor : dis en commentaire où tu l'as vue !\n\n#shorts #gus #animation #leçondevie #dessinanime #histoire #humour",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "180egO-ffAE",
   "date": null,
-  "vues": null,
+  "vues": 396,
   "age": 30,
   "sortie": "2027-01-01 20:00",
-  "envoi": "2026-12-27 15:48"
+  "envoi": "2026-12-27 15:48",
+  "vues_le": "2027-01-02"
  },
  {
   "n": 15,
@@ -427,10 +429,10 @@
   "statut": "publiée",
   "youtube_id": "bCI2NEMA76U",
   "date": null,
-  "vues": 402,
+  "vues": 406,
   "sortie": "2026-12-28 20:00",
   "envoi": "2026-12-28 16:15",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 38,
@@ -442,7 +444,7 @@
   "vues": 296,
   "sortie": "2026-12-29 17:00",
   "envoi": "2026-12-28 16:15",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 39,
@@ -451,10 +453,10 @@
   "statut": "publiée",
   "youtube_id": "2EJezFx5dv0",
   "date": null,
-  "vues": 97,
+  "vues": 101,
   "sortie": "2026-12-30 17:00",
   "envoi": "2026-12-28 16:15",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 40,
@@ -466,18 +468,19 @@
   "vues": 215,
   "sortie": "2026-12-31 17:00",
   "envoi": "2026-12-28 16:15",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 41,
   "titre": "Quelqu'un était entré dans sa boulangerie 🥖",
   "description": "La lumière était allumée, et ça sentait le pain. Mais Gus n'était pas là.\n\nLa suite sur mon compte !\n\n#shorts #gus #animation #histoire #leçondevie #dessinanime",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "CDTOGyJrxEo",
   "date": null,
-  "vues": null,
+  "vues": 1000,
   "sortie": "2027-01-01 17:00",
-  "envoi": "2026-12-28 16:15"
+  "envoi": "2026-12-28 16:15",
+  "vues_le": "2027-01-02"
  },
  {
   "n": 42,

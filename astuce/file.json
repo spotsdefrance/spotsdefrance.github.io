@@ -106,10 +106,10 @@
   "statut": "publiée",
   "youtube_id": "ug9BmpB1Z_c",
   "date": null,
-  "vues": 579,
+  "vues": 580,
   "sortie": "2026-12-25 12:00",
   "envoi": "2026-12-25 04:05",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 12,
@@ -190,10 +190,10 @@
   "statut": "publiée",
   "youtube_id": "XSDc18Idw3U",
   "date": null,
-  "vues": 15,
+  "vues": 17,
   "sortie": "2026-12-27 20:00",
   "envoi": "2026-12-25 16:30",
-  "vues_le": "2026-12-31"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 19,
@@ -217,7 +217,7 @@
   "vues": 277,
   "sortie": "2026-12-28 20:00",
   "envoi": "2026-12-25 16:30",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 21,
@@ -238,10 +238,10 @@
   "statut": "publiée",
   "youtube_id": "mj7v8fANt_c",
   "date": null,
-  "vues": 42,
+  "vues": 138,
   "sortie": "2026-12-30 17:00",
   "envoi": "2026-12-27 15:55",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 23,
@@ -250,21 +250,22 @@
   "statut": "publiée",
   "youtube_id": "W-qPJIUCEHs",
   "date": null,
-  "vues": 662,
+  "vues": 1017,
   "sortie": "2026-12-31 17:00",
   "envoi": "2026-12-27 15:55",
-  "vues_le": "2027-01-01"
+  "vues_le": "2027-01-02"
  },
  {
   "n": 24,
   "titre": "Le sachet qui tient debout tout seul 🥣",
   "description": "Mets-le dans un grand verre et rabats les bords par-dessus : tu verses avec tes deux mains libres.\n\nUne astuce toute bête par vidéo, abonne-toi pour la suivante 💡\n\n#shorts #astuce #astuces #lesaviezvous #lifehack #cuisine #congelation #organisation",
-  "statut": "programmée",
+  "statut": "publiée",
   "youtube_id": "BUTPowctUjQ",
   "date": null,
-  "vues": null,
+  "vues": 1017,
   "sortie": "2027-01-01 17:00",
-  "envoi": "2026-12-27 15:55"
+  "envoi": "2026-12-27 15:55",
+  "vues_le": "2027-01-02"
  },
  {
   "n": 25,
@@ -325,10 +326,11 @@
   "n": 30,
   "titre": "Ta planche se fend ? Ton clou est trop pointu 🔨",
   "description": "Pose le clou à l'envers sur une surface dure et donne deux petits coups de marteau sur la pointe. Une fois aplatie, elle coupe les fibres du bois au lieu de les écarter : la planche risque beaucoup moins de se fendre, surtout près du bord. Tiens le clou avec une pince plutôt qu'avec les doigts, et pour un bois très dur ou très fin, perce d'abord un petit trou.\n\nUne astuce toute bête par vidéo, abonne-toi pour la suivante 💡\n\n#shorts #astuce #astuces #lesaviezvous #lifehack #bricolage #bois #outils",
-  "statut": "à publier",
-  "youtube_id": null,
+  "statut": "programmée",
+  "youtube_id": "DhrEs9eEJxk",
   "date": null,
   "vues": null,
-  "sortie": "2027-01-07 12:00"
+  "sortie": "2027-01-07 12:00",
+  "envoi": "2027-01-02 03:52"
  }
 ]
