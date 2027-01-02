@@ -19,7 +19,7 @@ def fin(q):
     def f(c,u,d,t): flou(c,t,hx("120E22"),hx("2C1E38")); poudre(c,t); txt(c,q,540,900,70,(1,1,1),a=ez(u/.3))
     return f
 AMB=[]; FX=[]; MUS=dict(style='tendre',g=.15,creux=[],lecon=max(2,len(PH)-1)); TITRE=None
-exec(open("scenes2.py").read()); exec(open("scenes3.py").read()); exec(open("scenes4.py").read()); exec(open("scenes5.py").read()); exec(open("scenes6.py").read()); exec(open("scenes7.py").read()); PL=globals()["s"+N_]()+[(DUR,None)]
+exec(open("scenes2.py").read()); exec(open("scenes3.py").read()); exec(open("scenes4.py").read()); exec(open("scenes5.py").read()); exec(open("scenes6.py").read()); exec(open("scenes7.py").read()); exec(open("scenes8.py").read()); PL=globals()["s"+N_]()+[(DUR,None)]
 assert all(a[0]<b[0] for a,b in zip(PL,PL[1:])),[p[0] for p in PL]
 G=[]
 for L in MO:
