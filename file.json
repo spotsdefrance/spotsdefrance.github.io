@@ -52,7 +52,7 @@
   "dossier": "s4",
   "titre": "Giant Mushroom Forest at Night",
   "sortie": "2027-01-01 18:00",
-  "statut": "programmée",
+  "statut": "publiée",
   "lien": "https://youtu.be/IX-kdOtp2tY"
  },
  {
@@ -148,7 +148,7 @@
   "dossier": "s12",
   "titre": "Window Above a Turquoise Lagoon | White Cliff Village & Waterfalls | 3 Hours Sea Ambience",
   "sortie": "2027-01-01 12:00",
-  "statut": "programmée",
+  "statut": "publiée",
   "description": "Morning light from an upstairs room in a white village on the side of a crater. Blue domes and flowered terraces step down to the harbour, waterfalls drop from the cliffs, and a sailboat slowly crosses the lagoon in front of a giant stone arch open to the sea.\n\nThree hours to relax, work, read or daydream.\nSound: small waves on the quay, faraway waterfalls, a few distant gulls, tinkling masts and a soft bell now and then. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#seaambience #oceansounds #relaxing",
   "parts": 2,
   "sha": "99ff4626674f4f0c",
@@ -232,9 +232,11 @@
   "dossier": "s19",
   "titre": "Rainy Window Over Spiral Tea Hills | Potter's Courtyard & Warm Kiln | 3 Hours Soft Rain Ambience",
   "sortie": "2027-01-06 12:00",
-  "statut": "à publier",
+  "statut": "programmée",
   "description": "Soft rain, and nowhere to go. From an upstairs room in a potter's house, you look over the wet courtyard: jars and bowls on their shelves, a red paper umbrella, a long clay kiln glowing as it climbs the slope. Beyond the gate, tea terraces wind around the hills like seashells, lanterns shine in the mist, and a thin waterfall drops from a sleeping volcano.\n\nThree hours to sleep, read, study or drink something warm.\nSound: fine rain on leaves and roof tiles, slow drips into a jar, a bamboo spout, the low breath of the kiln, ceramic wind chimes now and then, a few frogs and a distant deep gong. No talking.\n\nPart of Slow Corner: long, calm windows onto places that don't exist. Scene and sound made for Slow Corner.\n\n#rainsounds #cozyrain #teahouse",
   "parts": 4,
-  "sha": "945bcf7b46d70c3b"
+  "sha": "945bcf7b46d70c3b",
+  "lien": "https://youtu.be/YTRwgxkypBA",
+  "envoi": "2027-01-02 08:49"
  }
 ]
